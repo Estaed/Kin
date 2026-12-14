@@ -1,0 +1,77 @@
+"""Photograph a deterministic run at the simulation clock. No prerecorded motion."""
+from camera import *
+import time,base64,subprocess,math
+from pathlib import Path
+import argparse
+parser=argparse.ArgumentParser()
+parser.add_argument('directory')
+parser.add_argument('--width',type=int,default=960)
+parser.add_argument('--fps',type=int,default=30)
+parser.add_argument('--phase',type=int,default=3)
+args=parser.parse_args()
+out=root/args.directory
+out.mkdir(exist_ok=True,parents=True)
+width=args.width;height=int(width*9/16);fps=args.fps
+with sync_playwright() as pw:
+    b=launch(pw)
+    p=camera(b,width,height)
+    p.evaluate('window.requestAnimationFrame=()=>0')
+    p.wait_for_timeout(100)
+    config=p.evaluate("""async phase=>{
+      const points=Array.from({length:200},(_,i)=>{
+        const q=6.283*i/199+phase*.54
+        return [sin(q),.39*sin(q*2)+.12*sin(q)]
+      })
+      ink(points);release();music.stop();music=null;t=0
+      const trial=new Tide.Pair(drawing,cut)
+      while(!trial.contact&&trial.time<45)trial.tick()
+      const duration=Math.ceil(trial.contact+6)
+      const bytes=await Record.compose({drawing,cut,moves:[]},duration)
+      window.binary=new Uint8Array(bytes)
+      window.frameCanvas=document.createElement('canvas')
+      frameCanvas.width=W;frameCanvas.height=H
+      const g=frameCanvas.getContext('2d',{alpha:false})
+      const path=drawing.map(screen)
+      window.grab=(frame)=>{
+        if(frame<0){
+          const a=clamp((frame/90+2.4)/1.87,0,1)
+          lens.begin(frame/90);lens.end()
+          ctx.clearRect(0,0,W,H)
+          const count=Math.round(smooth(a)*150)
+          line(path.slice(0,Math.min(count,76)),'#91e7ff',W/680,.98,14)
+          if(count>75)line(path.slice(75,count+1),'#ffad74',W/680,.98,14)
+          if(count>0)ring(path[count],4,'white',1,4)
+        }else{
+          while(pair.ticks<frame)tick()
+          paint()
+        }
+        g.drawImage(lens.canvas,0,0)
+        g.drawImage(hand,0,0)
+        return frameCanvas.toDataURL('image/jpeg',.982).split(',')[1]
+      }
+      return {contact:trial.contact,peak:trial.farthest,duration,lead:3,bytes:bytes.byteLength,
+       renderer:lens.gl.getParameter(lens.gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)}
+    }""",args.phase)
+    print(config,flush=True)
+    with (out/'Kin.wav').open('wb') as file:
+        for n in range(0,config['bytes'],49152):
+            file.write(base64.b64decode(p.evaluate("n=>btoa(String.fromCharCode(...binary.subarray(n,n+49152)))",n)))
+    cmd=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','mjpeg','-framerate',str(fps),'-i','pipe:0','-i',str(out/'Kin.wav'),
+         '-af','adelay=3000:all=1','-c:v','libx264','-threads','6','-crf','15','-preset','fast','-pix_fmt','yuv420p','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',str(out/'Kin.mp4')]
+    start=time.perf_counter()
+    total=(config['duration']+3)*fps
+    proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
+    try:
+        for i in range(total):
+            data=p.evaluate("n=>grab(n)",round((i/fps-3)*90))
+            proc.stdin.write(base64.b64decode(data))
+            if i%120==119:print(i+1,total,round(time.perf_counter()-start,2),flush=True)
+    finally:
+        proc.stdin.close()
+        code=proc.wait()
+    if code:raise RuntimeError(code)
+    config.update(frames=total,fps=fps,width=width,height=height,wall=time.perf_counter()-start)
+    config['observed']=p.evaluate('()=>({contact:pair.contact,steps:current?.steps,error:lens.gl.getError()})')
+    (out/'take.json').write_text(json.dumps(config,indent=2))
+    print(config)
+    b.close()

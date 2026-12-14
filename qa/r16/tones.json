@@ -1,0 +1,51 @@
+[
+ {
+  "amp": 5.5e-05,
+  "exact": 7,
+  "mono": 7,
+  "corrected": 0,
+  "errorDB": -75.24689512390819
+ },
+ {
+  "amp": 2e-05,
+  "exact": 7,
+  "mono": 7,
+  "corrected": 0,
+  "errorDB": -83.9582682357996
+ },
+ {
+  "amp": 1.4e-05,
+  "exact": 7,
+  "mono": 7,
+  "corrected": 0,
+  "errorDB": -86.97387390944982
+ },
+ {
+  "amp": 1e-05,
+  "exact": 7,
+  "mono": 7,
+  "corrected": 0,
+  "errorDB": -89.7342974291878
+ },
+ {
+  "amp": 8e-06,
+  "exact": 7,
+  "mono": 7,
+  "corrected": 2,
+  "errorDB": -91.49344139309815
+ },
+ {
+  "amp": 6e-06,
+  "exact": 7,
+  "mono": 5,
+  "corrected": 140,
+  "errorDB": -93.6508803897714
+ },
+ {
+  "amp": 4e-06,
+  "exact": 7,
+  "mono": 0,
+  "corrected": 0,
+  "errorDB": -96.283996958996
+ }
+]

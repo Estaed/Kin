@@ -1,0 +1,14 @@
+{
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "hdr": true,
+  "audio": 48000,
+  "peak": 0.4443552494049072,
+  "errors": 0,
+  "steps": 308,
+  "mode": "meet",
+  "contact": 9.277777777777779,
+  "fps": 129.4377992711094,
+  "n": 1357,
+  "p95": 7.399999976158142,
+  "version": "141.0.6089.67"
+}

@@ -78,3 +78,8 @@
 - Improved — [A second ending](qa/r15/sheet.jpg) restores the hand during the last chord. [Direct GPU readback](qa/r15/shear.json) restored all 65,536 integers, but a one-bit intervention survived inversion.
 - Weak — Static samples cannot judge the timing. The old hand sometimes crosses a bright body at contact.
 - Next — R16 watch the moving result, compare device options and tune the encounter and the audio. Keep the ending only where it reads clearly.
+
+## R16
+- Improved — [Opera on Radeon](qa/r16/opera.json) reached contact at 9.28 s offline. [Film and listening comparison](qa/r16/evaluation.md) changed the audio carrier design.
+- Weak — The film has three silent seconds. Both halves look too similar across drawings and their noses can appear to miss.
+- Next — R17 make the mark govern the body itself, link the final gap visibly, and measure the effect across contrasting hands.

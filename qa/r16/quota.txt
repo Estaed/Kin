@@ -1,0 +1,17 @@
+CLAUDE  (plan: pro, 20$/ay)  [veri 0dk eski]
+  5 saatlik               10%  [##..................] sifirlanir: 3s 59dk sonra
+                         hız: +1.3 puan/saat · sıfırlanmadan kapıya varmaz
+  7 gunluk                40%  [########............] sifirlanir: 5 gun 12s sonra
+                         hız: +1.3 puan/saat · bu hızla kapıya ~1 gun 19s
+  kapı                   kapıya 57 puan ≈ 168 $ (kalibrasyon: 14.12 n=24) (7 gunluk) · eşik 97
+  ! jeton eski kademeyi tasiyor (ai); sunucu pro diyor, plan ondan alindi
+
+CODEX / GPT  (plan: plus, 20$/ay)  [veri 1dk eski]
+  birincil (5 saatlik)    61%  [############........] sifirlanir: 4s sonra
+                         hız: +73.9 puan/saat · bu hızla kapıya ~29dk
+  haftalik (7 gunluk)     29%  [######..............] sifirlanir: 6 gun 10s sonra
+                         hız: +12.3 puan/saat · bu hızla kapıya ~5s 31dk
+  kapı                   kapıya 36 puan (birincil (5 saatlik)) · eşik 97 · ≈ 0.6 Sol bee-saati
+
+ANTIGRAVITY / agy  [veri 0dk eski]
+  Gemini 7 gunluk         13%  [###.................] sifirlanir: 5 gun 3s sonra

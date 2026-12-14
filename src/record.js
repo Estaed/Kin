@@ -3,9 +3,13 @@
 (function(root){
 'use strict'
 const N=256,pad=32,hop=N+2*pad,rate=24000,bytesPerBlock=4
-const amplitude=.000055
+// Matched Hann analysis suppresses leakage from the score. Neighbouring
+// carriers differ by a quarter cycle modulo pi, so its two side lobes
+// do not interfere with their real projections.
+const amplitude=.000014
+const analysis=Float32Array.from({length:hop},(_,i)=>1-Math.cos(2*Math.PI*(i-pad)/N))
 const bank=Array.from({length:48},(_,i)=>Float32Array.from({length:hop},(_,j)=>
-  Math.cos(2*Math.PI*((70+i)*(j-pad)/N+.381966*i*i))))
+  Math.cos(2*Math.PI*((70+i)*(j-pad)/N+.25*i+.5*Math.floor(i*i*.116)))))
 const windowFn=Float32Array.from({length:hop},(_,j)=>
   Math.min(1,Math.min(j,hop-1-j)/pad)**2)
 const positions=[3,5,6,7,9,10,11,12,13,14,15]
@@ -88,7 +92,7 @@ function wav(samples,bytes){
         for(let j=0;j<16;j++){
           const lane=bank[j*3+k]
           let interference=0
-          for(let m=pad;m<N+pad;m++)interference+=(l[start+m]+r[start+m])*lane[m]
+          for(let m=pad;m<N+pad;m++)interference+=(l[start+m]+r[start+m])*lane[m]*analysis[m]
           const delta=amplitude*(((bits>>j)&1)?1:-1)-gain*interference/N
           for(let m=0;m<hop;m++)dust[m]+=lane[m]*delta
         }
@@ -130,7 +134,7 @@ function recover(buf){
         let dot=0
         for(let m=pad;m<N+pad;m++){
           let i=(start+m)*channels
-          dot+=lane[m]*(pcm[i]+pcm[i+channels-1])
+          dot+=lane[m]*analysis[m]*(pcm[i]+pcm[i+channels-1])
         }
         if(dot>0)bits|=1<<j
       }
