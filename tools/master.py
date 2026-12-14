@@ -1,0 +1,28 @@
+from camera import *
+import subprocess,hashlib,numpy as np,wave
+from scipy import signal
+D=root/'performance'
+target=D/'Kin.mp4'
+data=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_entries','stream=codec_name,start_time,duration,width,height,avg_frame_rate,nb_read_frames,sample_rate','-of','json',target]))
+audio=np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i',target,'-ac','1','-ar','24000','-f','f32le','-']),'<f4')
+with wave.open(str(root/'.tmp/mix.wav')) as f:
+    ref=np.frombuffer(f.readframes(f.getnframes()),'<i2').reshape(-1,2).mean(1)/32768.
+offset=int(signal.correlate(audio,ref).argmax()-len(ref)+1)
+data.update(peak=float(abs(audio).max()),rms=float(np.mean(audio**2)**.5),offsetSamples=offset,
+            size=target.stat().st_size,sha256=hashlib.sha256(target.read_bytes()).hexdigest())
+with sync_playwright() as pw:
+    b=launch(pw)
+    p=camera(b,1200,760,'Kin.html')
+    p.evaluate('window.requestAnimationFrame=()=>0')
+    p.wait_for_timeout(60)
+    p.locator('#file').set_input_files(D/'Kin.wav')
+    p.wait_for_function("mode==='swim'",polling=90,timeout=6000)
+    data['replay']=p.evaluate("""()=>{
+       while(!pair.contact&&pair.ticks<3000)tick()
+       paint()
+       return {duration:pair.contact,position:pair.meeting,peak:pair.farthest,gl:lens.gl.getError()}
+    }""")
+    p.screenshot(path='qa/r19/recovered.png')
+    b.close()
+print(data)
+(root/'qa/r19/master.json').write_text(json.dumps(data,indent=2))

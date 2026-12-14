@@ -93,3 +93,8 @@
 - Improved — [108 stress cases](qa/r18/stress.json) reached the sensor radius. [Single-file gate](qa/r18/gate.json) ran offline. [New carrier recovery](qa/r18/decode.json) passed stereo, mono and a damaged lane.
 - Weak — Recovery is for the unchanged signal format. [Markup checks](qa/r18/scanner.txt) flag a dark ground and the house focus accent. No physical phone trial.
 - Next — R19 capture the final high-resolution performance and a matching WAV, introduce a prelude, benchmark the decoded master and reopen the actual sample.
+
+## R19
+- Improved — [1,200 frames and stereo](qa/r19/master.json) at 1080p60, zero measured sample offset. The companion WAV regenerated the event at 10.622 s. GPU returned to 7,082 MiB free.
+- Weak — Visual review of the earlier film and decoded checks on the new one are separate. Independent acceptance and audit are still due.
+- Next — R20 reread STATE, inspect final performance with Video Understanding. Finish docs, QA and audit. Check quota and have a fresh different-model Sol agent test a clean clone, including deliberately hollow code. Finish private pushes and brain receipt.
