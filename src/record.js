@@ -33,8 +33,8 @@ function crc(data){
   return (a^-1)>>>0
 }
 function round(points){return points.map(a=>a.map(x=>Math.round(x*16000)/16000))}
-function pack({drawing,cut,moves}){
-  const payload=new Uint8Array(620+moves.length*4)
+function pack({drawing,cut,moves,blocks=[]}){
+  const payload=new Uint8Array(620+(moves.length+blocks.length)*4)
   const v=new DataView(payload.buffer)
   v.setUint32(0,0x4b494e31)
   v.setUint32(4,payload.length,true)
@@ -43,6 +43,7 @@ function pack({drawing,cut,moves}){
   let j=12
   for(const p of drawing)for(const x of p){v.setInt16(j,Math.round(x*16000),true);j+=2}
   for(const p of moves)for(const x of p||[-32,-32]){v.setInt16(j,Math.round(x*1024),true);j+=2}
+  for(const tick of blocks){v.setInt16(j,-32767,true);v.setUint16(j+2,tick,true);j+=4}
   v.setUint32(j,crc(payload.subarray(0,j)),true)
   return payload
 }
@@ -54,13 +55,14 @@ function unpack(data){
   if(cut<.24||cut>.76||v.getUint16(10,true)!==151)throw Error('Unrecognized drawing.')
   let j=12
   const points=(scale)=>[v.getInt16(j,true)/scale,v.getInt16(j+2,true)/scale]
-  const drawing=[],moves=[]
+  const drawing=[],moves=[],blocks=[]
   for(;j<616;j+=4)drawing.push(points(16000))
   for(;j<last;j+=4){
+    if(v.getInt16(j,true)===-32767){blocks.push(v.getUint16(j+2,true));continue}
     let p=points(1024)
     moves.push(p[0]===-32?null:p)
   }
-  return {drawing,cut,moves}
+  return {drawing,cut,moves,blocks}
 }
 function wav(samples,bytes){
   const [l,r]=samples,n=l.length
@@ -138,7 +140,7 @@ function recover(buf){
     if(!b&&info.getUint32(0)!==0x4b494e31)bad()
     if(b===4){
       const n=info.getUint32(4,true)
-      if(n<620||n>620+4*30*180||n%4)bad()
+      if(n<620||n>620+4*31*180||n%4)bad()
       const full=new Uint8Array(n);full.set(data);data=full;info=new DataView(data.buffer)
     }
   }
@@ -147,7 +149,7 @@ function recover(buf){
 async function compose(record,duration){
   if(duration>186)throw Error('For a song, keep your swim under three minutes.')
   const p=new Tide.Pair(record.drawing,record.cut)
-  const audio=await Score.render(p,duration,false,record.moves)
+  const audio=await Score.render(p,duration,false,record.moves,record.blocks)
   return wav(audio,pack(record))
 }
 root.Record={pack,unpack,wav,recover,compose,round}

@@ -42,8 +42,9 @@ class Pair{
     // the last estimate, never ground truth or the other swimmer's pose.
     if(!home&&this.ticks%15===1){
       const source=((this.ticks-1)/15)%2,receiver=kids[1-source],f=Song.pitch((this.ticks-1)/15,this.kids[source].w.body.hash)
-      const hearing=this.hearing?Song.listen(Song.channel(kids[source].pos,receiver.pos,
-        receiver.w.a,f,.095,.012,this.ticks),f):null
+      this.sample=this.hearing?Song.channel(kids[source].pos,receiver.pos,
+        receiver.w.a,f,.095,.012,this.ticks):null
+      const hearing=this.sample?Song.listen(this.sample,f):null
       if(hearing){
         receiver.heading=receiver.w.a+hearing.bearing
         receiver.heard=t;receiver.voice=hearing

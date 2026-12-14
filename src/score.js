@@ -99,10 +99,11 @@ class Orchestra{
     }
   }
 }
-async function render(pair,duration,bedOnly=false,moves=[]){
+async function render(pair,duration,bedOnly=false,moves=[],blocks=[]){
   const ac=new OfflineAudioContext(2,Math.ceil(duration*rate),rate)
   const o=new Orchestra(ac,1,bedOnly)
   for(let i=0;i<duration*90;i++){
+    pair.hearing=!blocks.some(b=>i>=b&&i<b+360)
     pair.aim=moves[Math.floor(i/3)]||null
     pair.tick();o.play(pair,0)
   }

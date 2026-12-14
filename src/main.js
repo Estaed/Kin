@@ -22,6 +22,7 @@ $('sound').onclick=()=>{
   $('sound').title=enabled?'Mute (M)':'Unmute (M)'
 }
 let W,H,D,mode='',drawing=[],cut=.5,moves=[],playback=null,pair=null,t=0,elapsed=0,last=0,acc=0,paused=false,holding=false
+let blocks=[],lab=false,blocked=0
 let view=[0,0,1],trace=[],pointer=null,contactTime=0
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 function size(){
@@ -37,7 +38,7 @@ function show(which,text,extra=''){
   $('wave').hidden=which!=='idle'
   $('reset').hidden=['idle','draw'].includes(which)
   $('split').hidden=which!=='divide'
-  $('pause').hidden=!['swim','meet'].includes(which)
+  $('inspect').hidden=$('pause').hidden=!['swim','meet'].includes(which)
   $('again').hidden=$('save').hidden=which!=='meet'
   $('open').hidden=!['idle','meet'].includes(which)
   $('prompt').replaceChildren(text)
@@ -55,7 +56,7 @@ function pause(flag){
   $('pause').querySelector('path').setAttribute('d',flag?'M7 5l11 7-11 7z':'M8 5v14M16 5v14')
 }
 function reset(){
-  music?.stop();pause(false);pair=null;holding=false;pointer=null;cut=.5;trace=[];drawing=[]
+  inspect(false);music?.stop();pause(false);pair=null;holding=false;pointer=null;cut=.5;trace=[];drawing=[]
   show('idle','Draw one continuous line.')
 }
 const waveLine=()=>Array.from({length:121},(_,i)=>[i/60-1,.21*sin(tau*i/120-.42)])
@@ -72,7 +73,8 @@ function ink(points){
   frameDrawing()
   show('divide','Where should it split?','Choose a point along the line.')
 }
-function release(replay=null){
+function release(replay=null,events=[]){
+  blocks=[...events];blocked=0
   playback=replay;moves=[]
   startMusic();music?.stop();audioBase=null;current?.reset()
   pair=new Tide.Pair(drawing,cut)
@@ -87,10 +89,14 @@ function tick(){
   if(!pair)return
   if(pair.ticks%3===0&&!pair.contact){
     let p=pointer?world(pointer).map(x=>Math.round(clamp(x,-31,31)*1024)/1024):null
-    if(p)playback=null
+    if(p&&playback){playback=null;blocks=blocks.filter(n=>n<=pair.ticks)}
     pair.aim=playback?.[moves.length]||p
     moves.push(pair.aim)
   }
+  const tick=pair.ticks
+  const off=blocks.find(b=>tick>=b&&tick<b+360)
+  blocked=off===undefined?0:360+off-tick
+  pair.hearing=!blocked
   pair.tick()
   if(pair.ticks%3===0)current?.step(pair)
   if(music){
@@ -156,6 +162,7 @@ function paint(){
       if(pair.grow<1)line(points,k.index?'#ffab68':'#9aeaff',2,1-pair.grow,9)
       if(pair.grow>.01)lens.body(points.map(gpu),k.size*view[2]*D,k.w.phase,k.w.body.hash/4294967296,k.index,pair.grow,contactTime?1.8*Math.exp(-age*1.5):0)
     }
+    if(lab)Listener.panel(pair,ctx,screen,line,trace,blocked)
     if(pointer)for(let i=0;i<3;i++)ring(pointer,8+((t*30+15*i)%45),'#b4f3ff',.8*(1-((t*30+15*i)%45)/45),1.5)
     if(contactTime&&age<2.5)for(let i=0;i<3;i++){
       let a=(age-.18*i)*.54
@@ -199,7 +206,7 @@ function up(e){
 }
 hand.onpointerup=up;hand.onpointercancel=up
 $('wave').onclick=()=>ink(waveLine())
-$('split').onclick=()=>release();$('again').onclick=()=>release(moves)
+$('split').onclick=()=>release();$('again').onclick=()=>release(moves,blocks)
 let timeout
 function notice(text){
   clearTimeout(timeout);$('notice').hidden=false;$('notice').textContent=text
@@ -209,7 +216,7 @@ $('save').onclick=async()=>{
   const button=$('save')
   button.disabled=true;button.textContent='Scoring…'
   try{
-    const data=await Record.compose({drawing,cut,moves},Math.max(12,Math.ceil(contactTime+6)))
+    const data=await Record.compose({drawing,cut,moves,blocks},Math.max(12,Math.ceil(contactTime+6)))
     const url=URL.createObjectURL(new Blob([data],{type:'audio/wav'}))
     const a=document.createElement('a')
     a.href=url;a.download='Kin-'+contactTime.toFixed(2)+'s.wav';a.click()
@@ -224,7 +231,7 @@ async function openSong(file){
     startMusic()
     if(file.size>19e6)throw Error('This file is too large for a Kin song.')
     const song=Record.recover(await file.arrayBuffer())
-    drawing=song.drawing;cut=song.cut;release(song.moves)
+    drawing=song.drawing;cut=song.cut;release(song.moves,song.blocks)
     notice(song.repairs?'Recovered from sound · repaired '+song.repairs+' bit'+(song.repairs===1?'':'s'):'Recovered from sound')
   }catch(e){notice(e.message)}
 }
@@ -232,16 +239,29 @@ $('open').onclick=()=>$('file').click()
 $('file').onchange=e=>{openSong(e.target.files[0]);e.target.value=''}
 window.ondragover=e=>e.preventDefault()
 window.ondrop=e=>{e.preventDefault();openSong(e.dataTransfer.files[0])}
+function inspect(on){
+  lab=on;$('lab').hidden=!lab
+  $('inspect').setAttribute('aria-expanded',String(lab))
+  stage.classList.toggle('listening',lab)
+}
+$('inspect').onclick=()=>inspect(!lab)
+$('block').onclick=()=>{
+  if(!pair)return
+  if(pair.contact)release(moves,[243])
+  else if(!blocked){blocks=blocks.filter(n=>n<pair.ticks);blocks.push(pair.ticks)}
+  if(paused)pause(false)
+}
 $('pause').onclick=()=>pause(!paused);$('reset').onclick=reset
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return
   if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){
     if(mode==='idle')ink(waveLine())
-    else if(mode==='divide'||mode==='meet')release(mode==='meet'?moves:null)
+    else if(mode==='divide'||mode==='meet')release(mode==='meet'?moves:null,blocks)
   }
   if(mode==='divide'&&['ArrowLeft','ArrowRight'].includes(e.key))cut=clamp(cut+(e.key==='ArrowLeft'?-.02:.02),.255,.745)
   if(e.code==='KeyR')reset()
+  if(e.code==='KeyI'&&pair)inspect(!lab)
   if(e.code==='KeyM')$('sound').click()
   if(e.code==='KeyF')$('full').click()
   if(e.code==='Space'&&pair&&e.target.tagName!=='BUTTON'){e.preventDefault();pause(!paused)}

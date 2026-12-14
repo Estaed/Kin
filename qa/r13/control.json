@@ -1,0 +1,87 @@
+{
+  "desktop": {
+    "off": true,
+    "received": null,
+    "lab": "Live search2,178 strokesTurn error 1.1\u00b0 \u2192 0.4\u00b0\n    Amber callingNo signal\n    Swim time5.67 sPeak gap 4.88 lengths\n    Hearing returns in 1.7 s",
+    "d": 4.8777887189411775,
+    "restored": {
+      "generation": [
+        12,
+        12
+      ],
+      "contact": 16.37777777777778,
+      "at": [
+        0.06775189790996693,
+        -0.18951709960129284
+      ],
+      "hashes": [
+        462743396,
+        3603226412
+      ],
+      "cut": 0.5,
+      "ticks": 1474,
+      "moves": 0,
+      "stroke": 151,
+      "rewards": [
+        0.28519871376772354,
+        0.2896041635325038
+      ]
+    }
+  },
+  "phone": {
+    "off": true,
+    "received": null,
+    "lab": "Live search2,178 strokesTurn error 1.1\u00b0 \u2192 0.4\u00b0\n    Amber callingNo signal\n    Swim time5.67 sPeak gap 4.88 lengths\n    Hearing returns in 1.7 s",
+    "d": 4.8777887189411775,
+    "restored": {
+      "generation": [
+        12,
+        12
+      ],
+      "contact": 16.37777777777778,
+      "at": [
+        0.06775189790996693,
+        -0.18951709960129284
+      ],
+      "hashes": [
+        462743396,
+        3603226412
+      ],
+      "cut": 0.5,
+      "ticks": 1474,
+      "moves": 0,
+      "stroke": 151,
+      "rewards": [
+        0.28519871376772354,
+        0.2896041635325038
+      ]
+    }
+  },
+  "decoded": {
+    "generation": [
+      12,
+      12
+    ],
+    "contact": 16.37777777777778,
+    "at": [
+      0.06775189790996693,
+      -0.18951709960129284
+    ],
+    "hashes": [
+      462743396,
+      3603226412
+    ],
+    "cut": 0.5,
+    "ticks": 1474,
+    "moves": 0,
+    "stroke": 151,
+    "rewards": [
+      0.28519871376772354,
+      0.2896041635325038
+    ]
+  },
+  "blocks": [
+    300
+  ],
+  "steady": 9.277777777777779
+}

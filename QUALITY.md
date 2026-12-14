@@ -63,3 +63,8 @@
 - Improved — [A WAV holds the actual performance](qa/r12/memory.wav). [An isolated browser](qa/r12/decode.json) reproduced tick 758 from a new mono file at 51% level, corrected a flipped bit and rejected three negatives.
 - Weak — The 48-carrier signal needs an uncut 24 kHz PCM file. Data errors larger than the code can repair are refused. The guest cannot see or alter the sensory loop directly.
 - Next — R13 make the closed loop legible in a live listening instrument, let the guest take away hearing and replay the resulting counterfactual from the WAV.
+
+## R13
+- Improved — [Live listening view](qa/r13/desktop.png) exposes the actual channels, search reward component and a four-second hearing block. [The block survived the WAV](qa/r13/control.json) and contact shifted by 7.10 s.
+- Weak — [Portrait framing](qa/r13/phone.png) wastes vertical space at peak separation. The finish lacks the impact of the score.
+- Next — R14 reframe moving pairs in portrait, preserve the inverse pointer map, tighten the encounter, then test all four edges.
