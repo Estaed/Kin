@@ -99,10 +99,11 @@ class Orchestra{
     }
   }
 }
-async function render(pair,duration,bedOnly=false){
+async function render(pair,duration,bedOnly=false,moves=[]){
   const ac=new OfflineAudioContext(2,Math.ceil(duration*rate),rate)
   const o=new Orchestra(ac,1,bedOnly)
   for(let i=0;i<duration*90;i++){
+    pair.aim=moves[Math.floor(i/3)]||null
     pair.tick();o.play(pair,0)
   }
   const b=await ac.startRendering()

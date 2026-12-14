@@ -58,3 +58,8 @@
 - Improved — [World-space wake](qa/r11/sheet.jpg) follows each stroke with advected dye and pressure projection. [Live 48 kHz check](qa/r11/bench.json) caught a rate mismatch missed offline, fixed by matching the reverb impulse to the device.
 - Weak — Both runs appear display limited. There is no frame-cost conclusion from 144 vs 136 fps. Reload loses the event.
 - Next — R12 make the actual music a portable memory of the interaction. Test recoverability without file metadata and refusal of corrupted audio.
+
+## R12
+- Improved — [A WAV holds the actual performance](qa/r12/memory.wav). [An isolated browser](qa/r12/decode.json) reproduced tick 758 from a new mono file at 51% level, corrected a flipped bit and rejected three negatives.
+- Weak — The 48-carrier signal needs an uncut 24 kHz PCM file. Data errors larger than the code can repair are refused. The guest cannot see or alter the sensory loop directly.
+- Next — R13 make the closed loop legible in a live listening instrument, let the guest take away hearing and replay the resulting counterfactual from the WAV.

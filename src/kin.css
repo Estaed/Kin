@@ -28,6 +28,7 @@ footer{bottom:0;justify-content:center;flex-direction:column;padding:20px var(--
 .quiet{font-size:14px;color:#c4d1de;text-decoration:underline;text-decoration-color:#ffffff4d;text-underline-offset:5px}
 .primary{color:var(--on-action);background:var(--action);font-size:15px}
 .primary:enabled:hover{background:white}
+#notice{position:absolute;left:50%;top:13%;max-width:90%;transform:translateX(-50%);background:#0b1929ee;padding:12px 18px;border-radius:12px;font-size:14px;text-align:center;pointer-events:none}
 #alert{position:absolute;top:42%;left:12%;width:76%;text-align:center}
 @media(max-width:600px){
   #brand{gap:5px} #brand svg{width:32px;height:32px} h1{font-size:19px}nav{gap:0}

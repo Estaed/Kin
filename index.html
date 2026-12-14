@@ -18,6 +18,8 @@
       <path d="M53 6C12 8 42 51 6 53C14 10 45 42 53 6Z"/><path d="M45 5C16 11 44 46 5 45M55 15C16 14 42 50 15 55" opacity=".72"/>
     </svg><h1>KIN</h1></div>
     <nav aria-label="Scene">
+      <button id="open" aria-label="Open a Kin song" title="Open a Kin song"><svg viewBox="0 0 24 24"><path d="M3 18V5h7l3 3h7v3M3 19l3-8h16l-3 8z"/></svg></button>
+      <input id="file" type="file" accept="audio/wav,.wav" hidden>
       <button id="reset" hidden aria-label="Draw again" title="Draw again (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 2 8M4 4v6h6"/></svg></button>
       <button id="pause" hidden aria-label="Pause" title="Pause (Space)"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
       <button id="sound" aria-label="Mute" title="Mute (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
@@ -29,14 +31,16 @@
     <div id="actions">
       <button id="wave" class="quiet">Use a wave</button>
       <button id="split" hidden class="primary">Set them free</button>
+      <button id="save" class="primary" hidden>Save their song</button>
       <button id="again" hidden class="quiet">Replay</button>
     </div>
   </footer>
+  <div id="notice" role="status" hidden></div>
   <div id="alert" role="alert" hidden></div>
 </main>
 <script src="src/water.js"></script><script src="src/policy.js"></script>
 <script src="src/mind.js"></script><script src="src/song.js"></script><script src="src/tide.js"></script>
 <script src="src/organism.js"></script><script src="src/deep.js"></script>
-<script src="src/lens.js"></script><script src="src/score.js"></script><script src="src/current.js"></script><script src="src/main.js"></script>
+<script src="src/lens.js"></script><script src="src/score.js"></script><script src="src/current.js"></script><script src="src/record.js"></script><script src="src/main.js"></script>
 </body>
 </html>

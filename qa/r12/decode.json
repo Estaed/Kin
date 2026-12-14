@@ -1,0 +1,118 @@
+{
+ "original": {
+  "generation": [
+   12,
+   12
+  ],
+  "contact": 8.422222222222222,
+  "at": [
+   -0.06084591988571822,
+   0.7657732551495452
+  ],
+  "hashes": [
+   1898302183,
+   3878421998
+  ],
+  "cut": 0.46,
+  "ticks": 758,
+  "moves": 61,
+  "stroke": 151,
+  "rewards": [
+   0.2819786655430096,
+   0.2640083313204622
+  ]
+ },
+ "sha256": "7142de86ada4c6faed36d05a11bd377b8121835b35455e641e67ada242933b1e",
+ "bytes": 1440044,
+ "peak": 0.85638427734375,
+ "stereo": {
+  "message": "Recovered from sound \u00b7 0 corrections",
+  "recreated": {
+   "generation": [
+    12,
+    12
+   ],
+   "contact": 8.422222222222222,
+   "at": [
+    -0.06084591988571822,
+    0.7657732551495452
+   ],
+   "hashes": [
+    1898302183,
+    3878421998
+   ],
+   "cut": 0.46,
+   "ticks": 758,
+   "moves": 61,
+   "stroke": 151,
+   "rewards": [
+    0.2819786655430096,
+    0.2640083313204622
+   ]
+  },
+  "equal": true
+ },
+ "mono": {
+  "message": "Recovered from sound \u00b7 0 corrections",
+  "recreated": {
+   "generation": [
+    12,
+    12
+   ],
+   "contact": 8.422222222222222,
+   "at": [
+    -0.06084591988571822,
+    0.7657732551495452
+   ],
+   "hashes": [
+    1898302183,
+    3878421998
+   ],
+   "cut": 0.46,
+   "ticks": 758,
+   "moves": 61,
+   "stroke": 151,
+   "rewards": [
+    0.2819786655430096,
+    0.2640083313204622
+   ]
+  },
+  "equal": true
+ },
+ "error": {
+  "message": "Recovered from sound \u00b7 1 corrections",
+  "recreated": {
+   "generation": [
+    12,
+    12
+   ],
+   "contact": 8.422222222222222,
+   "at": [
+    -0.06084591988571822,
+    0.7657732551495452
+   ],
+   "hashes": [
+    1898302183,
+    3878421998
+   ],
+   "cut": 0.46,
+   "ticks": 758,
+   "moves": 61,
+   "stroke": 151,
+   "rewards": [
+    0.2819786655430096,
+    0.2640083313204622
+   ]
+  },
+  "equal": true
+ },
+ "gap": {
+  "message": "The recording is incomplete or has changed."
+ },
+ "silence": {
+  "message": "Choose an uncut 24 kHz Kin WAV."
+ },
+ "music": {
+  "message": "Choose an uncut 24 kHz Kin WAV."
+ }
+}

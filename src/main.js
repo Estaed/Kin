@@ -21,7 +21,7 @@ $('sound').onclick=()=>{
   $('sound').setAttribute('aria-label',enabled?'Mute':'Unmute')
   $('sound').title=enabled?'Mute (M)':'Unmute (M)'
 }
-let W,H,D,mode='',drawing=[],cut=.5,selected=0,pair=null,t=0,elapsed=0,last=0,acc=0,paused=false,holding=false
+let W,H,D,mode='',drawing=[],cut=.5,moves=[],playback=null,pair=null,t=0,elapsed=0,last=0,acc=0,paused=false,holding=false
 let view=[0,0,1],trace=[],pointer=null,contactTime=0
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 function size(){
@@ -38,7 +38,8 @@ function show(which,text,extra=''){
   $('reset').hidden=['idle','draw'].includes(which)
   $('split').hidden=which!=='divide'
   $('pause').hidden=!['swim','meet'].includes(which)
-  $('again').hidden=which!=='meet'
+  $('again').hidden=$('save').hidden=which!=='meet'
+  $('open').hidden=!['idle','meet'].includes(which)
   $('prompt').replaceChildren(text)
   if(extra){
     const small=document.createElement('small');small.textContent=extra;$('prompt').appendChild(small)
@@ -67,11 +68,12 @@ function frameDrawing(){
     min(.72*W/max(.5,max(...xs)-min(...xs)),.47*H/max(.45,max(...ys)-min(...ys)),H*.72)]
 }
 function ink(points){
-  startMusic();music?.pluck(69);drawing=Tide.normalized(points)
+  startMusic();music?.pluck(69);drawing=Record.round(Tide.normalized(points))
   frameDrawing()
   show('divide','Where should it split?','Choose a point along the line.')
 }
-function release(){
+function release(replay=null){
+  playback=replay;moves=[]
   startMusic();music?.stop();audioBase=null;current?.reset()
   pair=new Tide.Pair(drawing,cut)
   trace=[];contactTime=0;holding=false;pointer=null
@@ -83,7 +85,12 @@ function tick(){
   if(paused)return
   t+=dt;elapsed+=dt
   if(!pair)return
-  pair.aim=pointer&&mode==='swim'?world(pointer):null
+  if(pair.ticks%3===0&&!pair.contact){
+    let p=pointer?world(pointer).map(x=>Math.round(clamp(x,-31,31)*1024)/1024):null
+    if(p)playback=null
+    pair.aim=playback?.[moves.length]||p
+    moves.push(pair.aim)
+  }
   pair.tick()
   if(pair.ticks%3===0)current?.step(pair)
   if(music){
@@ -192,14 +199,46 @@ function up(e){
 }
 hand.onpointerup=up;hand.onpointercancel=up
 $('wave').onclick=()=>ink(waveLine())
-$('split').onclick=release;$('again').onclick=release
+$('split').onclick=()=>release();$('again').onclick=()=>release(moves)
+let timeout
+function notice(text){
+  clearTimeout(timeout);$('notice').hidden=false;$('notice').textContent=text
+  timeout=setTimeout(()=>$('notice').hidden=true,5100)
+}
+$('save').onclick=async()=>{
+  const button=$('save')
+  button.disabled=true;button.textContent='Scoring…'
+  try{
+    const data=await Record.compose({drawing,cut,moves},Math.max(12,Math.ceil(contactTime+6)))
+    const url=URL.createObjectURL(new Blob([data],{type:'audio/wav'}))
+    const a=document.createElement('a')
+    a.href=url;a.download='Kin-'+contactTime.toFixed(2)+'s.wav';a.click()
+    setTimeout(()=>URL.revokeObjectURL(url),30000)
+    notice('Drop the WAV here to bring them back, even after you close this window.')
+  }catch(e){notice(e.message)}
+  finally{button.textContent='Save their song';button.disabled=false}
+}
+async function openSong(file){
+  if(!file)return
+  try{
+    startMusic()
+    if(file.size>19e6)throw Error('This file is too large for a Kin song.')
+    const song=Record.recover(await file.arrayBuffer())
+    drawing=song.drawing;cut=song.cut;release(song.moves)
+    notice(song.repairs?'Recovered from sound · repaired '+song.repairs+' bit'+(song.repairs===1?'':'s'):'Recovered from sound')
+  }catch(e){notice(e.message)}
+}
+$('open').onclick=()=>$('file').click()
+$('file').onchange=e=>{openSong(e.target.files[0]);e.target.value=''}
+window.ondragover=e=>e.preventDefault()
+window.ondrop=e=>{e.preventDefault();openSong(e.dataTransfer.files[0])}
 $('pause').onclick=()=>pause(!paused);$('reset').onclick=reset
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return
   if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){
     if(mode==='idle')ink(waveLine())
-    else if(mode==='divide'||mode==='meet')release()
+    else if(mode==='divide'||mode==='meet')release(mode==='meet'?moves:null)
   }
   if(mode==='divide'&&['ArrowLeft','ArrowRight'].includes(e.key))cut=clamp(cut+(e.key==='ArrowLeft'?-.02:.02),.255,.745)
   if(e.code==='KeyR')reset()
