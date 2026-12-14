@@ -30,12 +30,12 @@ function samples(type,note){
 class Orchestra{
   constructor(ac,volume=1,bedOnly=false){
     this.ac=ac;this.bank=new Map();this.bedOnly=bedOnly
-    const impulse=ac.createBuffer(2,rate*3,rate)
+    const impulse=ac.createBuffer(2,ac.sampleRate*3,ac.sampleRate)
     const r=Water.random(412)
     for(let j=0;j<2;j++){
       let x=impulse.getChannelData(j)
       for(let i=0;i<x.length;i++){
-        const t=i/rate
+        const t=i/ac.sampleRate
         x[i]=t>.025?(r()*2-1)*exp(-t*2.03)*(1-exp(-t*18)):0
       }
     }

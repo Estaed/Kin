@@ -53,3 +53,8 @@
 - Improved — [Stereo performance](qa/r10/responsive.wav) adds the actual PCM calls to the [fixed chord bed](qa/r10/fixed.wav). Its [peak](qa/r10/levels.json) is 0.723 at a 9.28 s contact time.
 - Weak — Responsive timing is audible but its direction is invisible. No water is disturbed. A restart on a missed approach also cleared the call history and restored hearing. Fixed in tide.js.
 - Next — R11 simulate a persistent two-color wake on the GPU and test its causal relation to hand, motion and contact.
+
+## R11
+- Improved — [World-space wake](qa/r11/sheet.jpg) follows each stroke with advected dye and pressure projection. [Live 48 kHz check](qa/r11/bench.json) caught a rate mismatch missed offline, fixed by matching the reverb impulse to the device.
+- Weak — Both runs appear display limited. There is no frame-cost conclusion from 144 vs 136 fps. Reload loses the event.
+- Next — R12 make the actual music a portable memory of the interaction. Test recoverability without file metadata and refusal of corrupted audio.

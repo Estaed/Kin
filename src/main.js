@@ -8,6 +8,7 @@ let lens
 try{lens=new Lens($('water'))}catch(e){
   $('alert').textContent=e.message;$('alert').hidden=false;throw e
 }
+const current=lens.hdr?new Current(lens):null
 let music=null,audioBase=null,enabled=true
 function startMusic(){
   if(!window.AudioContext)return
@@ -71,7 +72,7 @@ function ink(points){
   show('divide','Where should it split?','Choose a point along the line.')
 }
 function release(){
-  startMusic();music?.stop();audioBase=null
+  startMusic();music?.stop();audioBase=null;current?.reset()
   pair=new Tide.Pair(drawing,cut)
   trace=[];contactTime=0;holding=false;pointer=null
   frameDrawing()
@@ -84,6 +85,7 @@ function tick(){
   if(!pair)return
   pair.aim=pointer&&mode==='swim'?world(pointer):null
   pair.tick()
+  if(pair.ticks%3===0)current?.step(pair)
   if(music){
     const now=music.ac.currentTime
     if(audioBase===null||Math.abs(audioBase+pair.time-now)>.095)audioBase=now+.035-pair.time
@@ -140,6 +142,7 @@ function paint(){
     ring(path[j],20+4*sin(t*2),'white',.28)
   }
   if(pair){
+    current?.draw(view,D)
     const age=pair.time-contactTime
     for(const k of pair.kids){
       const points=k.points().map(screen)

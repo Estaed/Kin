@@ -19,7 +19,7 @@ def film(p,out):
     trail=[shot('welcome')]
     stroke(p)
     trail.append(shot('divide'))
-    p.locator('#split').click()
+    p.locator('#split').click(timeout=3000)
     for j,s in enumerate([.76,1.6,1.6,2.3,1.43,1.07,1.35,3.62]):
         trail.append(shot('scene'+str(j),s))
     return trail

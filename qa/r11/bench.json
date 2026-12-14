@@ -1,0 +1,24 @@
+{
+  "wet": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fps": 144.00921658656543,
+    "p95ms": 13.400000035762787,
+    "median": 6.900000035762787,
+    "peak": 0.31393948197364807,
+    "sampleRate": 48000,
+    "error": 0,
+    "displacement": 1.4095962635826436,
+    "steps": 38
+  },
+  "dry": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fps": 135.84495562544774,
+    "p95ms": 19.900000035762787,
+    "median": 6.900000035762787,
+    "peak": 0.2704833745956421,
+    "sampleRate": 48000,
+    "error": 0,
+    "displacement": 1.4658790312361067,
+    "steps": 0
+  }
+}
