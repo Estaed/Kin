@@ -13,3 +13,8 @@
 - Improved — [A bearing now matters](qa/r2/return.json) to two differently shaped halves. A reunion gives the movement stakes.
 - Weak — The targets are stationary. Commands can reset shape and no image or sound yet carries the idea.
 - Next — Bootstrap, integrate shape changes continuously and attack the force balance.
+
+## R3
+- Improved — [Continuous force solve](qa/r3/motion.json) conserves unit arc length within 4.5e-16 over 96 marks. Reversing the stroke returns home.
+- Weak — No navigation yet. Equal and uniform drag kills translation but an untuned stroke can spiral.
+- Next — R4 train an inverse controller on the RTX and compare it against hand tuning on unseen bodies.
