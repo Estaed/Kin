@@ -64,11 +64,12 @@ const scatter=`#version 300 es
 precision highp float;
 uniform sampler2D flow;
 uniform vec2 scale,offset;
-uniform float dx;
+uniform float dx,roll;
 in vec2 uv;
 out vec4 col;
 void main(){
-  vec2 at=offset+(uv-vec2(.5,.535))*scale;
+  float cr=cos(roll),s=sin(roll);
+  vec2 at=offset+mat2(cr,-s,s,cr)*((uv-vec2(.5,.535))*scale);
   vec4 f=texture(flow,at);
   vec2 x=vec2(dx,0),y=x.yx;
   vec2 g=abs(texture(flow,at+x).zw-texture(flow,at-x).zw)+abs(texture(flow,at+y).zw-texture(flow,at-y).zw);
@@ -142,8 +143,9 @@ class Current{
     gl.viewport(0,0,lens.w,lens.h)
     this.steps++
   }
-  draw(view,dpr){
+  draw(view,dpr,roll){
     const {gl,lens}=this,U=lens.use(this.scatter)
+    gl.uniform1f(U.roll,roll)
     gl.uniform2f(U.scale,lens.w/(view[2]*7*dpr),lens.h/(view[2]*7*dpr))
     gl.uniform2fv(U.offset,this.origin.map((x,i)=>.5+(view[i]-x)/7))
     gl.uniform1f(U.dx,1/this.n)

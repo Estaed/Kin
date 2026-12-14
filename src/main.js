@@ -23,7 +23,7 @@ $('sound').onclick=()=>{
 }
 let W,H,D,mode='',drawing=[],cut=.5,moves=[],playback=null,pair=null,t=0,elapsed=0,last=0,acc=0,paused=false,holding=false
 let blocks=[],lab=false,blocked=0
-let view=[0,0,1],trace=[],pointer=null,contactTime=0
+let roll=0,view=[0,0,1],trace=[],pointer=null,contactTime=0
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 function size(){
   W=innerWidth;H=innerHeight;D=min(2,devicePixelRatio||1,2600/max(W,H))
@@ -60,10 +60,18 @@ function reset(){
   show('idle','Draw one continuous line.')
 }
 const waveLine=()=>Array.from({length:121},(_,i)=>[i/60-1,.21*sin(tau*i/120-.42)])
-function screen([x,y]){return [W*.5+(x-view[0])*view[2],H*.465-(y-view[1])*view[2]]}
-function world([x,y]){return [(x-W*.5)/view[2]+view[0],(H*.465-y)/view[2]+view[1]]}
+function turn(x,y,a){return [x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)]}
+function screen([x,y]){
+  const [a,b]=turn(x-view[0],y-view[1],roll)
+  return [W*.5+a*view[2],H*.465-b*view[2]]
+}
+function world([x,y]){
+  const [a,b]=turn((x-W*.5)/view[2],(H*.465-y)/view[2],-roll)
+  return [a+view[0],b+view[1]]
+}
 function gpu([x,y]){return [x*D,(H-y)*D]}
 function frameDrawing(){
+  roll=0
   let xs=drawing.map(p=>p[0]),ys=drawing.map(p=>p[1])
   view=[(min(...xs)+max(...xs))/2,(min(...ys)+max(...ys))/2,
     min(.72*W/max(.5,max(...xs)-min(...xs)),.47*H/max(.45,max(...ys)-min(...ys)),H*.72)]
@@ -113,12 +121,34 @@ function tick(){
     contactTime=pair.contact
     show('meet','They found each other.',contactTime.toFixed(1)+' seconds')
   }
+  framePair(a,b)
+}
+function framePair(a,b){
   const x=(a.pos[0]+b.pos[0])/2,y=(a.pos[1]+b.pos[1])/2
-  const dx=abs(a.pos[0]-b.pos[0]),dy=abs(a.pos[1]-b.pos[1])
-  const padding=max(a.size,b.size)*1.62
-  const target=min(.94*W/(dx+padding),.71*H/(dy+padding),.43*H)
-  const speed=dt*(view[2]>target?6:2.9)
-  view=[mix(view[0],x,dt*5),mix(view[1],y,dt*5),mix(view[2],target,speed)]
+  if(W<.9*H&&!reduced){
+    const aim=Math.atan2(b.pos[1]-a.pos[1],b.pos[0]-a.pos[0])
+    let d=Water.wrap((PI*.5-aim-roll)*2)*.5
+    if(pair.distance<.98||contactTime)d=0
+    roll+=clamp(d*dt*2.8,-dt*.95,dt*.95)
+  }else roll*=1-dt*4
+  // Fit the actual pose and a swept tail envelope in screen space.
+  let l=Infinity,r=-Infinity,lo=Infinity,hi=-Infinity
+  for(const k of pair.kids){
+    const pts=k.points()
+    for(let i=0;i<=24;i+=2){
+      const [u,v]=turn(pts[i][0]-x,pts[i][1]-y,roll)
+      const margin=k.size*(i===24?.335:i<4?.105:i<17?.218:.155)
+      l=min(l,u-margin);r=max(r,u+margin);lo=min(lo,v-margin);hi=max(hi,v+margin)
+    }
+  }
+  const [cx,cy]=turn((l+r)*.5,(lo+hi)*.5,-roll)
+  const tx=x+cx*.88,ty=y+cy*.88
+  const target=min(.899*W/(r-l),.644*H/(hi-lo),.615*H/max(a.size,b.size))
+  const speed=dt*(view[2]>target?7.2:2.4)
+  const [ox,oy]=turn(view[0]-x,view[1]-y,roll)
+  const px=mix(ox,cx*.88,dt*5),py=mix(oy,cy*.88,dt*5)
+  const safe=min(.49*W/max(px-l,r-px),.368*H/max(py-lo,hi-py))
+  view=[mix(view[0],tx,dt*5),mix(view[1],ty,dt*5),min(safe,mix(view[2],target,speed))]
 }
 function line(points,base,stroke,alpha=1,glow=0){
   if(!points.length)return
@@ -135,9 +165,10 @@ function ring([x,y],r,c,a=1,w=1){
 function hero(){
   const tm=reduced?0:t
   const phase=1.29+tm*.81
-  const len=min(.55*W,.82*H)
+  const narrow=W/H<.82
+  const len=narrow?min(.84*W,.49*H):min(.55*W,.82*H)
   const body=Water.anatomy([[0,0],[.5,.22],[1,0]])
-  const w=new Water.Swimmer(body,[.12,.72,5.7,.14,0],.24+.09*sin(tm*.55),phase)
+  const w=new Water.Swimmer(body,[.12,.72,5.7,.14,0],(narrow?.88:.24)+.09*sin(tm*.55),phase)
   const points=w.points().map(([x,y])=>gpu([W*.565+len*x,H*.432-len*(y+.037*sin(tm*.58))]))
   lens.body(points,len*D,phase,.37,.07)
 }
@@ -155,14 +186,14 @@ function paint(){
     ring(path[j],20+4*sin(t*2),'white',.28)
   }
   if(pair){
-    current?.draw(view,D)
+    current?.draw(view,D,roll)
     const age=pair.time-contactTime
     for(const k of pair.kids){
       const points=k.points().map(screen)
       if(pair.grow<1)line(points,k.index?'#ffab68':'#9aeaff',2,1-pair.grow,9)
       if(pair.grow>.01)lens.body(points.map(gpu),k.size*view[2]*D,k.w.phase,k.w.body.hash/4294967296,k.index,pair.grow,contactTime?1.8*Math.exp(-age*1.5):0)
     }
-    if(lab)Listener.panel(pair,ctx,screen,line,trace,blocked)
+    if(lab)Listener.panel(pair,ctx,screen,line,trace,blocked,roll)
     if(pointer)for(let i=0;i<3;i++)ring(pointer,8+((t*30+15*i)%45),'#b4f3ff',.8*(1-((t*30+15*i)%45)/45),1.5)
     if(contactTime&&age<2.5)for(let i=0;i<3;i++){
       let a=(age-.18*i)*.54

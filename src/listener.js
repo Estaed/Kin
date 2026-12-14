@@ -18,7 +18,7 @@ function waveform(arr){
     c.stroke()
   }
 }
-function focus(ctx,k,line,screen,now){
+function focus(ctx,k,line,screen,now,roll){
   const color=colors[k.index],points=k.points().map(screen)
   line(points,'#001523',3,.68)
   line(points,color,1.35,1)
@@ -28,7 +28,7 @@ function focus(ctx,k,line,screen,now){
   }
   const [x,y]=screen(k.pos),fade=max(0,1-(now-k.heard)*1.65)
   if(fade>0&&k.voice){
-    ctx.translate(x,y);ctx.rotate(-k.heading)
+    ctx.translate(x,y);ctx.rotate(-k.heading-roll)
     ctx.globalAlpha=.2+.76*fade
     ctx.beginPath();ctx.arc(0,0,43,-.31,.31)
     ctx.moveTo(42,0);ctx.lineTo(74,0);ctx.lineTo(68,-4);ctx.moveTo(74,0);ctx.lineTo(68,4)
@@ -36,11 +36,11 @@ function focus(ctx,k,line,screen,now){
   }
   ctx.restore()
 }
-function panel(pair,ctx,screen,line,trace,blocked){
+function panel(pair,ctx,screen,line,trace,blocked,roll){
   const latest=pair.calls.at(-1)
   for(const k of pair.kids){
     line(trace.map(p=>screen(p[k.index])),colors[k.index],1,.5)
-    focus(ctx,k,line,screen,pair.time)
+    focus(ctx,k,line,screen,pair.time,roll)
   }
   const b=pick('block')
   b.disabled=!!blocked

@@ -68,3 +68,8 @@
 - Improved — [Live listening view](qa/r13/desktop.png) exposes the actual channels, search reward component and a four-second hearing block. [The block survived the WAV](qa/r13/control.json) and contact shifted by 7.10 s.
 - Weak — [Portrait framing](qa/r13/phone.png) wastes vertical space at peak separation. The finish lacks the impact of the score.
 - Next — R14 reframe moving pairs in portrait, preserve the inverse pointer map, tighten the encounter, then test all four edges.
+
+## R14
+- Improved — [Pose-aware framing](qa/r14/phone.png) rotates the portrait camera. [Four layout checks](qa/r14/camera.json) found zero tracked spine points under controls and a worst inverse-map error under 1.4e-15.
+- Weak — The physical reunion is swift. After contact the finish lacks a visual memory of the line the visitor drew.
+- Next — R15 test a return of the exact hand by reversible collision in the last chord. Compare with the quiet ending and keep it only if it helps.
