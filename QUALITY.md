@@ -28,3 +28,8 @@
 - Improved — [100/100 unassisted](qa/r5/free.json), [40/40 distracted](qa/r5/light.json), [0/8 without propulsion](qa/r5/off.json). A missed approach now triggers a wider turn.
 - Weak — [Initial interference](qa/r5/orbit.json) trapped 26 of 38 pairs in an orbit. A longer pursuit is possible. Still no sensory experience.
 - Next — R6 build a living anatomical study, inspect macro shots and judge at normal size.
+
+## R6
+- Improved — [First](qa/r6/take0.png) and [second](qa/r6/take1.png) macro studies use layered parametric glass, internal organs, membranes and refractive highlights over the same simulated spine.
+- Weak — Flat water, clipped filaments and a milky eye. The regular tail edges look cut off.
+- Next — R7 light the water, shape the tails and inspect contrast and full-frame motion at multiple scales.
