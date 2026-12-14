@@ -43,3 +43,8 @@
 - Improved — [Browser walkthrough](qa/r8/walk.json) on a file URL accepts the hand, a split and reaches a real encounter. [Stage](qa/r8/sheet.jpg).
 - Weak — Subjects shrink on wide turns. Contact is quiet. The agents still receive a perfect bearing and there is no reason to care about the soundtrack.
 - Next — R9 replace perfect direction with sampled sound. Test loss of hearing and echoes. The guest should hear what the pair use.
+
+## R9
+- Improved — [Four sampled channels](qa/r9/signal.json) replace the exact bearing. [74/74 returns](qa/r9/return.json) and [44/44 led astray](qa/r9/distract.json), with [0/10 silent](qa/r9/deaf.json).
+- Weak — Pitch and timing have no musical shape yet. Sound propagation uses scaled units and an early echo.
+- Next — R10 perform a stereo score with the actual calls, test it by recording the live output and compare with a fixed bed.

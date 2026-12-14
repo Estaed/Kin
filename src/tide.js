@@ -21,7 +21,7 @@ function piece(line,size,index){
     w.x+=(body.line[i][0]+body.line[i+1][0])/(2*size*body.n)
     w.y+=(body.line[i][1]+body.line[i+1][1])/(2*size*body.n)
   }
-  return {w,mind,size,index,turn:0,speed:1,pos:[w.x*size,w.y*size],home:0,dir:w.a,
+  return {w,mind,size,index,turn:0,speed:1,pos:[w.x*size,w.y*size],voice:null,dir:w.a,heading:w.a,heard:0,
     points(){return w.points().map(([x,y])=>[x*size,y*size])}}
 }
 class Pair{
@@ -30,7 +30,7 @@ class Pair{
     this.line=line;this.cut=j/150;this.time=0;this.ticks=0;this.ratio=5
     this.kids=[piece(line.slice(0,j+1),2*this.cut,0),piece(line.slice(j).reverse(),2-2*this.cut,1)]
     this.distance=dist(...this.kids.map(k=>k.pos));this.farthest=this.distance;this.contact=0
-    this.seek=0;this.retry=0;this.grow=0;this.aim=null
+    this.hearing=true;this.calls=[];this.seek=0;this.retry=0;this.grow=0;this.aim=null
     const [a,b]=this.kids.map(k=>k.pos)
     this.axis=atan2(a[1]-b[1],a[0]-b[0])
   }
@@ -38,19 +38,32 @@ class Pair{
     const kids=this.kids,t=this.time=++this.ticks*dt
     this.grow=smooth(t/1.45)
     const home=this.contact>0
-    if(!this.seek&&this.distance>1.68&&t>2.9)this.seek=t
+    // Alternate calls every 1/6 second. Steering between calls uses
+    // the last estimate, never ground truth or the other swimmer's pose.
+    if(!home&&this.ticks%15===1){
+      const source=((this.ticks-1)/15)%2,receiver=kids[1-source],f=Song.notes[source]
+      const hearing=this.hearing?Song.listen(Song.channel(kids[source].pos,receiver.pos,
+        receiver.w.a,f,.095,.012,this.ticks),f):null
+      if(hearing){
+        receiver.heading=receiver.w.a+hearing.bearing
+        receiver.heard=t;receiver.voice=hearing
+      }
+      this.calls.push({source,t,f,hearing,pos:[...kids[source].pos]})
+      if(this.calls.length>120)this.calls.shift()
+    }
+    const recent=kids.every(k=>k.voice&&t-k.heard<.55)
+    const range=recent?(kids[0].voice.range+kids[1].voice.range)/2:0
+    if(!this.seek&&range>1.68&&t>2.9)this.seek=t
     // Missed nose-to-nose approach. Make room for another turn under power.
-    if(this.seek&&!home&&!this.aim&&this.distance<.62){
-      this.seek=0;this.retry++
-      this.axis=atan2(kids[0].pos[1]-kids[1].pos[1],kids[0].pos[0]-kids[1].pos[0])
+    if(this.seek&&!home&&!this.aim&&recent&&range<.67){
+      this.hearing=true;this.calls=[];this.seek=0;this.retry++
+      this.axis=kids[0].heading+PI
     }
     const away=!this.seek
     for(let i=0;i<2;i++){
-      const k=kids[i],o=kids[1-i],w=k.w
+      const k=kids[i],w=k.w
       if(k.mind.generation<12&&this.ticks%8===i*4)k.mind.learn()
-      let dx=o.pos[0]-k.pos[0],dy=o.pos[1]-k.pos[1]
-      let bearing=atan2(dy,dx)
-      let desired=away?this.axis+PI*i:bearing
+      let desired=away?this.axis+PI*i:(t-k.heard<.6?k.heading:k.dir)
       if(home)desired=this.heading+.8*sin((t-this.contact)*.42)+.4*(t-this.contact)
       if(this.aim&&i===0)desired=atan2(this.aim[1]-k.pos[1],this.aim[0]-k.pos[0])
       let error=wrap(desired-k.dir)
