@@ -1,0 +1,4 @@
+.codex/hooks.json
+.tmp/
+__pycache__/
+*.pyc

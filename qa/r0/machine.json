@@ -1,0 +1,179 @@
+{
+  "hub": {
+    "Alibaba-NLP--new-impl": {
+      "files": 2,
+      "empty": 0,
+      "largeMB": 0
+    },
+    "BAAI--bge-m3": {
+      "files": 5,
+      "empty": 0,
+      "largeMB": 0
+    },
+    "canberkkkkkk--ema-lightning": {
+      "files": 3,
+      "empty": 0,
+      "largeMB": 34
+    },
+    "cloud0day3--antalia-mini": {
+      "files": 3,
+      "empty": 0,
+      "largeMB": 30
+    },
+    "facebook--dinov2-base": {
+      "files": 3,
+      "empty": 0,
+      "largeMB": 346
+    },
+    "facebook--dinov2-small": {
+      "files": 3,
+      "empty": 0,
+      "largeMB": 88
+    },
+    "facebook--sam2.1-hiera-small": {
+      "files": 5,
+      "empty": 0,
+      "largeMB": 184
+    },
+    "google--embeddinggemma-2": {
+      "files": 13,
+      "empty": 0,
+      "largeMB": 1488
+    },
+    "google--owlv2-base-patch16-ensemble": {
+      "files": 8,
+      "empty": 0,
+      "largeMB": 619
+    },
+    "google--owlv2-large-patch14-ensemble": {
+      "files": 7,
+      "empty": 0,
+      "largeMB": 0
+    },
+    "google--siglip2-base-patch16-224": {
+      "files": 7,
+      "empty": 0,
+      "largeMB": 1500
+    },
+    "IDEA-Research--grounding-dino-tiny": {
+      "files": 8,
+      "empty": 0,
+      "largeMB": 689
+    },
+    "imageomics--bioclip-2": {
+      "files": 2,
+      "empty": 0,
+      "largeMB": 1710
+    },
+    "intfloat--multilingual-e5-small": {
+      "files": 10,
+      "empty": 0,
+      "largeMB": 470
+    },
+    "mobiuslabsgmbh--faster-whisper-large-v3-turbo": {
+      "files": 5,
+      "empty": 0,
+      "largeMB": 1617
+    },
+    "omlab--omdet-turbo-swin-tiny-hf": {
+      "files": 7,
+      "empty": 0,
+      "largeMB": 461
+    },
+    "openbmb--VoxCPM2": {
+      "files": 18,
+      "empty": 0,
+      "largeMB": 9914
+    },
+    "openmmlab-community--mm_grounding_dino_tiny_o365v1_goldg_v3det": {
+      "files": 6,
+      "empty": 0,
+      "largeMB": 692
+    },
+    "ozgurguler--ahenk-tts-tr": {
+      "files": 9,
+      "empty": 0,
+      "largeMB": 144
+    },
+    "Qwen--Qwen3.5-0.8B": {
+      "files": 13,
+      "empty": 0,
+      "largeMB": 1746
+    },
+    "Qwen--Qwen3.5-2B": {
+      "files": 13,
+      "empty": 0,
+      "largeMB": 4548
+    },
+    "Qwen--Qwen3.5-4B": {
+      "files": 14,
+      "empty": 0,
+      "largeMB": 9319
+    },
+    "ResembleAI--chatterbox": {
+      "files": 5,
+      "empty": 0,
+      "largeMB": 3191
+    },
+    "Systran--faster-whisper-large-v3": {
+      "files": 5,
+      "empty": 0,
+      "largeMB": 3087
+    },
+    "Systran--faster-whisper-medium": {
+      "files": 4,
+      "empty": 0,
+      "largeMB": 1527
+    },
+    "Systran--faster-whisper-small": {
+      "files": 4,
+      "empty": 0,
+      "largeMB": 483
+    },
+    "Systran--faster-whisper-small.en": {
+      "files": 3,
+      "empty": 0,
+      "largeMB": 0
+    },
+    "timm--vit_base_patch16_dinov3.lvd1689m": {
+      "files": 3,
+      "empty": 0,
+      "largeMB": 342
+    },
+    "timm--vit_small_patch14_dinov2.lvd142m": {
+      "files": 1,
+      "empty": 0,
+      "largeMB": 88
+    }
+  },
+  "browser": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "float": true,
+    "linear": true,
+    "webgpu": [
+      "nvidia",
+      "blackwell",
+      961,
+      true
+    ]
+  },
+  "ollama": [
+    "qwen3-embedding:0.6b",
+    "qwen3.5:9b",
+    "qwen3:8b",
+    "bge-m3:latest",
+    "nomic-embed-text:latest"
+  ],
+  "semantic": {
+    "shape": [
+      3,
+      1024
+    ],
+    "similarity": [
+      0.9999998173525062,
+      0.7325994890332652,
+      0.44191718380968387
+    ]
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 610.47, 8151 MiB"
+}

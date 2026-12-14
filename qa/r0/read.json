@@ -1,0 +1,975 @@
+[
+ {
+  "group": "skills",
+  "name": "anlat",
+  "chars": 5869,
+  "lines": 93,
+  "sha256": "4497bb4a7a57c2c7db346f25f5e9181dcc997ff2475e285a5e5c5339806e4021"
+ },
+ {
+  "group": "skills",
+  "name": "arayuz",
+  "chars": 10622,
+  "lines": 124,
+  "sha256": "d47bba9b559928ba6ba4b9bd5498a0a61a5f34d5e266801a7359afda95c08046"
+ },
+ {
+  "group": "skills",
+  "name": "atolye",
+  "chars": 8597,
+  "lines": 124,
+  "sha256": "cd33388ff17c64dbafb593ad073743cd7096576c52b2efac8040da45a8e13ac3"
+ },
+ {
+  "group": "skills",
+  "name": "blueprint",
+  "chars": 8207,
+  "lines": 105,
+  "sha256": "ff728b705dab65b87cd46946510a91abce50d88d0b2e516beba11ff7e6b6a4b7"
+ },
+ {
+  "group": "skills",
+  "name": "chef",
+  "chars": 29486,
+  "lines": 303,
+  "sha256": "20412cbdb062267595465de752766a736e9f567929fbfb56a1959714e172f8c4"
+ },
+ {
+  "group": "skills",
+  "name": "compass",
+  "chars": 6061,
+  "lines": 81,
+  "sha256": "93e97140b2d8f7a3f87dfee4096fe7d8b8a0c646d2ee6ca174d5fb26ff1608c7"
+ },
+ {
+  "group": "skills",
+  "name": "evolve",
+  "chars": 7846,
+  "lines": 95,
+  "sha256": "4c11424cc134623e78f97460741942be56d30a86afeae554b1b1a11672eee3b5"
+ },
+ {
+  "group": "skills",
+  "name": "eyear",
+  "chars": 11638,
+  "lines": 170,
+  "sha256": "aa95c108a3b0268707391f8b567286f666cf8c67499141ad812992282bd9b8de"
+ },
+ {
+  "group": "skills",
+  "name": "limit",
+  "chars": 4079,
+  "lines": 55,
+  "sha256": "baea6c2e0432b36cf985491074decf2397008d51876449c2e23d51a0bf8b7632"
+ },
+ {
+  "group": "skills",
+  "name": "maskot",
+  "chars": 13290,
+  "lines": 171,
+  "sha256": "193f07514182ba2666360d54ada943c176ad22c96c367951150ceae070aed810"
+ },
+ {
+  "group": "skills",
+  "name": "obje",
+  "chars": 24768,
+  "lines": 143,
+  "sha256": "5b05f14e5f912a5294f353cd51cb604c184b8e4e25a4ee278b80ebd7be58458c"
+ },
+ {
+  "group": "skills",
+  "name": "otopilot",
+  "chars": 18015,
+  "lines": 232,
+  "sha256": "0e2c5861196cb2d36f40c21e58b3e936184124419e5d19201b15a69fc1e38f8e"
+ },
+ {
+  "group": "skills",
+  "name": "plan-wave",
+  "chars": 12606,
+  "lines": 172,
+  "sha256": "8548234216cdc72ddb59f1b47726f71f575c44769cb6d307bd9797f81bc2d7f9"
+ },
+ {
+  "group": "skills",
+  "name": "readme",
+  "chars": 7625,
+  "lines": 107,
+  "sha256": "0828210cb8cd5537ac4284131e9f8a8139d2f39f5360f13603c71aa1395befd5"
+ },
+ {
+  "group": "skills",
+  "name": "research",
+  "chars": 15396,
+  "lines": 180,
+  "sha256": "35e1e83a83e88ba736eab802d2171af5f52d0546ee27483d2bca6a5ffbe18943"
+ },
+ {
+  "group": "skills",
+  "name": "swarm",
+  "chars": 6724,
+  "lines": 82,
+  "sha256": "39f533158f7725b8a7e4186165010a6c7717f7f124e7f66750671d10e9247d12"
+ },
+ {
+  "group": "skills",
+  "name": "tasarim",
+  "chars": 17511,
+  "lines": 162,
+  "sha256": "309323fc6175f3f2ce5896e87fcb770221989a4b789a98151a0978767012e7b3"
+ },
+ {
+  "group": "skills",
+  "name": "video-taktik",
+  "chars": 9199,
+  "lines": 108,
+  "sha256": "e15096ba2c3087a2a2e3f7872aa236eba0ed00c51c33c8bbfcb8d723f461a8f5"
+ },
+ {
+  "group": "skills",
+  "name": "create-statusline",
+  "chars": 6055,
+  "lines": 48,
+  "sha256": "09b518e85f74818ef1fc1e76cca69b805fe0f973e8da4d43a4c6141369faf509"
+ },
+ {
+  "group": "skills",
+  "name": "imagegen",
+  "chars": 19161,
+  "lines": 315,
+  "sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba"
+ },
+ {
+  "group": "skills",
+  "name": "match-settings-to-the-task",
+  "chars": 982,
+  "lines": 18,
+  "sha256": "4d901c4364191f7c79525ee7e8ab38807d5f3e9ec5b0aedc8340fbf6824bd901"
+ },
+ {
+  "group": "skills",
+  "name": "openai-docs",
+  "chars": 3062,
+  "lines": 22,
+  "sha256": "7dcd7d5ea2817d4069562a506b4381bb8b1b45f7d6ebe0e316bcaf36a341e2ac"
+ },
+ {
+  "group": "skills",
+  "name": "review-agent",
+  "chars": 2659,
+  "lines": 57,
+  "sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228"
+ },
+ {
+  "group": "skills",
+  "name": "skill-creator",
+  "chars": 15311,
+  "lines": 229,
+  "sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66"
+ },
+ {
+  "group": "skills",
+  "name": "skill-installer",
+  "chars": 3367,
+  "lines": 58,
+  "sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee"
+ },
+ {
+  "group": "skills",
+  "name": "computer-use",
+  "chars": 1481,
+  "lines": 29,
+  "sha256": "6fe86dbdd25a85dfe9fa20537554f06830c09385116f8ecf2d23dc9e952482de"
+ },
+ {
+  "group": "skills",
+  "name": "visualize",
+  "chars": 28775,
+  "lines": 301,
+  "sha256": "d9408b618e7babf8efcb6cf50b495bfa479fe98cd1709a64d77014515fb1517c"
+ },
+ {
+  "group": "skills",
+  "name": "cloud-desktop",
+  "chars": 7360,
+  "lines": 54,
+  "sha256": "463d5099b416ed3ca4e0772d9d2f16edd3d0f8c8dd4141910c537f0f189e8d6e"
+ },
+ {
+  "group": "skills",
+  "name": "runtime",
+  "chars": 7924,
+  "lines": 54,
+  "sha256": "53babd4e1b04ead7372eaafbdbcd8e56b08408a7f3815dffbd6090a538edba5b"
+ },
+ {
+  "group": "skills",
+  "name": "google-docs",
+  "chars": 12798,
+  "lines": 109,
+  "sha256": "d476fff22aa05892718fdaee013a1c6f96fae3a8f32d6634f6e49e204091fbc4"
+ },
+ {
+  "group": "skills",
+  "name": "google-drive",
+  "chars": 8801,
+  "lines": 59,
+  "sha256": "847189643c4b425ec6b3593c9317bce3ebf5204dfe110cd89cd97b7a2f250df0"
+ },
+ {
+  "group": "skills",
+  "name": "google-drive-comments",
+  "chars": 4315,
+  "lines": 46,
+  "sha256": "a3077375a8f7558b9e052c98047747b8a4a1a90a9a90b552009c28fcdadfe94a"
+ },
+ {
+  "group": "skills",
+  "name": "google-sheets",
+  "chars": 12241,
+  "lines": 151,
+  "sha256": "c7aeda01f544a43af23aca3091eec87a60669b93529d18663c5ebf4f4c2f90f8"
+ },
+ {
+  "group": "skills",
+  "name": "google-slides",
+  "chars": 15939,
+  "lines": 192,
+  "sha256": "f85bd1d7080becf8c043a3646b6c3a53fbcd6d2a77c62a15112b8d89e01a4b83"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-analytics-dashboard",
+  "chars": 1497,
+  "lines": 22,
+  "sha256": "cf5360fd8b197673bb237c52c603c97fa319c875c3dfa2cd8efff52d4422f513"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-business-review",
+  "chars": 1475,
+  "lines": 22,
+  "sha256": "27721fc1d67d1b41949caa75ac8f94f81952ff124406878af6524047929e60d2"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-design-report",
+  "chars": 1437,
+  "lines": 22,
+  "sha256": "563722f53854e606f8a9f87e37e72d7ef70a22d46d5836b8e4d6abfb1b79e9e0"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-experiment-analysis",
+  "chars": 1456,
+  "lines": 22,
+  "sha256": "0b05effc47df0a14f8e0c3e3597e6722224747435546385d38a2cae279bd20b9"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-financial-budget",
+  "chars": 1486,
+  "lines": 22,
+  "sha256": "c0b6b7a62a15597aaf2b1ec679e21da48f533b756127f0aef957cdfe9f3da738"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-investment-committee-memo",
+  "chars": 1496,
+  "lines": 22,
+  "sha256": "68abd08cfe5e073e3c446a3f675f44c5bf98f57434dba679e8acd8a763379a8b"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-legal-memorandum",
+  "chars": 1434,
+  "lines": 22,
+  "sha256": "51fb9d21baf6119c4ccb1903638a6bac0e859210de63460fffa7025d52e997e0"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-market-trends-report",
+  "chars": 1498,
+  "lines": 22,
+  "sha256": "d58d019b89cb6f292ac3ab991d561489eef477ff53ce05fb024a0c936f5af26a"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-minimal-letterhead",
+  "chars": 1470,
+  "lines": 22,
+  "sha256": "880ef094d4d0c89a7bde5ce9bbe4086625c186651e9e6efc8ba8bdd7cc77f9d5"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-operating-calendar",
+  "chars": 1500,
+  "lines": 22,
+  "sha256": "33bb660791a0b9a21628a42c34934932220203b6aabd84e98cb1b45327d0384c"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-operating-review",
+  "chars": 1483,
+  "lines": 22,
+  "sha256": "6d63c5cd025ffe936e7bab5db3023672bbaec26af55c2bb8b057d38c202c9c32"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-project-kickoff",
+  "chars": 1463,
+  "lines": 22,
+  "sha256": "aa893ebd89e7c8d1db4261d01cc2b1add35d78d00785871ccaaa5fc8db783ec9"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-project-tracker",
+  "chars": 1484,
+  "lines": 22,
+  "sha256": "d97d5be20189b7f53dd269b6e1c5f694eaf53e5a72f6559fcb1578911b7cda82"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-sales-pipeline",
+  "chars": 1482,
+  "lines": 22,
+  "sha256": "15cfeeedf440021f16ed3f3ad8c7c1ef6d48898b9447741e223d2fb41cfc9800"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-simple-dark-mode",
+  "chars": 1478,
+  "lines": 22,
+  "sha256": "b7c8d0c05f75878b9bc21e56a57c41ec1aa29700aca0a24822be0f9f1bd53207"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-simple-light-mode",
+  "chars": 1487,
+  "lines": 22,
+  "sha256": "7c68430c6cf57b55b457d4735dbd1a46b889bef135a32222902dd0848b6e1752"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-strategy-memorandum",
+  "chars": 1446,
+  "lines": 22,
+  "sha256": "51d7882ac94e8e57b323394825728c33925af878806e37277217c2dc12a912e5"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-system-design",
+  "chars": 1445,
+  "lines": 22,
+  "sha256": "87f7b7ed1b0d8410f5e5971cd7f7db9a4165e2f37069e97e52dbfb469b75a57c"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-team-alignment",
+  "chars": 1473,
+  "lines": 22,
+  "sha256": "26d7cafdcd1899a937b325c5d02ac57c162d45002153be33a934d35f81eb6110"
+ },
+ {
+  "group": "skills",
+  "name": "artifact-template-three-statement-forecast",
+  "chars": 1552,
+  "lines": 22,
+  "sha256": "74f4a5cccec0107b861548b157e04c51d9b58ec13a990c86394b4c529b8ecf41"
+ },
+ {
+  "group": "skills",
+  "name": "maintain-space",
+  "chars": 7923,
+  "lines": 57,
+  "sha256": "02b1e3f9db5832c88658bf148a1d4403fcb79b004f37a88652eadb9a2b10d506"
+ },
+ {
+  "group": "skills",
+  "name": "manage-schedules",
+  "chars": 8040,
+  "lines": 96,
+  "sha256": "1890e50928c3c0832cae351e4467dcd730895bc63df149fdf4eb0bb575dd58c3"
+ },
+ {
+  "group": "skills",
+  "name": "organize-space",
+  "chars": 8951,
+  "lines": 51,
+  "sha256": "fe553fb15809c972ae528d64917489e958f8cbf9432629caa79fd6da6b207da4"
+ },
+ {
+  "group": "skills",
+  "name": "page-comments",
+  "chars": 3379,
+  "lines": 50,
+  "sha256": "fc2025e5cdee08a50429143e3fd34a7437ba7172a02b52b1c13d1148316f1f5a"
+ },
+ {
+  "group": "skills",
+  "name": "write-page",
+  "chars": 4579,
+  "lines": 43,
+  "sha256": "9fd2430a2f18763ce213465398016986737aae657c3f29b85efb6a7be814e7d7"
+ },
+ {
+  "group": "skills",
+  "name": "plugin-management",
+  "chars": 3746,
+  "lines": 77,
+  "sha256": "cbc7d0291b63a1fd2b08eb318bb406c507c12eeb0ca33d9d1428552b61443d17"
+ },
+ {
+  "group": "skills",
+  "name": "sites",
+  "chars": 13739,
+  "lines": 171,
+  "sha256": "b3b6c890c559c422387882e8b2324487b2dc179d9881b933c63043ef1eea1ed1"
+ },
+ {
+  "group": "skills",
+  "name": "sites-remix",
+  "chars": 7346,
+  "lines": 51,
+  "sha256": "34a249750d98e38f676fa391819593ab5c14e5f46f9137832a8c49180d47022d"
+ },
+ {
+  "group": "skills",
+  "name": "video-understanding",
+  "chars": 3639,
+  "lines": 45,
+  "sha256": "53d6a48a3291eeb4da12a7425674db2c943fc1674d932ec7553ceee7fe0d3c7b"
+ },
+ {
+  "group": "skills",
+  "name": "visualize",
+  "chars": 31025,
+  "lines": 318,
+  "sha256": "4a24dd004e9a255b96ef03bfc854e0f0f74a0d8d9e7166b0f880658b47d8e7bb"
+ },
+ {
+  "group": "skills",
+  "name": "create-pet",
+  "chars": 17353,
+  "lines": 171,
+  "sha256": "841354fb8116f8fdfd3b643b30828f5180196c594d3fed9b669b948b88892af1"
+ },
+ {
+  "group": "skills",
+  "name": "pets",
+  "chars": 3552,
+  "lines": 49,
+  "sha256": "1bf5d45fd6a6390aab777229293fb05cef7cf898aac882f8955e40c378e52fcd"
+ },
+ {
+  "group": "skills",
+  "name": "update-pet",
+  "chars": 4272,
+  "lines": 43,
+  "sha256": "c63c98d67b6ad781a72a8f9837ba1fb5e2d2a8054a2562e4025890a97d8a0e67"
+ },
+ {
+  "group": "skills",
+  "name": "documents",
+  "chars": 14572,
+  "lines": 157,
+  "sha256": "4d0d14251466713b13a82eda8eee03c63497c4b7596ab4eab81d4286dcb5fc7e"
+ },
+ {
+  "group": "skills",
+  "name": "pdf",
+  "chars": 8576,
+  "lines": 173,
+  "sha256": "cf00a6ecae684265a7694cb4f5a6c74bdf182dd11f873bdb2f8415969ee42f6a"
+ },
+ {
+  "group": "skills",
+  "name": "presentations",
+  "chars": 40143,
+  "lines": 263,
+  "sha256": "03ab6db9f3bfe5dc4b7563ab79727f15eb9dd9ce977dd2f5087bce4b4cfdbaef"
+ },
+ {
+  "group": "skills",
+  "name": "excel-live-control",
+  "chars": 71858,
+  "lines": 512,
+  "sha256": "1c27488fa2a59ce2cc8925a12527ee9c7aa40ccf0701f3f2719ab17858586e8b"
+ },
+ {
+  "group": "skills",
+  "name": "spreadsheets",
+  "chars": 39420,
+  "lines": 315,
+  "sha256": "8e86e2c020a37917cf783e07ffa331ff260295f93481e219307013f702fe2992"
+ },
+ {
+  "group": "skills",
+  "name": "template-creator",
+  "chars": 19034,
+  "lines": 206,
+  "sha256": "f1d14fd2847a2e879611a8b8f872f5dc4676a0607958d015274d2dc61e812deb"
+ },
+ {
+  "group": "references",
+  "name": "3d",
+  "chars": 44406,
+  "lines": 357,
+  "sha256": "1571211cdbaad26252d4173947d8c4f79bb8aa84a190f1a8989fd32363af8e7b"
+ },
+ {
+  "group": "references",
+  "name": "craft",
+  "chars": 50341,
+  "lines": 327,
+  "sha256": "3258d6cd3b16358d771209b06bd53d68756f59d12513493fc32438226bba57f6"
+ },
+ {
+  "group": "references",
+  "name": "history",
+  "chars": 15037,
+  "lines": 105,
+  "sha256": "8f649326753df8a1bb99805551795955564d1ae08b74d84eb48cb0a93f92dedf"
+ },
+ {
+  "group": "references",
+  "name": "kit",
+  "chars": 76531,
+  "lines": 481,
+  "sha256": "2ba57e21d3bc49c7a2026aba339f73ba2188c979dccedcbd61f27d57174d9523"
+ },
+ {
+  "group": "references",
+  "name": "motion",
+  "chars": 22599,
+  "lines": 166,
+  "sha256": "d40df978e19ef025a3d4a9b57c451b5ce7bbbb2ed553c092f8fe11b2e5f126d8"
+ },
+ {
+  "group": "references",
+  "name": "react",
+  "chars": 3907,
+  "lines": 44,
+  "sha256": "0236ca1a269cf6fb4a6ba07e32c5ac827787f7f5395b1549dfcff44a9cb1d522"
+ },
+ {
+  "group": "references",
+  "name": "verify",
+  "chars": 43736,
+  "lines": 350,
+  "sha256": "5ab89a45618104a0b3d05f551b4bff2edad8b92f39037fe1689599a080eab8d2"
+ },
+ {
+  "group": "references",
+  "name": "walkthrough",
+  "chars": 5252,
+  "lines": 75,
+  "sha256": "4d157e0169080a6ed44d5b06de0a5de2931baf3d0fac30283d2644dd66506dfa"
+ },
+ {
+  "group": "references",
+  "name": "webgl",
+  "chars": 60963,
+  "lines": 473,
+  "sha256": "7b7a918ee773f5bb5185e77b4a51a226cccd4618f8462c35de3b3a0ecd1acabf"
+ },
+ {
+  "group": "references",
+  "name": "DESIGN-expression",
+  "chars": 20788,
+  "lines": 235,
+  "sha256": "eb6917e5e1ad4b5c705497de909fd801be3f8d076f3744f5ea5de6c8c02b1e18"
+ },
+ {
+  "group": "dictionary",
+  "name": "Beyin-Sozlugu",
+  "chars": 87016,
+  "lines": 196,
+  "sha256": "900dcc5c4e5ee67b5b67a05f2001c7ac1752b08d7212316588f8c9120f9cca10"
+ },
+ {
+  "group": "cards",
+  "name": "Afterimage",
+  "chars": 1333,
+  "lines": 27,
+  "sha256": "c2cb4d053f4f2d69421c142bfb822de9e54c17d9c52c8ad602f96d262be7d6c6"
+ },
+ {
+  "group": "cards",
+  "name": "Arena-Test",
+  "chars": 1010,
+  "lines": 15,
+  "sha256": "d90369876e4d9b11512afcb9cd75f38dc4103c1a29d504ba3a7e480f4c457534"
+ },
+ {
+  "group": "cards",
+  "name": "AvenoxKiyas",
+  "chars": 1136,
+  "lines": 17,
+  "sha256": "4596b31a55403ce45836526e0feb7daaa52e649ad3d1bc6405afd3f4c4bfa76e"
+ },
+ {
+  "group": "cards",
+  "name": "Crosscheck",
+  "chars": 1822,
+  "lines": 28,
+  "sha256": "031aa915277c050c2cdbee154966ad8514e20f03c4392d4af26b38d023e0dfd6"
+ },
+ {
+  "group": "cards",
+  "name": "DexterLab",
+  "chars": 1672,
+  "lines": 18,
+  "sha256": "32f536e4e891ec8aabc40ab40256c45440be87c90fa27502928b9b6a3f5db40b"
+ },
+ {
+  "group": "cards",
+  "name": "Evolve",
+  "chars": 2623,
+  "lines": 40,
+  "sha256": "480ba9528bcf3d9f36b7d994760e77a344adb5534261c3651605dbcea5313c56"
+ },
+ {
+  "group": "cards",
+  "name": "FishNT-v2",
+  "chars": 2243,
+  "lines": 36,
+  "sha256": "2a24d9b57d70dc803b4592b18e6ec85a9db80d07afa8e7f9471e0598d4681bf8"
+ },
+ {
+  "group": "cards",
+  "name": "MapBrawl",
+  "chars": 4857,
+  "lines": 54,
+  "sha256": "47255364049a23d5aac0018a47513ecea42c37203bbe3d73afc13b680406c840"
+ },
+ {
+  "group": "cards",
+  "name": "NeoMyelin",
+  "chars": 2993,
+  "lines": 40,
+  "sha256": "d9e6b77d18ba0593e87488000a5ac9f9b061ca92e0395be191590f82f28a4d9f"
+ },
+ {
+  "group": "cards",
+  "name": "Project-Ignition",
+  "chars": 956,
+  "lines": 17,
+  "sha256": "383aceec19066f0ccfb02c42438eb3ea5238d88b2dfc2fcd9a1d95401824d338"
+ },
+ {
+  "group": "cards",
+  "name": "Readmark",
+  "chars": 1199,
+  "lines": 23,
+  "sha256": "09ce071e35ff3031b17c687ea88fb898dae3b6cce2a3ffc4e00e2ea1103f53ef"
+ },
+ {
+  "group": "cards",
+  "name": "Scalpel",
+  "chars": 1901,
+  "lines": 17,
+  "sha256": "705ab7add73123ed9aec77908bf9280299b8f74f18f8776e056ebd87b65256b3"
+ },
+ {
+  "group": "cards",
+  "name": "Studio",
+  "chars": 977,
+  "lines": 20,
+  "sha256": "aeeec294171f2c2eb1085fcc799f0aefadd66d225223b89dcc55e5e756cbed0f"
+ },
+ {
+  "group": "cards",
+  "name": "WhatIf",
+  "chars": 3480,
+  "lines": 42,
+  "sha256": "27b8562340cb02b65011b18ac24c36012ed5a77158de5505b75baaf264bb92b1"
+ },
+ {
+  "group": "cards",
+  "name": "Workflow-Test",
+  "chars": 3566,
+  "lines": 61,
+  "sha256": "3a5bdad46047dbf073bbeec3b137760ae1c9d7ab80e885d3082fcef312cc9b36"
+ },
+ {
+  "group": "cards",
+  "name": "YeniKanal",
+  "chars": 1399,
+  "lines": 20,
+  "sha256": "95f5eff9e645373d02c57f0d8c9f197bc9b646149de3b45d6074d020368e4fcb"
+ },
+ {
+  "group": "lessons",
+  "name": "8gb-gpuda-yerel-ajan-modelleri",
+  "chars": 6946,
+  "lines": 61,
+  "sha256": "4cfa3f02a70907f8df6440fe2c0b88a894ebc3834eba9d437332050a7fe82c39"
+ },
+ {
+  "group": "lessons",
+  "name": "gpu-ckarmn-zamanlarken-cuda-senkronizasyonu-87e07e67",
+  "chars": 1736,
+  "lines": 21,
+  "sha256": "8240d16eb77a6fed0a42bd1b0a4fd7ec171dfd2c27b3a5a2d649133c5df663a8"
+ },
+ {
+  "group": "lessons",
+  "name": "gpu-super-resolution-ama-venvleri",
+  "chars": 2581,
+  "lines": 35,
+  "sha256": "0766086305e4379b5a240cf347032f285bacf1892b8aa0de56e0f42004d23863"
+ },
+ {
+  "group": "lessons",
+  "name": "hibrit-laptopta-headless-chromium-igpu-secer",
+  "chars": 3004,
+  "lines": 31,
+  "sha256": "b4b8083b2cb98093a92d162ae16021da7aa21e6449353ce2ab6febe4ee16f26d"
+ },
+ {
+  "group": "lessons",
+  "name": "guzellik-modeli-puani-kadraja-duyarli",
+  "chars": 2010,
+  "lines": 17,
+  "sha256": "bbc4fd1be5daaecb7664babff42692368e00f1f264bd6b0849975cb2bb1d51ee"
+ },
+ {
+  "group": "lessons",
+  "name": "turkce-yerel-tts-modelleri",
+  "chars": 5671,
+  "lines": 66,
+  "sha256": "ed2bf70431da493bb4409585a545316b717bc671a9f2e5d242fc5e07121c6950"
+ },
+ {
+  "group": "lessons",
+  "name": "earshot-olcumu-guvenilir-etiketi-degil",
+  "chars": 4225,
+  "lines": 59,
+  "sha256": "4bc0a583c467187ed388f5b37d26f1698a1ebff37a378701d2a95c49883fa4f7"
+ },
+ {
+  "group": "lessons",
+  "name": "muzik-cumle-ortasinda-kisilmaz",
+  "chars": 1850,
+  "lines": 23,
+  "sha256": "4aa184974640b90b2e18228dc31a45047ee340bc8aba16f866972b1bcebe76af"
+ },
+ {
+  "group": "lessons",
+  "name": "model-degistirmeden-once-hata-korelasyonu",
+  "chars": 2015,
+  "lines": 24,
+  "sha256": "cc8b3e5d9fd82168f28ccbec640ea2cbcc3f121f260fc3e62174af4b989f7dd8"
+ },
+ {
+  "group": "lessons",
+  "name": "eldekini-okuyan-model-bambaska-yolu-bulamaz",
+  "chars": 2470,
+  "lines": 25,
+  "sha256": "693cb6d30a2cb93d164599589a87fe13b3bc8fa70f4ad951b45dbfb56e4bac0d"
+ },
+ {
+  "group": "lessons",
+  "name": "ajan-ciktilarinda-aday-uretimi-ve-kalite-citasi",
+  "chars": 4802,
+  "lines": 46,
+  "sha256": "04d99bd69071030e05c7ca579b56761ad095984097fa2d0061e5b27b825e8e38"
+ },
+ {
+  "group": "lessons",
+  "name": "maskot-geometrisi-3d-manken-ve-yuz-projeksiyonu",
+  "chars": 8783,
+  "lines": 95,
+  "sha256": "65d7d04df5261e5097b7b59a12599e016c9851255daf26aa975d8d9980877ee2"
+ },
+ {
+  "group": "lessons",
+  "name": "opus-motion-render-sozlesmesi-ve-ses-senkronu",
+  "chars": 4252,
+  "lines": 56,
+  "sha256": "2452a49e241b097b25d3e06651040ca6aacd89796dbce9f642bb5eaf50cf840d"
+ },
+ {
+  "group": "lessons",
+  "name": "gemini-embedding-2-ve-embeddinggemma-2-ayri-modeller",
+  "chars": 4951,
+  "lines": 51,
+  "sha256": "cf10abc59cf3883eb2f392a98507dc4a5ff2e6ab65018ce573b20bb408105f88"
+ },
+ {
+  "group": "lessons",
+  "name": "video-yapiminda-kalite-ana-dongu-modelinden-mi",
+  "chars": 3059,
+  "lines": 39,
+  "sha256": "e1f2572e38b212f9d3443832515684acb2bd65f0651c2ef46f14de009cf8e43f"
+ },
+ {
+  "group": "lessons",
+  "name": "fair-turn-simulasyonu-her-da-doygun-f4af3625",
+  "chars": 2366,
+  "lines": 25,
+  "sha256": "bbbb0f632d392677ae29494f11d88ca4fee88dfe181817cc4fbd35c49120c259"
+ },
+ {
+  "group": "lessons",
+  "name": "gsap-fromto-render-sirasinda-kaybolur",
+  "chars": 1600,
+  "lines": 24,
+  "sha256": "211c248fba12d0e9856fc99a89ab069a1c0d8aed8cb6e32900de8579103abef5"
+ },
+ {
+  "group": "lessons",
+  "name": "headless-edge-toplu-png-render-tuzagi",
+  "chars": 2724,
+  "lines": 45,
+  "sha256": "ec6acdeda39a56ff81435153d97597a469b6a63a3be572fb4ecf3e6f05ede1c3"
+ },
+ {
+  "group": "lessons",
+  "name": "gpu-bos-sinyali-ayri-dosya-olmali",
+  "chars": 947,
+  "lines": 15,
+  "sha256": "a09f840ffba716577be487c66ab2a385c4d5d66cb582e526a45b6ff1d788e00d"
+ },
+ {
+  "group": "lessons",
+  "name": "referans-gorselle-koleksiyon-figuru-uretimi",
+  "chars": 2642,
+  "lines": 36,
+  "sha256": "e6bac01ffe7f194ffbefa2af756660cedf6f62a58766f8745741fd888448c021"
+ },
+ {
+  "group": "lessons",
+  "name": "ace-music-flash-cizirti-ve-prompt-plani",
+  "chars": 7798,
+  "lines": 57,
+  "sha256": "26ef21860215ffd869d1ecc06bc63163f0864141632a244820dd6a4476b3c617"
+ },
+ {
+  "group": "lessons",
+  "name": "astra-ses-video-codex-cli-iletmiyor",
+  "chars": 1666,
+  "lines": 15,
+  "sha256": "dcbf8d788b98f75316ea3afc192050359749ca4c88dfd456d843545281f6c79e"
+ },
+ {
+  "group": "Afterimage",
+  "name": "README",
+  "chars": 5318,
+  "lines": 92,
+  "sha256": "4cc1d49161c120d11f4192b75ce497d8b7e2f52f469b440b650b2de07e56daf2"
+ },
+ {
+  "group": "Afterimage",
+  "name": "blueprint",
+  "chars": 3179,
+  "lines": 34,
+  "sha256": "e3aec81e6d3aec84d6f4f093e619d0da4db78ee3f1c51228c1aaba7b78980b2d"
+ },
+ {
+  "group": "Afterimage",
+  "name": "QUALITY",
+  "chars": 6757,
+  "lines": 81,
+  "sha256": "34029e95e719bd9bfae7da187610adad3b2d901023d5f25c230116c58ab7e26f"
+ },
+ {
+  "group": "Afterimage",
+  "name": "IDEAS",
+  "chars": 5695,
+  "lines": 34,
+  "sha256": "8a8eb20f20cea2e85944c924fe0a257bf8a287f8d7229fc37214184f24ca692c"
+ },
+ {
+  "group": "Afterimage",
+  "name": "CHANGELOG",
+  "chars": 536,
+  "lines": 10,
+  "sha256": "4f0a6e98ca1eb8c7576fff0d40623cba802e51620575a0bad9eb3609a6239457"
+ },
+ {
+  "group": "WhatIf",
+  "name": "CHANGELOG",
+  "chars": 912,
+  "lines": 15,
+  "sha256": "1f74cb6932477d58039fb80581f2aada9ca294200c7062f6a104285dce8c21de"
+ },
+ {
+  "group": "Blender",
+  "name": "README",
+  "chars": 336,
+  "lines": 7,
+  "sha256": "980b85cde8eb8abe1b662368c5f21a1d34621707f3a6df4208893f52da5bd340"
+ },
+ {
+  "group": "Studio",
+  "name": "blueprint",
+  "chars": 1479,
+  "lines": 34,
+  "sha256": "845b7ab92cddd84f665166fe48930ba54904f36a842ffddbc2a4a261e4d4d643"
+ },
+ {
+  "group": "Studio",
+  "name": "CHANGELOG",
+  "chars": 948,
+  "lines": 15,
+  "sha256": "b49aa521d894a05daae63484c680846095b135ceda587e84f3c7b4aebc95c8fb"
+ },
+ {
+  "group": "MapBrawl",
+  "name": "blueprint",
+  "chars": 14376,
+  "lines": 167,
+  "sha256": "0f247d492d6d8958203c6cfa9dd2f60d5a4eed5642cf014c813e1e481d965b2d"
+ },
+ {
+  "group": "MapBrawl",
+  "name": "CHANGELOG",
+  "chars": 5669,
+  "lines": 68,
+  "sha256": "796f9666f535c151c649bafc0cf54492a657bd129565253691d4d98a733e0b74"
+ },
+ {
+  "group": "FishNTV2",
+  "name": "blueprint",
+  "chars": 27582,
+  "lines": 182,
+  "sha256": "44479e27b77a4280ed7d2f89d4c69b49f7f7bae738c8dc2a43f054fd8a2a939c"
+ },
+ {
+  "group": "FishNTV2",
+  "name": "CHANGELOG",
+  "chars": 28639,
+  "lines": 423,
+  "sha256": "5e1a2a11b792fcfc3cacb935f66be687d19e9191486fd4558151e4041e15f2e1"
+ },
+ {
+  "group": "Scalpel",
+  "name": "blueprint",
+  "chars": 13236,
+  "lines": 157,
+  "sha256": "44990b264b8bdf7eacc727994530aa10cf4e565362836a81ac87eb0cb02c592f"
+ },
+ {
+  "group": "Scalpel",
+  "name": "CHANGELOG",
+  "chars": 2921,
+  "lines": 45,
+  "sha256": "d84f95b4cd7da2807c8d59023e9326fa03360fa4f5149a61f305f47d32d03ab7"
+ },
+ {
+  "group": "YeniKanal",
+  "name": "blueprint",
+  "chars": 1482,
+  "lines": 34,
+  "sha256": "d34bcea2a712588122ecb15d0977b85aeeb597f4fc809638acb842a19bc8ab01"
+ },
+ {
+  "group": "DexterLab",
+  "name": "blueprint",
+  "chars": 1482,
+  "lines": 34,
+  "sha256": "ea7ba01da8de43405f5be5eac9425a5cd740fbf4fc16c86c3ec75d6bcb49a4f1"
+ }
+]

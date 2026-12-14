@@ -1,0 +1,19 @@
+CLAUDE  (plan: pro, 20$/ay)  [veri 14dk eski]
+  5 saatlik                9%  [##..................] sifirlanir: 4s 29dk sonra
+                         hız: veri yok
+  7 gunluk                39%  [########............] sifirlanir: 5 gun 12s sonra
+                         hız: veri yok
+  kapı                   kapı bu havuzu okuyamıyor (taze veri yok): yeni ajan reddedilir · eşik 97
+  ! banked reset okunamadi; hak yok anlamina gelmez
+  ! sunucu bu okumada kademe vermedi; son sunucu okuması pro kullanildi (jeton ai)
+  ! canli uc okunamadi (uc HTTP 429, ~13 sn sonra yeniden denenecek (KOTA degil)), sayilar DURUM SATIRI gozleminden -- 14dk eski, sifirlanma saatleri durum satirindan
+
+CODEX / GPT  (plan: plus, 20$/ay)  [veri 0dk eski]
+  birincil (5 saatlik)    17%  [###.................] sifirlanir: 4s 30dk sonra
+                         hız: +41.8 puan/saat · bu hızla kapıya ~1s 54dk
+  haftalik (7 gunluk)     22%  [####................] sifirlanir: 6 gun 11s sonra
+                         hız: +8.4 puan/saat · bu hızla kapıya ~8s 55dk
+  kapı                   kapıya 75 puan (haftalik (7 gunluk)) · eşik 97
+
+ANTIGRAVITY / agy  [veri 3dk eski]
+  Gemini 7 gunluk         13%  [###.................] sifirlanir: 5 gun 4s sonra
