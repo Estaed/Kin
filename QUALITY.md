@@ -48,3 +48,8 @@
 - Improved — [Four sampled channels](qa/r9/signal.json) replace the exact bearing. [74/74 returns](qa/r9/return.json) and [44/44 led astray](qa/r9/distract.json), with [0/10 silent](qa/r9/deaf.json).
 - Weak — Pitch and timing have no musical shape yet. Sound propagation uses scaled units and an early echo.
 - Next — R10 perform a stereo score with the actual calls, test it by recording the live output and compare with a fixed bed.
+
+## R10
+- Improved — [Stereo performance](qa/r10/responsive.wav) adds the actual PCM calls to the [fixed chord bed](qa/r10/fixed.wav). Its [peak](qa/r10/levels.json) is 0.723 at a 9.28 s contact time.
+- Weak — Responsive timing is audible but its direction is invisible. No water is disturbed. A restart on a missed approach also cleared the call history and restored hearing. Fixed in tide.js.
+- Next — R11 simulate a persistent two-color wake on the GPU and test its causal relation to hand, motion and contact.

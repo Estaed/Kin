@@ -6,6 +6,18 @@ const {sin,cos,PI,hypot,atan2,exp,sqrt}=Math,tau=PI*2
 const rate=24000, speed=144, length=1200, radius=.078
 const notes=[220,329.6275569]
 const cache=new Map()
+const theme=[
+  [50,57,62,64,57,62,54,57,50,66,57,64,62,57,54,64],
+  [47,54,57,62,54,66,57,64,50,62,54,61,57,62,54,69],
+  [43,50,59,62,54,57,59,66,50,62,55,59,57,62,54,64],
+  [45,52,57,61,52,62,57,64,50,57,52,64,57,61,52,57]
+]
+const hz=m=>440*2**((m-69)/12)
+function pitch(i,seed){
+  const bar=theme[(i>>4)%4]
+  const pos=i%16,step=(seed>>>(pos*2))&3
+  return hz(bar[pos%4===0||step>1?pos:(pos+2+step*2)%16])
+}
 function call(f){
   if(cache.has(f))return cache.get(f)
   const samples=new Float32Array(rate*.85),C=new Float64Array(length),S=C.slice()
@@ -54,5 +66,5 @@ function listen(buffers,f){
   if(strength<.004||hypot(x,y)<.3)return null
   return {bearing:atan2(y,x),range:Math.max(.1,.35/strength-1),strength}
 }
-root.Song={channel,listen,call,notes,rate}
+root.Song={channel,listen,call,notes,rate,pitch,hz}
 })(globalThis);

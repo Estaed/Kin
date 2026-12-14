@@ -8,6 +8,18 @@ let lens
 try{lens=new Lens($('water'))}catch(e){
   $('alert').textContent=e.message;$('alert').hidden=false;throw e
 }
+let music=null,audioBase=null,enabled=true
+function startMusic(){
+  if(!window.AudioContext)return
+  if(!music)music=new Score.Orchestra(new AudioContext(),+enabled)
+  if(!paused&&music.ac.state!=='running')music.ac.resume()
+}
+$('sound').onclick=()=>{
+  enabled=!enabled;startMusic();music?.volume(enabled)
+  $('waves').setAttribute('d',enabled?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6M22 9l-6 6')
+  $('sound').setAttribute('aria-label',enabled?'Mute':'Unmute')
+  $('sound').title=enabled?'Mute (M)':'Unmute (M)'
+}
 let W,H,D,mode='',drawing=[],cut=.5,selected=0,pair=null,t=0,elapsed=0,last=0,acc=0,paused=false,holding=false
 let view=[0,0,1],trace=[],pointer=null,contactTime=0
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -35,12 +47,13 @@ function show(which,text,extra=''){
 }
 function pause(flag){
   paused=flag
+  if(music)flag?music.ac.suspend():music.ac.resume()
   $('pause').title=flag?'Resume (Space)':'Pause (Space)'
   $('pause').setAttribute('aria-label',flag?'Resume':'Pause')
   $('pause').querySelector('path').setAttribute('d',flag?'M7 5l11 7-11 7z':'M8 5v14M16 5v14')
 }
 function reset(){
-  pause(false);pair=null;holding=false;pointer=null;cut=.5;trace=[];drawing=[]
+  music?.stop();pause(false);pair=null;holding=false;pointer=null;cut=.5;trace=[];drawing=[]
   show('idle','Draw one continuous line.')
 }
 const waveLine=()=>Array.from({length:121},(_,i)=>[i/60-1,.21*sin(tau*i/120-.42)])
@@ -53,11 +66,12 @@ function frameDrawing(){
     min(.72*W/max(.5,max(...xs)-min(...xs)),.47*H/max(.45,max(...ys)-min(...ys)),H*.72)]
 }
 function ink(points){
-  drawing=Tide.normalized(points)
+  startMusic();music?.pluck(69);drawing=Tide.normalized(points)
   frameDrawing()
   show('divide','Where should it split?','Choose a point along the line.')
 }
 function release(){
+  startMusic();music?.stop();audioBase=null
   pair=new Tide.Pair(drawing,cut)
   trace=[];contactTime=0;holding=false;pointer=null
   frameDrawing()
@@ -70,6 +84,11 @@ function tick(){
   if(!pair)return
   pair.aim=pointer&&mode==='swim'?world(pointer):null
   pair.tick()
+  if(music){
+    const now=music.ac.currentTime
+    if(audioBase===null||Math.abs(audioBase+pair.time-now)>.095)audioBase=now+.035-pair.time
+    music.play(pair,audioBase)
+  }
   const [a,b]=pair.kids
   if(pair.ticks%4===0){
     trace.push([a.points()[0],b.points()[0]])
@@ -151,6 +170,7 @@ function input(p){
 hand.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0||paused)return
   if(mode==='idle'||mode==='meet'){reset();show('draw','')}
+  startMusic();if(mode==='draw')music?.pluck(62)
   holding=true;hand.setPointerCapture(e.pointerId);input([e.clientX,e.clientY])
 }
 hand.onpointermove=e=>{
@@ -180,6 +200,7 @@ addEventListener('keydown',e=>{
   }
   if(mode==='divide'&&['ArrowLeft','ArrowRight'].includes(e.key))cut=clamp(cut+(e.key==='ArrowLeft'?-.02:.02),.255,.745)
   if(e.code==='KeyR')reset()
+  if(e.code==='KeyM')$('sound').click()
   if(e.code==='KeyF')$('full').click()
   if(e.code==='Space'&&pair&&e.target.tagName!=='BUTTON'){e.preventDefault();pause(!paused)}
 })
