@@ -1,0 +1,142 @@
+[
+ {
+  "mode": "idle",
+  "t": 0.12222222222222223,
+  "cut": 0.5,
+  "gl": 0,
+  "time": null,
+  "contact": null,
+  "view": [
+   0,
+   0,
+   1
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ {
+  "mode": "divide",
+  "t": 0.12222222222222223,
+  "cut": 0.5,
+  "gl": 0,
+  "time": null,
+  "contact": null,
+  "view": [
+   0.017715265231444843,
+   0.013411272514254335,
+   552.96
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ {
+  "mode": "swim",
+  "t": 0.8777777777777767,
+  "cut": 0.5,
+  "gl": 0,
+  "time": 0.7555555555555555,
+  "contact": 0,
+  "view": [
+   0.015973653471422506,
+   -0.0019582907836552836,
+   316.0533285085049
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ {
+  "mode": "swim",
+  "t": 2.477777777777771,
+  "cut": 0.5,
+  "gl": 0,
+  "time": 2.3555555555555556,
+  "contact": 0,
+  "view": [
+   -0.008406300788322166,
+   -0.02247671686652862,
+   320.8670767044386
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ {
+  "mode": "swim",
+  "t": 4.077777777777766,
+  "cut": 0.5,
+  "gl": 0,
+  "time": 3.9555555555555557,
+  "contact": 0,
+  "view": [
+   -0.026723211102505806,
+   0.001167464097487773,
+   249.8614738724176
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ {
+  "mode": "swim",
+  "t": 6.377777777777758,
+  "cut": 0.5,
+  "gl": 0,
+  "time": 6.2555555555555555,
+  "contact": 0,
+  "view": [
+   0.00616228484607122,
+   0.0028098320347236918,
+   185.6349762044507
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ {
+  "mode": "swim",
+  "t": 7.811111111111086,
+  "cut": 0.5,
+  "gl": 0,
+  "time": 7.688888888888889,
+  "contact": 0,
+  "view": [
+   0.021150710174548334,
+   0.00036428217018226586,
+   223.552384894088
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ {
+  "mode": "swim",
+  "t": 8.87777777777775,
+  "cut": 0.5,
+  "gl": 0,
+  "time": 8.755555555555556,
+  "contact": 0,
+  "view": [
+   0.03234970850142307,
+   -0.007264769442126261,
+   261.31875566098677
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ {
+  "mode": "meet",
+  "t": 10.2333333333333,
+  "cut": 0.5,
+  "gl": 0,
+  "time": 10.11111111111111,
+  "contact": 8.933333333333334,
+  "view": [
+   0.023765392482102316,
+   -0.014969230335655183,
+   294.3490265615838
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ {
+  "mode": "meet",
+  "t": 13.85555555555551,
+  "cut": 0.5,
+  "gl": 0,
+  "time": 13.733333333333334,
+  "contact": 8.933333333333334,
+  "view": [
+   0.08094559791947604,
+   -0.37155392551657423,
+   311.7136843710101
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ }
+]

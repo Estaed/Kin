@@ -38,3 +38,8 @@
 - Improved — [Cool](qa/r7/take0.png) and [warm](qa/r7/take1.png) forms now have directional light shafts, drifting particles, a darker iris and asymmetric forked tails.
 - Weak — The fine streamers still alias at full size. Each study isolates one subject. The screen has no handover yet.
 - Next — R8 bring drawing, a movable divide, a guided pursuit and close follow camera into the same offline view.
+
+## R8
+- Improved — [Browser walkthrough](qa/r8/walk.json) on a file URL accepts the hand, a split and reaches a real encounter. [Stage](qa/r8/sheet.jpg).
+- Weak — Subjects shrink on wide turns. Contact is quiet. The agents still receive a perfect bearing and there is no reason to care about the soundtrack.
+- Next — R9 replace perfect direction with sampled sound. Test loss of hearing and echoes. The guest should hear what the pair use.

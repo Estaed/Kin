@@ -1,0 +1,193 @@
+'use strict'
+const $=id=>document.getElementById(id)
+const {sin,cos,hypot,PI,abs,min,max}=Math
+const {dt,mix,smooth,dist}=Tide
+const {tau,sample,clamp}=Water
+const hand=$('hand'),ctx=hand.getContext('2d'),stage=$('ocean')
+let lens
+try{lens=new Lens($('water'))}catch(e){
+  $('alert').textContent=e.message;$('alert').hidden=false;throw e
+}
+let W,H,D,mode='',drawing=[],cut=.5,selected=0,pair=null,t=0,elapsed=0,last=0,acc=0,paused=false,holding=false
+let view=[0,0,1],trace=[],pointer=null,contactTime=0
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+function size(){
+  W=innerWidth;H=innerHeight;D=min(2,devicePixelRatio||1,2600/max(W,H))
+  hand.width=Math.round(W*D);hand.height=Math.round(H*D)
+  lens.resize(hand.width,hand.height)
+  ctx.setTransform(D,0,0,D,0,0)
+  if(mode==='divide')frameDrawing()
+}
+size();addEventListener('resize',size)
+function show(which,text,extra=''){
+  mode=which;elapsed=0
+  $('wave').hidden=which!=='idle'
+  $('reset').hidden=['idle','draw'].includes(which)
+  $('split').hidden=which!=='divide'
+  $('pause').hidden=!['swim','meet'].includes(which)
+  $('again').hidden=which!=='meet'
+  $('prompt').replaceChildren(text)
+  if(extra){
+    const small=document.createElement('small');small.textContent=extra;$('prompt').appendChild(small)
+  }
+  hand.setAttribute('aria-label',text+' '+extra)
+  stage.dataset.mode=which
+}
+function pause(flag){
+  paused=flag
+  $('pause').title=flag?'Resume (Space)':'Pause (Space)'
+  $('pause').setAttribute('aria-label',flag?'Resume':'Pause')
+  $('pause').querySelector('path').setAttribute('d',flag?'M7 5l11 7-11 7z':'M8 5v14M16 5v14')
+}
+function reset(){
+  pause(false);pair=null;holding=false;pointer=null;cut=.5;trace=[];drawing=[]
+  show('idle','Draw one continuous line.')
+}
+const waveLine=()=>Array.from({length:121},(_,i)=>[i/60-1,.21*sin(tau*i/120-.42)])
+function screen([x,y]){return [W*.5+(x-view[0])*view[2],H*.465-(y-view[1])*view[2]]}
+function world([x,y]){return [(x-W*.5)/view[2]+view[0],(H*.465-y)/view[2]+view[1]]}
+function gpu([x,y]){return [x*D,(H-y)*D]}
+function frameDrawing(){
+  let xs=drawing.map(p=>p[0]),ys=drawing.map(p=>p[1])
+  view=[(min(...xs)+max(...xs))/2,(min(...ys)+max(...ys))/2,
+    min(.72*W/max(.5,max(...xs)-min(...xs)),.47*H/max(.45,max(...ys)-min(...ys)),H*.72)]
+}
+function ink(points){
+  drawing=Tide.normalized(points)
+  frameDrawing()
+  show('divide','Where should it split?','Choose a point along the line.')
+}
+function release(){
+  pair=new Tide.Pair(drawing,cut)
+  trace=[];contactTime=0;holding=false;pointer=null
+  frameDrawing()
+  pause(false)
+  show('swim','Hold anywhere to lead the blue one.')
+}
+function tick(){
+  if(paused)return
+  t+=dt;elapsed+=dt
+  if(!pair)return
+  pair.aim=pointer&&mode==='swim'?world(pointer):null
+  pair.tick()
+  const [a,b]=pair.kids
+  if(pair.ticks%4===0){
+    trace.push([a.points()[0],b.points()[0]])
+    if(trace.length>540)trace.shift()
+  }
+  if(pair.contact&&!contactTime){
+    contactTime=pair.contact
+    show('meet','They found each other.',contactTime.toFixed(1)+' seconds')
+  }
+  const x=(a.pos[0]+b.pos[0])/2,y=(a.pos[1]+b.pos[1])/2
+  const dx=abs(a.pos[0]-b.pos[0]),dy=abs(a.pos[1]-b.pos[1])
+  const padding=max(a.size,b.size)*1.62
+  const target=min(.94*W/(dx+padding),.71*H/(dy+padding),.43*H)
+  const speed=dt*(view[2]>target?6:2.9)
+  view=[mix(view[0],x,dt*5),mix(view[1],y,dt*5),mix(view[2],target,speed)]
+}
+function line(points,base,stroke,alpha=1,glow=0){
+  if(!points.length)return
+  ctx.save()
+  ctx.lineJoin='round';ctx.lineCap='round'
+  ctx.strokeStyle=base;ctx.shadowColor=base;ctx.shadowBlur=glow;ctx.lineWidth=stroke
+  ctx.globalAlpha=alpha;ctx.beginPath()
+  for(const p of points)ctx.lineTo(...p)
+  ctx.stroke();ctx.restore()
+}
+function ring([x,y],r,c,a=1,w=1){
+  ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.lineWidth=w;ctx.globalAlpha=a;ctx.strokeStyle=c;ctx.stroke();ctx.globalAlpha=1
+}
+function hero(){
+  const tm=reduced?0:t
+  const phase=1.29+tm*.81
+  const len=min(.55*W,.82*H)
+  const body=Water.anatomy([[0,0],[.5,.22],[1,0]])
+  const w=new Water.Swimmer(body,[.12,.72,5.7,.14,0],.24+.09*sin(tm*.55),phase)
+  const points=w.points().map(([x,y])=>gpu([W*.565+len*x,H*.432-len*(y+.037*sin(tm*.58))]))
+  lens.body(points,len*D,phase,.37,.07)
+}
+function paint(){
+  ctx.clearRect(0,0,W,H)
+  lens.begin(reduced&&!pair?1:t,pair?view.slice(0,2):[t*.078,0])
+  if(mode==='idle')hero()
+  if(mode==='draw')line(drawing,'#aff3ff',2,1,10)
+  if(mode==='divide'){
+    const path=drawing.map(screen),j=Math.round(150*cut)
+    line(path.slice(0,j+1),'#8feaff',2.7,1,14)
+    line(path.slice(j),'#ffae70',2.7,1,14)
+    for(let k of [38,112])ring(path[k],3,'#fff',.7,1.5)
+    ring(path[j],13,'white',.92,2);ring(path[j],4,'white',1,6)
+    ring(path[j],20+4*sin(t*2),'white',.28)
+  }
+  if(pair){
+    const age=pair.time-contactTime
+    for(const k of pair.kids){
+      const points=k.points().map(screen)
+      if(pair.grow<1)line(points,k.index?'#ffab68':'#9aeaff',2,1-pair.grow,9)
+      if(pair.grow>.01)lens.body(points.map(gpu),k.size*view[2]*D,k.w.phase,k.w.body.hash/4294967296,k.index,pair.grow,contactTime?1.8*Math.exp(-age*1.5):0)
+    }
+    if(pointer)for(let i=0;i<3;i++)ring(pointer,8+((t*30+15*i)%45),'#b4f3ff',.8*(1-((t*30+15*i)%45)/45),1.5)
+    if(contactTime&&age<2.5)for(let i=0;i<3;i++){
+      let a=(age-.18*i)*.54
+      if(a>0&&a<1)ring(screen(pair.meeting),H*(.01+smooth(a)*.5),'#ffedd9',.56*(1-a)**2,1.4)
+    }
+  }
+  lens.end()
+}
+function setCut(pos){
+  let best=Infinity
+  for(let j=38;j<=112;j++){
+    let d=dist(pos,screen(drawing[j]))
+    if(d<best){best=d;cut=j/150}
+  }
+}
+function input(p){
+  if(mode==='draw'){
+    if(!drawing.length||dist(p,drawing.at(-1))>=2)drawing.push(p)
+  }else if(mode==='divide')setCut(p)
+  else if(mode==='swim')pointer=p
+}
+hand.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||paused)return
+  if(mode==='idle'||mode==='meet'){reset();show('draw','')}
+  holding=true;hand.setPointerCapture(e.pointerId);input([e.clientX,e.clientY])
+}
+hand.onpointermove=e=>{
+  if(!holding||!e.isPrimary)return
+  for(const p of e.getCoalescedEvents?.()||[e])input([p.clientX,p.clientY])
+}
+function up(e){
+  if(!holding||!e.isPrimary)return
+  holding=false;pointer=null
+  if(mode==='draw'){
+    let sum=0
+    for(let i=1;i<drawing.length;i++)sum+=dist(drawing[i-1],drawing[i])
+    if(sum<38){reset();$('prompt').textContent='Keep drawing a little longer.'}
+    else ink(drawing.map(([x,y])=>[x,-y]))
+  }
+}
+hand.onpointerup=up;hand.onpointercancel=up
+$('wave').onclick=()=>ink(waveLine())
+$('split').onclick=release;$('again').onclick=release
+$('pause').onclick=()=>pause(!paused);$('reset').onclick=reset
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return
+  if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){
+    if(mode==='idle')ink(waveLine())
+    else if(mode==='divide'||mode==='meet')release()
+  }
+  if(mode==='divide'&&['ArrowLeft','ArrowRight'].includes(e.key))cut=clamp(cut+(e.key==='ArrowLeft'?-.02:.02),.255,.745)
+  if(e.code==='KeyR')reset()
+  if(e.code==='KeyF')$('full').click()
+  if(e.code==='Space'&&pair&&e.target.tagName!=='BUTTON'){e.preventDefault();pause(!paused)}
+})
+function step(now){
+  acc+=min(.1,(now-(last||now))/1000);last=now
+  while(acc>=dt){tick();acc-=dt}
+  paint()
+  requestAnimationFrame(step)
+}
+reset()
+requestAnimationFrame(step)
