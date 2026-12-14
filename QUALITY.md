@@ -18,3 +18,8 @@
 - Improved — [Continuous force solve](qa/r3/motion.json) conserves unit arc length within 4.5e-16 over 96 marks. Reversing the stroke returns home.
 - Weak — No navigation yet. Equal and uniform drag kills translation but an untuned stroke can spiral.
 - Next — R4 train an inverse controller on the RTX and compare it against hand tuning on unseen bodies.
+
+## R4
+- Improved — [CUDA training](qa/r4/learn.json) through the drag law plus live adaptation cut [unseen stroke error](qa/r4/browser-policy.json) from 0.283 to 0.007 radians in Node.
+- Weak — Side slip increased. Cycle accuracy does not establish that two moving bodies can meet.
+- Next — R5 close the control loop, separate real halves and measure meetings with no position overrides.

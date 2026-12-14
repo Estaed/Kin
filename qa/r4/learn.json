@@ -1,0 +1,22 @@
+{
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch": "2.14.1+cu130",
+  "seconds": 12.875791600032244,
+  "examples": 384000,
+  "holdout": 2048,
+  "fixed": {
+    "meanProgress": 0.17041799426078796,
+    "meanTurnError": 0.2492842674255371,
+    "p95TurnError": 0.5323327779769897,
+    "wrongWay": 0.07080078125,
+    "meanSlip": 0.017956718802452087
+  },
+  "policy": {
+    "meanProgress": 0.2616390287876129,
+    "meanTurnError": 0.041771695017814636,
+    "p95TurnError": 0.14004431664943695,
+    "wrongWay": 0.0,
+    "meanSlip": 0.034279413521289825
+  },
+  "peakMiB": 209.880859375
+}
