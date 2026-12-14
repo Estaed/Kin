@@ -26,7 +26,9 @@ def wav(target,x):
         w.setparams((1,2,24000,0,'NONE','NONE'));w.writeframes(x.astype('<i2').tobytes())
 def run(pw):
     b=launch(pw)
-    p=camera(b,1024,680)
+    p=camera(b,1024,680,'Kin.html')
+    p.context.set_offline(True)
+    p.reload()
     p.evaluate('window.requestAnimationFrame=()=>0')
     p.wait_for_timeout(60)
     stroke(p)
@@ -55,7 +57,9 @@ def run(pw):
     b=launch(pw)
     report={'original':original,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'bytes':path.stat().st_size,'peak':float(np.abs(x).max()/32768)}
     for label,test in [('stereo',path),('mono',out/'mono.wav'),('error',root/'.tmp/correct.wav'),('gap',root/'.tmp/gap.wav'),('silence',root/'.tmp/empty.wav'),('music',root/'qa/r10/fixed.wav')]:
-        p=camera(b,880,640)
+        p=camera(b,880,640,'Kin.html')
+        p.context.set_offline(True)
+        p.reload()
         p.evaluate('window.requestAnimationFrame=()=>0')
         p.wait_for_timeout(75)
         p.locator('#file').set_input_files(test)

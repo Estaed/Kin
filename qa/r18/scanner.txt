@@ -1,0 +1,9 @@
+avoid-ai-design detect v0.4.0 · 1 file scanned
+
+.tmp\markup.html  P0 0 · P1 1 · P2 0
+  P1  SD2  Near-black ground + one acid-green or vermilion accent  L1  · page ground #06111b + an acid-green/vermilion signal
+        Near-black with a single bright acid-green or vermilion signal is the second 'tasteful default' cluster.
+
+1 finding  P0 0 · P1 1 · P2 0
+Code-certain signals only. Palette weight, rhythm, and hierarchy need a render (SKILL.md, step 2).
+A finding is a default nobody chose, not proof an AI made it. If the brief asked for it, keep it: avoid-ai-design-ignore: <ID>.

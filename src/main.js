@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const {sin,cos,hypot,PI,abs,min,max}=Math
 const {dt,mix,smooth,dist}=Tide
-const {tau,sample,clamp}=Water
+const {tau,clamp}=Water
 const hand=$('hand'),ctx=hand.getContext('2d'),stage=$('ocean')
 let lens
 try{lens=new Lens($('water'))}catch(e){
@@ -13,7 +13,10 @@ const after=new After(lens)
 let music=null,audioBase=null,enabled=true
 function startMusic(){
   if(!window.AudioContext)return
-  if(!music)music=new Score.Orchestra(new AudioContext(),+enabled)
+  if(!music){
+    try{music=new Score.Orchestra(new AudioContext(),+enabled)}
+    catch{notice('Audio is unavailable on this device.');return}
+  }
   if(!paused&&music.ac.state!=='running')music.ac.resume()
 }
 $('sound').onclick=()=>{
@@ -22,7 +25,7 @@ $('sound').onclick=()=>{
   $('sound').setAttribute('aria-label',enabled?'Mute':'Unmute')
   $('sound').title=enabled?'Mute (M)':'Unmute (M)'
 }
-let W,H,D,mode='',drawing=[],cut=.5,moves=[],playback=null,pair=null,t=0,elapsed=0,last=0,acc=0,paused=false,holding=false
+let W,H,D,mode='',drawing=[],cut=.5,moves=[],playback=null,pair=null,t=0,last=0,acc=0,paused=false,holding=false
 let blocks=[],lab=false,blocked=0
 let roll=0,view=[0,0,1],trace=[],pointer=null,contactTime=0
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -35,7 +38,7 @@ function size(){
 }
 size();addEventListener('resize',size)
 function show(which,text,extra=''){
-  mode=which;elapsed=0
+  mode=which
   $('wave').hidden=which!=='idle'
   $('reset').hidden=['idle','draw'].includes(which)
   $('split').hidden=which!=='divide'
@@ -91,11 +94,11 @@ function release(replay=null,events=[]){
   trace=[];contactTime=0;holding=false;pointer=null
   frameDrawing()
   pause(false)
-  show('swim','Hold anywhere to lead the blue one.')
+  show('swim','Hold anywhere to lead the blue one.','Let go to hear them find each other.')
 }
 function tick(){
   if(paused)return
-  t+=dt;elapsed+=dt
+  t+=dt
   if(!pair)return
   if(pair.ticks%3===0&&!pair.contact){
     let p=pointer?world(pointer).map(x=>Math.round(clamp(x,-31,31)*1024)/1024):null
@@ -122,7 +125,7 @@ function tick(){
   }
   if(pair.contact&&!contactTime){
     contactTime=pair.contact
-    show('meet','They found each other.',contactTime.toFixed(1)+' seconds')
+    show('meet','Together in '+contactTime.toFixed(1)+' seconds.','Their song can bring them back.')
   }
   framePair(a,b)
 }
@@ -242,10 +245,12 @@ hand.onpointerdown=e=>{
 }
 hand.onpointermove=e=>{
   if(!holding||!e.isPrimary)return
-  for(const p of e.getCoalescedEvents?.()||[e])input([p.clientX,p.clientY])
+  const events=e.getCoalescedEvents?.()
+  for(const p of events?.length?events:[e])input([p.clientX,p.clientY])
 }
 function up(e){
   if(!holding||!e.isPrimary)return
+  if(mode==='draw')input([e.clientX,e.clientY])
   holding=false;pointer=null
   if(mode==='draw'){
     let sum=0
@@ -264,12 +269,13 @@ function notice(text){
 }
 $('save').onclick=async()=>{
   const button=$('save')
+  const title='Kin-'+contactTime.toFixed(2)+'s.wav'
   button.disabled=true;button.textContent='Scoring…'
   try{
     const data=await Record.compose({drawing,cut,moves,blocks},Math.max(12,Math.ceil(contactTime+6)))
     const url=URL.createObjectURL(new Blob([data],{type:'audio/wav'}))
     const a=document.createElement('a')
-    a.href=url;a.download='Kin-'+contactTime.toFixed(2)+'s.wav';a.click()
+    a.href=url;a.download=title;a.click()
     setTimeout(()=>URL.revokeObjectURL(url),30000)
     notice('Drop the WAV here to bring them back, even after you close this window.')
   }catch(e){notice(e.message)}
@@ -292,6 +298,7 @@ window.ondrop=e=>{e.preventDefault();openSong(e.dataTransfer.files[0])}
 function inspect(on){
   lab=on;$('lab').hidden=!lab
   $('inspect').setAttribute('aria-expanded',String(lab))
+  $('inspect').querySelector('span').textContent=lab?'Close':'Inside'
   stage.classList.toggle('listening',lab)
 }
 $('inspect').onclick=()=>inspect(!lab)
@@ -315,6 +322,15 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyM')$('sound').click()
   if(e.code==='KeyF')$('full').click()
   if(e.code==='Space'&&pair&&e.target.tagName!=='BUTTON'){e.preventDefault();pause(!paused)}
+})
+$('water').addEventListener('webglcontextlost',e=>{
+  e.preventDefault();pause(true)
+  $('alert').textContent='Graphics interrupted. Refresh to restart Kin.'
+  $('alert').hidden=false
+})
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&pair)pause(true)
+  last=0
 })
 function step(now){
   acc+=min(.1,(now-(last||now))/1000);last=now

@@ -45,6 +45,9 @@ footer{bottom:0;justify-content:center;flex-direction:column;padding:20px var(--
  padding:17px 22px;border-radius:var(--r-anchor);font-variant-numeric:tabular-nums
 }
 .listening footer{display:none}
+#inspect{display:flex;gap:7px;font-size:13px}
+@media(max-width:540px){#inspect span{display:none}}
+@media(max-width:370px){#brand svg{display:none}nav button{padding:7px;min-width:38px}}
 #inspect[aria-expanded=true]{background:#ebf8ff;color:#071927}
 .metric{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:130px}
 .metric span,.metric small{font-size:13px;color:#b4c8d9}

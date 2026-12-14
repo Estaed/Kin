@@ -1,0 +1,8 @@
+avoid-ai-design detect v0.4.0 · 1 file scanned
+
+.tmp\scan.html  P0 0 · P1 2 · P2 0
+  P1  CP3  Arrow glyph welded to a CTA  L1759
+        A '→' appended to button or link text is a reflex flourish.
+  P1  SD2  Near-black ground + one acid-green or vermilion accent  L1  · page ground #06111b + an acid-green/vermilion signal
+        Near-black with a single bright acid-green or vermilion signal is the second 'tasteful default' cluster.
+

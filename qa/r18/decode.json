@@ -1,0 +1,118 @@
+{
+ "original": {
+  "generation": [
+   12,
+   12
+  ],
+  "contact": 8.422222222222222,
+  "at": [
+   -0.05835244615899245,
+   0.7595674151541947
+  ],
+  "hashes": [
+   1898302183,
+   3878421998
+  ],
+  "cut": 0.46,
+  "ticks": 758,
+  "moves": 61,
+  "stroke": 151,
+  "rewards": [
+   0.2819786655430096,
+   0.2640083313204622
+  ]
+ },
+ "sha256": "1129d9663ed887f2ca26c150b463a037e6d2e9214da2f7002fab53edd94b6914",
+ "bytes": 1440044,
+ "peak": 0.856414794921875,
+ "stereo": {
+  "message": "Recovered from sound",
+  "recreated": {
+   "generation": [
+    12,
+    12
+   ],
+   "contact": 8.422222222222222,
+   "at": [
+    -0.05835244615899245,
+    0.7595674151541947
+   ],
+   "hashes": [
+    1898302183,
+    3878421998
+   ],
+   "cut": 0.46,
+   "ticks": 758,
+   "moves": 61,
+   "stroke": 151,
+   "rewards": [
+    0.2819786655430096,
+    0.2640083313204622
+   ]
+  },
+  "equal": true
+ },
+ "mono": {
+  "message": "Recovered from sound",
+  "recreated": {
+   "generation": [
+    12,
+    12
+   ],
+   "contact": 8.422222222222222,
+   "at": [
+    -0.05835244615899245,
+    0.7595674151541947
+   ],
+   "hashes": [
+    1898302183,
+    3878421998
+   ],
+   "cut": 0.46,
+   "ticks": 758,
+   "moves": 61,
+   "stroke": 151,
+   "rewards": [
+    0.2819786655430096,
+    0.2640083313204622
+   ]
+  },
+  "equal": true
+ },
+ "error": {
+  "message": "Recovered from sound \u00b7 repaired 1 bit",
+  "recreated": {
+   "generation": [
+    12,
+    12
+   ],
+   "contact": 8.422222222222222,
+   "at": [
+    -0.05835244615899245,
+    0.7595674151541947
+   ],
+   "hashes": [
+    1898302183,
+    3878421998
+   ],
+   "cut": 0.46,
+   "ticks": 758,
+   "moves": 61,
+   "stroke": 151,
+   "rewards": [
+    0.2819786655430096,
+    0.2640083313204622
+   ]
+  },
+  "equal": true
+ },
+ "gap": {
+  "message": "The recording is incomplete or has changed."
+ },
+ "silence": {
+  "message": "Choose an uncut 24 kHz Kin WAV."
+ },
+ "music": {
+  "message": "The song is damaged. Use the original WAV."
+ }
+}

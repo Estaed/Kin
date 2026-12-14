@@ -88,3 +88,8 @@
 - Improved — [Same pose, four hands](qa/r17/sheet.jpg) now shows the effects of chord length, bend and total turning on the translucent body. [A thread of light](qa/r17/encounter.png) spans the actual remaining gap.
 - Weak — A tiny screen still loses some of the marks. The live controls and WAV import need final resilience checks.
 - Next — R18 test long distractions, arbitrary marks, corruption and pause/resume. Make the experience discoverable and easy to open as a single file.
+
+## R18
+- Improved — [108 stress cases](qa/r18/stress.json) reached the sensor radius. [Single-file gate](qa/r18/gate.json) ran offline. [New carrier recovery](qa/r18/decode.json) passed stereo, mono and a damaged lane.
+- Weak — Recovery is for the unchanged signal format. [Markup checks](qa/r18/scanner.txt) flag a dark ground and the house focus accent. No physical phone trial.
+- Next — R19 capture the final high-resolution performance and a matching WAV, introduce a prelude, benchmark the decoded master and reopen the actual sample.
