@@ -38,7 +38,14 @@ function anatomy(points,n=24){
     width.push((1.12-.68*s)*(.91+.14*cos(3*bend)))
     hash=Math.imul(hash^Math.round(100*bend),16777619)
   }
-  return {line,raw,rest,width,energy,hash:hash>>>0,angle:mean,n}
+  const end=line[n],chord=hypot(line[0][0]-end[0],line[0][1]-end[1])
+  let length=0,change=0
+  for(let i=1;i<=n;i++){
+    length+=hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1])
+    if(i<n)change+=abs(wrap(raw[i]-raw[i-1]))
+  }
+  const traits=[clamp(1-chord/length,0,1),clamp(change/10,0,1),clamp(energy,0,1)]
+  return {line,raw,rest,width,energy,traits,hash:hash>>>0,angle:mean,n}
 }
 function pose(n){
   const a=()=>new Float64Array(n)

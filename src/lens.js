@@ -101,10 +101,11 @@ class Lens{
     }
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
   }
-  body(points,len,phase,gene,warm,born=1,signal=0){
+  body(points,len,phase,gene,warm,born=1,signal=0,traits=[.42,.38,.52]){
     const gl=this.gl,U=this.use(this.tissue)
     gl.bindVertexArray(this.vao)
     gl.uniform2fv(U.spine,points.flat())
+    gl.uniform3fv(U.traits,traits)
     gl.uniform2f(U.resolution,this.w,this.h)
     for(const [k,x] of Object.entries({lengthPx:len,phase,gene,warm,born,signal,time:this.time}))gl.uniform1f(U[k],x)
     for(let layer of [10,0,1,2,3,5,6,7,8,4,9]){

@@ -83,3 +83,8 @@
 - Improved — [Opera on Radeon](qa/r16/opera.json) reached contact at 9.28 s offline. [Film and listening comparison](qa/r16/evaluation.md) changed the audio carrier design.
 - Weak — The film has three silent seconds. Both halves look too similar across drawings and their noses can appear to miss.
 - Next — R17 make the mark govern the body itself, link the final gap visibly, and measure the effect across contrasting hands.
+
+## R17
+- Improved — [Same pose, four hands](qa/r17/sheet.jpg) now shows the effects of chord length, bend and total turning on the translucent body. [A thread of light](qa/r17/encounter.png) spans the actual remaining gap.
+- Weak — A tiny screen still loses some of the marks. The live controls and WAV import need final resilience checks.
+- Next — R18 test long distractions, arbitrary marks, corruption and pause/resume. Make the experience discoverable and easy to open as a single file.

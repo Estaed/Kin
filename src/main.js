@@ -194,9 +194,24 @@ function paint(){
     for(const k of pair.kids){
       const points=k.points().map(screen)
       if(pair.grow<1)line(points,k.index?'#ffab68':'#9aeaff',2,1-pair.grow,9)
-      if(pair.grow>.01)lens.body(points.map(gpu),k.size*view[2]*D,k.w.phase,k.w.body.hash/4294967296,k.index,pair.grow,contactTime?1.8*Math.exp(-age*1.5):0)
+      if(pair.grow>.01)lens.body(points.map(gpu),k.size*view[2]*D,k.w.phase,k.w.body.hash/4294967296,k.index,pair.grow,contactTime?1.8*Math.exp(-age*1.5):0,k.w.body.traits)
     }
-    if(contactTime&&!reduced)after.draw(age)
+    if(!reduced){
+      const tips=pair.kids.map(k=>screen(k.points()[0]))
+      if(pair.seek&&!pointer&&(!contactTime||age<.45)){
+        const close=(1-smooth((dist(...tips)/view[2]-.16)/.33))*(contactTime?1-smooth(age/.45):1)
+        if(close>0){
+          const g=ctx.createLinearGradient(...tips[0],...tips[1])
+          g.addColorStop(0,'#90eaff');g.addColorStop(.5,'#fff');g.addColorStop(1,'#ffad73')
+          line(tips,g,1.8,close)
+          const m=tips[0].map((v,i)=>(v+tips[1][i])*.5)
+          const glow=ctx.createRadialGradient(...m,0,...m,43)
+          glow.addColorStop(0,'#fff');glow.addColorStop(.2,'#ffe7bd77');glow.addColorStop(1,'#fff0')
+          ctx.save();ctx.globalAlpha=close;ctx.fillStyle=glow;ctx.fillRect(m[0]-43,m[1]-43,86,86);ctx.restore()
+        }
+      }
+      if(contactTime)after.draw(age)
+    }
     if(lab)Listener.panel(pair,ctx,screen,line,trace,blocked,roll)
     if(pointer)for(let i=0;i<3;i++)ring(pointer,8+((t*30+15*i)%45),'#b4f3ff',.8*(1-((t*30+15*i)%45)/45),1.5)
     if(contactTime&&age<2.5)for(let i=0;i<3;i++){

@@ -4,6 +4,7 @@ globalThis.Tissue={
 vertex:`#version 300 es
 precision highp float;
 uniform vec2 spine[25];
+uniform vec3 traits;
 uniform vec2 resolution;
 uniform float lengthPx, time, phase, born, gene;
 uniform int layer;
@@ -25,7 +26,7 @@ vec2 path(float x){
 }
 float radius(float u){
   float body=.059*bell((u-.215)/.265)+.011*(1.-u)+.009;
-  return body*sqrt(clamp(1.-pow(max(0.,1.-u/.133),2.),0.,1.))*(1.-smoothstep(.91,1.01,u));
+  return body*mix(.81,1.31,traits.x)*sqrt(clamp(1.-pow(max(0.,1.-u/.133),2.),0.,1.))*(1.-smoothstep(.91,1.01,u));
 }
 void main(){
   int id=gl_VertexID;
@@ -36,8 +37,8 @@ void main(){
   float f=2.*v-1.,arc=sin(PI*u);
   if(layer<=1){
     // Long forked tail, folded back on itself.
-    s=.705+u*(.32+.195*v+.082*sin(PI*v)+.018*sin(17.*v+clock))+.026*sin(11.*u+phase)*u*v;
-    float w=pow(u,.84)*(.148+.043*sin(3.*u+clock));
+    s=.705+u*(.29+.225*v+.105*sin(PI*v)+(.009+.022*traits.y)*sin((12.+16.*traits.y)*v+clock)+.057*(1.-traits.z))+.026*sin(11.*u+phase)*u*v;
+    float w=pow(u,.84)*(.112+.117*traits.x+.038*sin(3.*u+clock));
     y=side*(.009+w*(.05+v))*(1.-.043*sin(PI*9.*v+clock)*u);
     y+=.065*u*u*sin(clock*1.4-6.*u);
     z=w*(.24*sin(PI*v*2.+phase*1.3)+.36*cos(u*3.-clock));
@@ -46,13 +47,13 @@ void main(){
     // Dorsal and ventral sails.
     float fl=pow(max(0.,arc),.8);
     s=.118+u*.787+v*fl*.14;
-    y=side*(radius(s)*.64+v*fl*(.092+.042*sin(PI*2.*u+.6)+.021*sin(16.*u-clock))*(.9+.1*side));
+    y=side*(radius(s)*.64+v*fl*(.057+.097*traits.z+.041*sin(PI*2.*u+.6)+(.015+.024*traits.y)*sin((11.+20.*traits.y)*u-clock))*(.9+.1*side));
     z=.025*fl*sin(11.*u+clock+3.*v)+.022*v;
   }else if(layer<=5){
     // Paired flowing pectorals. Membrane runs between branching rays.
     s=.192+.115*v+u*(.128+v*.157+.077*sin(PI*v)+.079*sin(clock+u*2.));
-    float fan=pow(u,.71)*(.75+.25*sin(clock+.8*side));
-    y=side*(.023+fan*(.255-.162*v+.018*sin(9.*v+clock))+.041*sin(u*PI));
+    float fan=pow(u,.71)*(.78+.22*sin(clock+.8*side))*(.69+.68*traits.x);
+    y=side*(.023+fan*(.252-.156*v+(.009+.031*traits.y)*sin((9.+10.*traits.z)*v+clock))+.041*sin(u*PI));
     z=side*.041+fan*(.116*sin(v*3.+phase*.5-1.));
     shade=.96+.1*side;
   }else if(layer==6||layer==7||layer==8){
@@ -71,7 +72,7 @@ void main(){
     float tail=step(7.5,k);
     s=mix(.12+u*(.3+.52*j),.65+u*(.49+.237*j),tail);
     float a=clock*(1.+j*.38)-u*(4.+j*5.)+k*3.;
-    y=side*(mix(.02,.008,tail)+pow(u,.83)*(.075+.136*j)+.056*sin(a)*u)+f*(.00065+.0007*(1.-u));
+    y=side*(mix(.02,.008,tail)+pow(u,.83)*(.075+.136*j)+.056*sin(a)*u)+f*max(1.05/lengthPx,.00065+.0007*(1.-u));
     z=.064*cos(a)*u;
     shade=.5+j*.4;
   }
@@ -89,6 +90,7 @@ in vec3 world;
 flat in int kind;
 in float shade;
 uniform float time,phase,born,gene,warm,signal,lengthPx;
+uniform vec3 traits;
 out vec4 color;
 const float PI=3.14159265;
 float hash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
@@ -116,7 +118,7 @@ void main(){
   vec3 c=vec3(0.);
   float opacity=1.;
   if(kind<6){
-    float vein=kind<2?v*37.:kind<4?u*51.:v*31.;
+    float vein=(kind<2?v*37.:kind<4?u*51.:v*31.)*(.75+.63*traits.y);
     float reach=kind==2||kind==3?v:u;
     float wash=sin(reach*11.+vein*.42+phase*.7)*.5+.5;
     float primary=lines(vein+.15*sin(vein*1.4+reach*5.),.063);
@@ -171,7 +173,7 @@ void main(){
   }else{
     float spot=bell((u-.976)*92.);
     c=mix(ice,white,wave)+amber*spot*3.;
-    opacity=(.25+.4*sin(u*19.+phase)*sin(u*19.+phase)+spot)*shade*(1.-abs(f));
+    opacity=min(1.,lengthPx/520.)*(.25+.4*sin(u*19.+phase)*sin(u*19.+phase)+spot)*shade*(1.-abs(f));
   }
   float pulse=bell((u-.18)*7.)*signal;
   c+=ice*pulse*.72;
