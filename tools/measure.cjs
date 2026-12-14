@@ -12,6 +12,7 @@ function marks(n=96){
   })
 }
 function summary(v){
+  if(!v.length)return {n:0}
   let a=[...v].sort((a,b)=>a-b)
   return {n:v.length,min:a[0],median:a[a.length>>1],avg:v.reduce((a,b)=>a+b)/v.length,max:a.at(-1)}
 }

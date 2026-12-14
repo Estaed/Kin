@@ -23,3 +23,8 @@
 - Improved — [CUDA training](qa/r4/learn.json) through the drag law plus live adaptation cut [unseen stroke error](qa/r4/browser-policy.json) from 0.283 to 0.007 radians in Node.
 - Weak — Side slip increased. Cycle accuracy does not establish that two moving bodies can meet.
 - Next — R5 close the control loop, separate real halves and measure meetings with no position overrides.
+
+## R5
+- Improved — [100/100 unassisted](qa/r5/free.json), [40/40 distracted](qa/r5/light.json), [0/8 without propulsion](qa/r5/off.json). A missed approach now triggers a wider turn.
+- Weak — [Initial interference](qa/r5/orbit.json) trapped 26 of 38 pairs in an orbit. A longer pursuit is possible. Still no sensory experience.
+- Next — R6 build a living anatomical study, inspect macro shots and judge at normal size.
