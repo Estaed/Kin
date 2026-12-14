@@ -9,6 +9,7 @@ try{lens=new Lens($('water'))}catch(e){
   $('alert').textContent=e.message;$('alert').hidden=false;throw e
 }
 const current=lens.hdr?new Current(lens):null
+const after=new After(lens)
 let music=null,audioBase=null,enabled=true
 function startMusic(){
   if(!window.AudioContext)return
@@ -86,6 +87,7 @@ function release(replay=null,events=[]){
   playback=replay;moves=[]
   startMusic();music?.stop();audioBase=null;current?.reset()
   pair=new Tide.Pair(drawing,cut)
+  after.seed(drawing,cut)
   trace=[];contactTime=0;holding=false;pointer=null
   frameDrawing()
   pause(false)
@@ -106,6 +108,7 @@ function tick(){
   blocked=off===undefined?0:360+off-tick
   pair.hearing=!blocked
   pair.tick()
+  if(!reduced)after.tick(pair)
   if(pair.ticks%3===0)current?.step(pair)
   if(music){
     const now=music.ac.currentTime
@@ -193,6 +196,7 @@ function paint(){
       if(pair.grow<1)line(points,k.index?'#ffab68':'#9aeaff',2,1-pair.grow,9)
       if(pair.grow>.01)lens.body(points.map(gpu),k.size*view[2]*D,k.w.phase,k.w.body.hash/4294967296,k.index,pair.grow,contactTime?1.8*Math.exp(-age*1.5):0)
     }
+    if(contactTime&&!reduced)after.draw(age)
     if(lab)Listener.panel(pair,ctx,screen,line,trace,blocked,roll)
     if(pointer)for(let i=0;i<3;i++)ring(pointer,8+((t*30+15*i)%45),'#b4f3ff',.8*(1-((t*30+15*i)%45)/45),1.5)
     if(contactTime&&age<2.5)for(let i=0;i<3;i++){

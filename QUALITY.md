@@ -73,3 +73,8 @@
 - Improved — [Pose-aware framing](qa/r14/phone.png) rotates the portrait camera. [Four layout checks](qa/r14/camera.json) found zero tracked spine points under controls and a worst inverse-map error under 1.4e-15.
 - Weak — The physical reunion is swift. After contact the finish lacks a visual memory of the line the visitor drew.
 - Next — R15 test a return of the exact hand by reversible collision in the last chord. Compare with the quiet ending and keep it only if it helps.
+
+## R15
+- Improved — [A second ending](qa/r15/sheet.jpg) restores the hand during the last chord. [Direct GPU readback](qa/r15/shear.json) restored all 65,536 integers, but a one-bit intervention survived inversion.
+- Weak — Static samples cannot judge the timing. The old hand sometimes crosses a bright body at contact.
+- Next — R16 watch the moving result, compare device options and tune the encounter and the audio. Keep the ending only where it reads clearly.
