@@ -2,14 +2,14 @@
 <meta charset="utf-8">
 <style>*{margin:0;overflow:hidden}</style>
 <canvas></canvas>
-<script src="../src/water.js"></script><script src="../src/organism.js"></script><script src="../src/lens.js"></script>
+<script src="../src/water.js"></script><script src="../src/organism.js"></script><script src="../src/deep.js"></script><script src="../src/lens.js"></script>
 <script>
 const lens=new Lens(document.querySelector('canvas'))
 function study(t,warm=0,scale=.69){
   lens.resize(innerWidth,innerHeight)
   const len=innerWidth*scale
   const w=new Water.Swimmer(Water.anatomy([[0,0],[.5,.22],[1,0]]),[.12,.82,5.7,0,0],.25,t)
-  const points=w.points().map(([x,y])=>[innerWidth*.575+len*x,innerHeight*.48+len*(y+.02)])
+  const points=w.points().map(([x,y])=>[innerWidth*.555+len*x,innerHeight*.48+len*(y+.02)])
   lens.begin(t);lens.body(points,len,t,.37,warm);lens.end()
   return [lens.gl.getError(),lens.hdr]
 }

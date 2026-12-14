@@ -33,3 +33,8 @@
 - Improved — [First](qa/r6/take0.png) and [second](qa/r6/take1.png) macro studies use layered parametric glass, internal organs, membranes and refractive highlights over the same simulated spine.
 - Weak — Flat water, clipped filaments and a milky eye. The regular tail edges look cut off.
 - Next — R7 light the water, shape the tails and inspect contrast and full-frame motion at multiple scales.
+
+## R7
+- Improved — [Cool](qa/r7/take0.png) and [warm](qa/r7/take1.png) forms now have directional light shafts, drifting particles, a darker iris and asymmetric forked tails.
+- Weak — The fine streamers still alias at full size. Each study isolates one subject. The screen has no handover yet.
+- Next — R8 bring drawing, a movable divide, a guided pursuit and close follow camera into the same offline view.

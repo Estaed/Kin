@@ -22,9 +22,10 @@ void main(){
       textureLod(source,uv+vec2(-b.x,b.y),s).rgb+textureLod(source,uv+vec2(b.x,-b.y),s).rgb;
     bloom+=max(q*.25-vec3(.017,.022,.027),0.)*.108;
   }
-  vec3 rgb=base+bloom*.78;
-  rgb=1.-exp(-rgb*1.28);
-  col=vec4(pow(max(rgb,0.),vec3(.5)),1.);
+  vec3 rgb=base+bloom*.39;
+  rgb=1.-exp(-rgb*1.11);
+  float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
+  col=vec4(pow(max(rgb,0.),vec3(.54))+grain*.012,1.);
 }`
 class Lens{
   constructor(canvas){
@@ -36,6 +37,8 @@ class Lens{
     this.locations=new Map()
     this.tissue=this.compile(Tissue.vertex,Tissue.fragment)
     this.post=this.compile(quad,post)
+    this.water=this.compile(quad,Deep.water)
+    this.dust=this.compile(Deep.dust,Deep.mote)
     this.vao=gl.createVertexArray()
     gl.bindVertexArray(this.vao)
     const indices=[]
@@ -85,12 +88,18 @@ class Lens{
     gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,this.tex,0)
     if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('The color target is unavailable.')
   }
-  begin(time){
+  begin(time,travel=[0,0]){
     const gl=this.gl
     this.time=time
     gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb)
-    gl.clearColor(.001,.008,.016,1);gl.clear(gl.COLOR_BUFFER_BIT)
-    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+    gl.disable(gl.BLEND)
+    for(const shader of [this.water,this.dust]){
+      const u=this.use(shader)
+      gl.uniform1f(u.t,time);gl.uniform2fv(u.travel,travel);gl.uniform2f(u.res,this.w,this.h)
+      if(shader===this.water)gl.drawArrays(gl.TRIANGLES,0,3)
+      else{gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.drawArrays(gl.POINTS,0,2100)}
+    }
+    gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
   }
   body(points,len,phase,gene,warm,born=1,signal=0){
     const gl=this.gl,U=this.use(this.tissue)

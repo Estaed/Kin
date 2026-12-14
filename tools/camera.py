@@ -15,7 +15,7 @@ if __name__=='__main__':
     with sync_playwright() as pw:
         b=launch(pw)
         p=camera(b,1248,760,'tools/study.html')
-        for i,args in enumerate([(1.4,0,.66),(3.6,1,.68)]):
+        for i,args in enumerate([(1.4,0,.615),(3.6,1,.54)]):
             print(p.evaluate('a=>study(...a)',args))
-            p.screenshot(path='qa/r6/take%d.png'%i)
+            p.screenshot(path='qa/r7/take%d.png'%i)
         b.close()
