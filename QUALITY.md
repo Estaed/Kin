@@ -133,3 +133,8 @@
 - Improved — [Captured both bodies directly from WebGL after reopening the movie](qa/r26/geometry.json). [A 3D light test](qa/r26/materials.md) separates the fins in a legible anatomical study.
 - Weak — The offline study loses the luminous interior and the wake. Five seconds for a frame precludes live input.
 - Next — R27 use the reconstruction in one readable field plate of an actual call. Make the diagram itself a playable seed. Then challenge interaction, sound and final coverage.
+
+## R27
+- Improved — [Light and dark plates](qa/r27/size.jpg) plot 15 ms of [actual sensor data](qa/r27/call.json) over a 3D study recovered from the film. [Fresh browser reads](qa/r27/diagram.json) recovered the same drawing from both PNGs.
+- Weak — [The first pass](qa/r27/first.json) overlapped the headline and washed out the light code. Additive light fixed the print. Labels need the full-size PNG on a narrow screen.
+- Next — R28 try hostile hands and sequences of user controls. Check fresh starts after a blocked replay, pause while holding, malformed lines, keyboard and date-free reopening before freezing the player.

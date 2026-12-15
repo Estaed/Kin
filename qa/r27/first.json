@@ -1,0 +1,84 @@
+{
+  "dark": {
+    "dims": [
+      {
+        "id": ".manset",
+        "left": 120,
+        "top": 122,
+        "right": 760,
+        "bottom": 466.015625
+      },
+      {
+        "id": ".alt",
+        "left": 120,
+        "top": 427,
+        "right": 728,
+        "bottom": 640.6875
+      },
+      {
+        "id": ".capa",
+        "left": 120,
+        "top": 732,
+        "right": 600,
+        "bottom": 917.796875
+      },
+      {
+        "id": ".kaynak",
+        "left": 120,
+        "top": 981,
+        "right": 544.40625,
+        "bottom": 1016.09375
+      },
+      {
+        "id": ".iso-stage",
+        "left": 812,
+        "top": 76,
+        "right": 1842,
+        "bottom": 1026
+      }
+    ],
+    "angle": "133.4\u00b0",
+    "match": true
+  },
+  "light": {
+    "dims": [
+      {
+        "id": ".manset",
+        "left": 120,
+        "top": 122,
+        "right": 760,
+        "bottom": 466.015625
+      },
+      {
+        "id": ".alt",
+        "left": 120,
+        "top": 427,
+        "right": 728,
+        "bottom": 640.6875
+      },
+      {
+        "id": ".capa",
+        "left": 120,
+        "top": 732,
+        "right": 600,
+        "bottom": 917.796875
+      },
+      {
+        "id": ".kaynak",
+        "left": 120,
+        "top": 981,
+        "right": 544.40625,
+        "bottom": 1016.09375
+      },
+      {
+        "id": ".iso-stage",
+        "left": 812,
+        "top": 76,
+        "right": 1842,
+        "bottom": 1026
+      }
+    ],
+    "angle": "133.4\u00b0",
+    "match": false
+  }
+}

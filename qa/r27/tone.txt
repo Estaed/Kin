@@ -1,0 +1,2 @@
+docs/img/call-dark.png: zemin 0.08 | dolu %54 | ton basamağı 4 | doygun %4.9 | turuncu %1.02
+docs/img/call-light.png: zemin 0.90 | dolu %100 | ton basamağı 4 | doygun %5.0 | turuncu %1.07
