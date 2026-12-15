@@ -61,35 +61,16 @@ function add(audio,stereo){
 }
 // Only PCM enters this reader. A radix-2 Hann STFT with a 375-sample hop
 // maps the last five seconds to 257 times and 257 frequencies per side.
-const rev=new Uint16Array(size)
-for(let i=1;i<size;i++)rev[i]=(rev[i>>1]>>1)|(i&1?size/2:0)
-const c=Float32Array.from({length:size/2},(_,i)=>cos(tau*i/size))
-const s=Float32Array.from({length:size/2},(_,i)=>-sin(tau*i/size))
 function* cloud(channels){
-  const real=new Float32Array(size),imag=new Float32Array(size)
+  const fft=new Spectrum(size)
   const spectra=[]
   for(let ch of channels){
     const result=new Float32Array((side+1)**2)
     for(let x=0;x<=side;x++){
       if(x%8===0)yield
       const at=ch.length-N+rate/2+x*375-size/2
-      for(let j=0;j<size;j++)real[rev[j]]=env[j]*ch[at+j]
-      imag.fill(0)
-      for(let h=1;h<size;h*=2){
-        const stride=size/(h*2)
-        for(let start=0;start<size;start+=h*2){
-          for(let j=0;j<h;j++){
-            const a=start+j,b=a+h,k=j*stride
-            const re=c[k]*real[b]-s[k]*imag[b],im=c[k]*imag[b]+s[k]*real[b]
-            real[b]=real[a]-re;real[a]+=re
-            imag[b]=imag[a]-im;imag[a]+=im
-          }
-        }
-      }
-      for(let j=base;j<=base+side;j++){
-        const power=real[j]*real[j]+imag[j]*imag[j]
-        result[x*(side+1)+j-base]=Math.sqrt(power)*2/size
-      }
+      fft.transform(ch,at,env)
+      for(let j=base;j<=base+side;j++)result[x*(side+1)+j-base]=fft.amplitude(j)*2/size
     }
     spectra.push(result)
   }

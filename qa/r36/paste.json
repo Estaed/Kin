@@ -1,0 +1,44 @@
+[
+ {
+  "name": "window0.png",
+  "digest": "0d69b47704c9ea2c89bf58cfe0013b7426c468c10592a41bcfbc41072ee04e95",
+  "expected": "0d69b47704c9ea2c89bf58cfe0013b7426c468c10592a41bcfbc41072ee04e95",
+  "match": true
+ },
+ {
+  "name": "window2.png",
+  "digest": "ffc435ee3cc493dac478288b5457fc76ba48fae7c7b46bfccc7d8827433e0b35",
+  "expected": "ffc435ee3cc493dac478288b5457fc76ba48fae7c7b46bfccc7d8827433e0b35",
+  "match": true
+ },
+ {
+  "name": "inset0.png",
+  "digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+  "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+  "match": true
+ },
+ {
+  "name": "inset1.png",
+  "digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+  "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+  "match": true
+ },
+ {
+  "name": "inset2.png",
+  "digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+  "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+  "match": true
+ },
+ {
+  "name": "inset3.png",
+  "digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+  "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+  "match": true
+ },
+ {
+  "name": "../r23/stage1440.png",
+  "digest": null,
+  "expected": null,
+  "match": true
+ }
+]

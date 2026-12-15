@@ -61,24 +61,36 @@ function sites(i){
   const x=round(i%120*16+8+1.8*jitter[2*i]),y=round(floor(i/120)*15+7.5+1.65*jitter[2*i+1])
   return [min(1913,x),min(1073,y)]
 }
-function constellation(drawing,cut,energy=.043){
+const kernel=[]
+for(let r=-3;r<=3;r++)for(let c=-3;c<=3;c++)kernel.push(255*exp(-(c*c+r*r)/3.9))
+function* expose(drawing,cut,energy){
   const canvas=document.createElement('canvas')
   canvas.width=1920;canvas.height=1080
   const g=canvas.getContext('2d'),field=encode(drawing,cut)
   const pixels=g.createImageData(1920,1080),d=pixels.data
   for(let i=0;i<cells;i++){
+    if(i%960===0)yield
     let a=field[i*2],b=field[i*2+1]
     if(a===2&&b===2)continue
     let [x,y]=sites(i)
     x+=(a&1)?3:-3;y+=(b&1)?3:-3
     const gain=energy*(1+.28*jitter[i])
-    for(let r=-3;r<=3;r++)for(let c=-3;c<=3;c++){
-      let k=4*((y+r)*1920+x+c)
-      d[k]=192;d[k+1]=239;d[k+2]=255;d[k+3]=255*gain*exp(-(c*c+r*r)/3.9)
+    for(let r=-3,j=0;r<=3;r++){
+      let k=4*((y+r)*1920+x-3)
+      for(let c=0;c<7;c++,k+=4){
+        d[k]=192;d[k+1]=239;d[k+2]=255;d[k+3]=gain*kernel[j++]
+      }
     }
   }
   g.putImageData(pixels,0,0)
   return canvas
+}
+function constellation(drawing,cut,energy=.043){
+  const it=expose(drawing,cut,energy)
+  for(;;){
+    const step=it.next()
+    if(step.done)return step.value
+  }
 }
 function measure(rgba){
   const value=new Float32Array(cells*2)
@@ -156,10 +168,38 @@ function sample(source,w,h){
   }else g.drawImage(source,0,0,1920,1080)
   return read(g.getImageData(0,0,1920,1080).data)
 }
+// Normal portraits take the direct path. For a cropped frame or an
+// inset, estimate the lost borders and discard samples outside the picture.
+function realign(im){
+  const turn=im.height>im.width
+  const factor=min(1,2560/max(im.width,im.height))
+  const plane=document.createElement('canvas')
+  const w=plane.width=round(factor*max(im.width,im.height))
+  const h=plane.height=round(factor*min(im.width,im.height))
+  const g=plane.getContext('2d',{willReadFrequently:true})
+  if(turn){g.translate(0,h);g.rotate(-Math.PI/2)}
+  g.drawImage(im,0,0,turn?h:w,turn?w:h)
+  const found=Register.locate(g.getImageData(0,0,w,h).data,w,h)
+  if(!found)throw Error()
+  const [left,top,width,height]=found.rect
+  const target=document.createElement('canvas')
+  target.width=1920;target.height=1080
+  const q=target.getContext('2d',{willReadFrequently:true})
+  q.drawImage(plane,left,top,width,height,0,0,1920,1080)
+  const field=read(q.getImageData(0,0,1920,1080).data)
+  for(let i=0;i<cells;i++){
+    const [x,y]=sites(i),u=left+x*width/1920,v=top+y*height/1080
+    if(u<3||v<3||u>=w-3||v>=h-3)field[i*2]=field[i*2+1]=0
+  }
+  return decode(field)
+}
 async function load(file){
   const im=await createImageBitmap(file)
   try{return decode(sample(im,im.width,im.height))}
-  catch{throw Error('No complete line found. Try the uncropped Kin portrait.')}
+  catch{
+    try{return realign(im)}
+    catch{throw Error('No complete line found. Try the uncropped Kin portrait.')}
+  }
   finally{im.close()}
 }
 // Only the light field in decoded video frames is read. The movie is
@@ -191,5 +231,5 @@ async function film(file){
     el.onerror=null;el.removeAttribute('src');el.load();URL.revokeObjectURL(url)
   }
 }
-root.Portrait={encode,decode,constellation,measure,read,sites,stamp,save,sample,load,film}
+root.Portrait={encode,decode,expose,constellation,measure,read,sites,stamp,save,sample,load,film}
 })(globalThis);

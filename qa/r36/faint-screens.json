@@ -1,0 +1,476 @@
+{
+ "inputs": [
+  {
+   "name": [
+    1536,
+    864,
+    1
+   ],
+   "type": "screen",
+   "expected": "0d69b47704c9ea2c89bf58cfe0013b7426c468c10592a41bcfbc41072ee04e95",
+   "got": "0d69b47704c9ea2c89bf58cfe0013b7426c468c10592a41bcfbc41072ee04e95",
+   "match": true,
+   "ms": 204.4,
+   "alignment": false
+  },
+  {
+   "name": [
+    1536,
+    864,
+    1
+   ],
+   "type": "inspect",
+   "expected": "0d69b47704c9ea2c89bf58cfe0013b7426c468c10592a41bcfbc41072ee04e95",
+   "got": "0d69b47704c9ea2c89bf58cfe0013b7426c468c10592a41bcfbc41072ee04e95",
+   "match": true,
+   "ms": 94.4,
+   "alignment": false
+  },
+  {
+   "name": [
+    1536,
+    864,
+    1
+   ],
+   "type": "unmarked",
+   "expected": null,
+   "got": null,
+   "match": true,
+   "ms": 230.3,
+   "alignment": null
+  },
+  {
+   "name": [
+    1024,
+    600,
+    1
+   ],
+   "type": "screen",
+   "expected": "af92358fe5aaabf39d0ebb759b2bb3b82a1fea6db7d4363512a461ca5b65d7e6",
+   "got": "af92358fe5aaabf39d0ebb759b2bb3b82a1fea6db7d4363512a461ca5b65d7e6",
+   "match": true,
+   "ms": 120.5,
+   "alignment": false
+  },
+  {
+   "name": [
+    1024,
+    600,
+    1
+   ],
+   "type": "inspect",
+   "expected": "af92358fe5aaabf39d0ebb759b2bb3b82a1fea6db7d4363512a461ca5b65d7e6",
+   "got": "af92358fe5aaabf39d0ebb759b2bb3b82a1fea6db7d4363512a461ca5b65d7e6",
+   "match": true,
+   "ms": 122.8,
+   "alignment": false
+  },
+  {
+   "name": [
+    1024,
+    600,
+    1
+   ],
+   "type": "unmarked",
+   "expected": null,
+   "got": null,
+   "match": true,
+   "ms": 110.7,
+   "alignment": null
+  },
+  {
+   "name": [
+    390,
+    844,
+    3
+   ],
+   "type": "screen",
+   "expected": "ffc435ee3cc493dac478288b5457fc76ba48fae7c7b46bfccc7d8827433e0b35",
+   "got": "ffc435ee3cc493dac478288b5457fc76ba48fae7c7b46bfccc7d8827433e0b35",
+   "match": true,
+   "ms": 143.0,
+   "alignment": false
+  },
+  {
+   "name": [
+    390,
+    844,
+    3
+   ],
+   "type": "inspect",
+   "expected": "ffc435ee3cc493dac478288b5457fc76ba48fae7c7b46bfccc7d8827433e0b35",
+   "got": "ffc435ee3cc493dac478288b5457fc76ba48fae7c7b46bfccc7d8827433e0b35",
+   "match": true,
+   "ms": 144.0,
+   "alignment": false
+  },
+  {
+   "name": [
+    390,
+    844,
+    3
+   ],
+   "type": "unmarked",
+   "expected": null,
+   "got": null,
+   "match": true,
+   "ms": 372.5,
+   "alignment": null
+  },
+  {
+   "name": [
+    1366,
+    768,
+    1
+   ],
+   "type": "screen",
+   "expected": "899720091cd098cb7c3a187c2832e670da219aa704d1d9b0a039ef7c45de8ced",
+   "got": "899720091cd098cb7c3a187c2832e670da219aa704d1d9b0a039ef7c45de8ced",
+   "match": true,
+   "ms": 98.0,
+   "alignment": false
+  },
+  {
+   "name": [
+    1366,
+    768,
+    1
+   ],
+   "type": "inspect",
+   "expected": "899720091cd098cb7c3a187c2832e670da219aa704d1d9b0a039ef7c45de8ced",
+   "got": "899720091cd098cb7c3a187c2832e670da219aa704d1d9b0a039ef7c45de8ced",
+   "match": true,
+   "ms": 101.8,
+   "alignment": false
+  },
+  {
+   "name": [
+    1366,
+    768,
+    1
+   ],
+   "type": "unmarked",
+   "expected": null,
+   "got": null,
+   "match": true,
+   "ms": 128.0,
+   "alignment": null
+  },
+  {
+   "name": [
+    1280,
+    800,
+    1.25
+   ],
+   "type": "screen",
+   "expected": "af558595628e7ad22744bceab5d83aadbc2cc06a4d9df48105b50dfea2623a9b",
+   "got": "af558595628e7ad22744bceab5d83aadbc2cc06a4d9df48105b50dfea2623a9b",
+   "match": true,
+   "ms": 101.0,
+   "alignment": false
+  },
+  {
+   "name": [
+    1280,
+    800,
+    1.25
+   ],
+   "type": "inspect",
+   "expected": "af558595628e7ad22744bceab5d83aadbc2cc06a4d9df48105b50dfea2623a9b",
+   "got": "af558595628e7ad22744bceab5d83aadbc2cc06a4d9df48105b50dfea2623a9b",
+   "match": true,
+   "ms": 82.2,
+   "alignment": false
+  },
+  {
+   "name": [
+    1280,
+    800,
+    1.25
+   ],
+   "type": "unmarked",
+   "expected": null,
+   "got": null,
+   "match": true,
+   "ms": 130.3,
+   "alignment": null
+  },
+  {
+   "name": [
+    960,
+    960,
+    1
+   ],
+   "type": "screen",
+   "expected": "efe71596c59a85e32a5b3700daf6956e51e6f68c67bf7a8651a829c641dbe6d7",
+   "got": "efe71596c59a85e32a5b3700daf6956e51e6f68c67bf7a8651a829c641dbe6d7",
+   "match": true,
+   "ms": 89.1,
+   "alignment": false
+  },
+  {
+   "name": [
+    960,
+    960,
+    1
+   ],
+   "type": "inspect",
+   "expected": "efe71596c59a85e32a5b3700daf6956e51e6f68c67bf7a8651a829c641dbe6d7",
+   "got": "efe71596c59a85e32a5b3700daf6956e51e6f68c67bf7a8651a829c641dbe6d7",
+   "match": true,
+   "ms": 103.6,
+   "alignment": false
+  },
+  {
+   "name": [
+    960,
+    960,
+    1
+   ],
+   "type": "unmarked",
+   "expected": null,
+   "got": null,
+   "match": true,
+   "ms": 145.9,
+   "alignment": null
+  },
+  {
+   "name": [
+    1920,
+    1080,
+    1
+   ],
+   "type": "screen",
+   "expected": "6ce386b8950f013ab1e476c069fbd79893133f9345d64e429b62fdbbbc254bb8",
+   "got": "6ce386b8950f013ab1e476c069fbd79893133f9345d64e429b62fdbbbc254bb8",
+   "match": true,
+   "ms": 132.4,
+   "alignment": false
+  },
+  {
+   "name": [
+    1920,
+    1080,
+    1
+   ],
+   "type": "inspect",
+   "expected": "6ce386b8950f013ab1e476c069fbd79893133f9345d64e429b62fdbbbc254bb8",
+   "got": "6ce386b8950f013ab1e476c069fbd79893133f9345d64e429b62fdbbbc254bb8",
+   "match": true,
+   "ms": 90.7,
+   "alignment": false
+  },
+  {
+   "name": [
+    1920,
+    1080,
+    1
+   ],
+   "type": "unmarked",
+   "expected": null,
+   "got": null,
+   "match": true,
+   "ms": 140.6,
+   "alignment": null
+  },
+  {
+   "name": [
+    1024,
+    530,
+    1
+   ],
+   "type": "screen",
+   "expected": "cb790f9b75b5b2e518b17e51b25806357f9762c339fcc0ebabcf431226321706",
+   "got": "cb790f9b75b5b2e518b17e51b25806357f9762c339fcc0ebabcf431226321706",
+   "match": true,
+   "ms": 94.0,
+   "alignment": false
+  },
+  {
+   "name": [
+    1024,
+    530,
+    1
+   ],
+   "type": "inspect",
+   "expected": "cb790f9b75b5b2e518b17e51b25806357f9762c339fcc0ebabcf431226321706",
+   "got": "cb790f9b75b5b2e518b17e51b25806357f9762c339fcc0ebabcf431226321706",
+   "match": true,
+   "ms": 86.7,
+   "alignment": false
+  },
+  {
+   "name": [
+    1024,
+    530,
+    1
+   ],
+   "type": "unmarked",
+   "expected": null,
+   "got": null,
+   "match": true,
+   "ms": 104.4,
+   "alignment": null
+  },
+  {
+   "name": [
+    620,
+    348,
+    1
+   ],
+   "type": "screen",
+   "expected": "af6c28b3661443526eecf30eee4dad60be3277d00e6758616a5ece935ededd5d",
+   "got": null,
+   "match": false,
+   "ms": 75.7,
+   "alignment": null
+  },
+  {
+   "name": [
+    620,
+    348,
+    1
+   ],
+   "type": "inspect",
+   "expected": "af6c28b3661443526eecf30eee4dad60be3277d00e6758616a5ece935ededd5d",
+   "got": null,
+   "match": false,
+   "ms": 64.0,
+   "alignment": null
+  },
+  {
+   "name": [
+    620,
+    348,
+    1
+   ],
+   "type": "unmarked",
+   "expected": null,
+   "got": null,
+   "match": true,
+   "ms": 77.4,
+   "alignment": null
+  },
+  {
+   "name": [
+    1536,
+    940,
+    {
+     "x": 130.5,
+     "y": 111,
+     "width": 1275,
+     "height": 717.1875
+    }
+   ],
+   "type": "surround-film",
+   "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "got": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "match": true,
+   "ms": 369.8,
+   "alignment": {
+    "rect": [
+     131,
+     111,
+     1275,
+     717
+    ],
+    "best": 2.9889362012914464,
+    "snr": [
+     0.23901870006698048,
+     0.21281411141512294
+    ]
+   }
+  },
+  {
+   "name": [
+    1464,
+    916,
+    {
+     "x": 132.5,
+     "y": 111,
+     "width": 1199,
+     "height": 674.4375
+    }
+   ],
+   "type": "surround-dark",
+   "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "got": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "match": true,
+   "ms": 346.4,
+   "alignment": {
+    "rect": [
+     133,
+     111,
+     1199,
+     674
+    ],
+    "best": 3.147572552683258,
+    "snr": [
+     0.29996408434806704,
+     0.17190292199379217
+    ]
+   }
+  },
+  {
+   "name": [
+    1471,
+    990,
+    {
+     "x": 223.5,
+     "y": 111,
+     "width": 1024,
+     "height": 576
+    }
+   ],
+   "type": "surround-light",
+   "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "got": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "match": true,
+   "ms": 609.5,
+   "alignment": {
+    "rect": [
+     224,
+     111,
+     1024,
+     576
+    ],
+    "best": 2.359139772774995,
+    "snr": [
+     0.16490751221069372,
+     0.13763395855635815
+    ]
+   }
+  },
+  {
+   "name": [
+    1640,
+    960,
+    {
+     "x": 242.5,
+     "y": 111,
+     "width": 1155,
+     "height": 649.6875
+    }
+   ],
+   "type": "surround-film",
+   "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "got": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "match": true,
+   "ms": 435.5,
+   "alignment": {
+    "rect": [
+     243,
+     111,
+     1155,
+     650
+    ],
+    "best": 2.121380621781409,
+    "snr": [
+     0.14787734201792524,
+     0.13712463308812473
+    ]
+   }
+  }
+ ],
+ "errors": []
+}

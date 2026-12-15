@@ -178,3 +178,8 @@
 - Improved — [Recovered all 24 altered fields](qa/r35/register.md) from 0/24 with full-frame sampling. [All 32 source bounds](qa/r35/locate.json) exact, no false payloads on four controls.
 - Weak — One spurious alignment, caught by parity. These are synthetic surrounds with a few fixed sizes. The player does not use the new reader yet.
 - Next — R36 share the Fourier transform, integrate registration behind the original fast path and test ordinary screenshots of live interactions and a real inset. Check performance and decide whether to let live screenshots remember a line.
+
+## R36
+- Improved — [22 screenshots recovered exactly](qa/r36/screens.json), zero of nine controls. The [same FFT](src/spectrum.js) now reads light and sound. [Pasting files](qa/r36/paste.json) and the [release gate](qa/r36/gate.json) exercise the packed player.
+- Weak — [The trials](qa/r36/method.md) used a browser, no physical display capture or real clipboard. Keep original exports for reliable recovery.
+- Next — R37 photograph the performance again at 1080p60, check every decoded frame against the separate audio, inspect the signal from actual files and watch the new master with sound. Then assess, prepare documentation and audit, clean-clone acceptance, private release, vault and receipt.

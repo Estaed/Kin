@@ -6,6 +6,10 @@ body,button{font:600 16px/1.4 var(--font-sans)}
 main,canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 main{isolation:isolate;--edge:clamp(18px,3vw,56px);user-select:none;-webkit-user-select:none}
 canvas{touch-action:none}
+#plankton{pointer-events:none}
+@media(aspect-ratio < 1/1){
+  #plankton{width:100vh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+}
 #hand{cursor:crosshair}
 #hand:focus-visible{outline-offset:-4px}
 header,footer{position:absolute;left:0;width:100%;display:flex;align-items:center;pointer-events:none;gap:12px}

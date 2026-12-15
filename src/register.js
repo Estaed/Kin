@@ -3,9 +3,9 @@
 // of the lights distinguish the correct cell from its neighbours.
 (function(root){
 'use strict'
-const {min,max,cos,sin,round,floor,ceil,sqrt,hypot,PI}=Math
+const {min,max,cos,sin,round,floor,ceil,sqrt,PI}=Math
 function highpass(data,w,h){
-  const stride=w+1,sums=new Float32Array((w+1)*(h+1))
+  const stride=w+1,sums=new Float64Array((w+1)*(h+1))
   const z=new Float32Array(w*h),cols=new Float32Array(w),rows=new Float32Array(h)
   for(let y=0,i=0;y<h;y++){
     let sum=0
@@ -21,7 +21,8 @@ function highpass(data,w,h){
       const l=max(0,x-3),r=min(w,x+4),j=y*w+x
       const mean=(sums[b+r]-sums[t+r]-sums[b+l]+sums[t+l])*stride/((b-t)*(r-l))
       const d=z[j]-mean
-      const v=z[j]=max(-1.8,min(4,d))
+      // Strong type, player controls and window edges can outvote a faint lattice.
+      const v=z[j]=Math.abs(d)>12?0:max(-1.8,min(4,d))
       cols[x]+=v;row+=v
     }
     rows[y]=row
@@ -98,7 +99,7 @@ function locate(data,w,h){
       if(s>best){best=s;rect=[x.starts[i],top,x.width,y.width]}
     }
   }
-  if(!rect||best<.34)return null
+  if(!rect||best<.7)return null
   for(let d of [0,1,0,1]){
     const other=project(1-d,rect[1-d],rect[3-d],points.length)
     let fit=-Infinity,off,span

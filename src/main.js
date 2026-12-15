@@ -63,6 +63,7 @@ function pause(flag){
 function reset(){
   const refocus=document.activeElement?.tagName==='BUTTON'
   inspect(false);music?.stop();pause(false);pair=null;holding=false;pointer=null;cut=.5;trace=[];drawing=[]
+  $('plankton')?.remove()
   loading++;ending=null;blocks=[];moves=[];playback=null;blocked=0;contactTime=0
   $('notice').hidden=true
   if(refocus)hand.focus({preventScroll:true})
@@ -99,6 +100,9 @@ function release(replay=null,events=[]){
   startMusic();music?.stop();audioBase=null;current?.reset()
   pair=new Tide.Pair(drawing,cut)
   pair.phrase=Overtone.phrase(drawing,cut)
+  $('plankton')?.remove()
+  const density=smooth((min(hand.width,hand.height)-360)/170)
+  pair.print=Portrait.expose(drawing,cut,mix(.027,.015,density))
   after.listen(ending)
   trace=[];contactTime=0;holding=false;pointer=null
   frameDrawing()
@@ -120,6 +124,14 @@ function tick(){
   blocked=off===undefined?0:360+off-tick
   pair.hearing=!blocked
   pair.tick()
+  if(pair.print){
+    const {done,value}=pair.print.next()
+    if(done){
+      pair.print=null
+      value.id='plankton';value.setAttribute('aria-hidden','true')
+      stage.insertBefore(value,hand)
+    }
+  }
   if(pair.phrase){
     const part=pair.phrase.next()
     if(part.done){
@@ -349,6 +361,11 @@ async function openKin(file){
 }
 $('open').onclick=()=>$('file').click()
 $('file').onchange=e=>{openKin(e.target.files[0]);e.target.value=''}
+// Only an intentional paste can supply a file. No system clipboard access.
+addEventListener('paste',e=>{
+  const file=Array.from(e.clipboardData?.files||[]).find(f=>f.type.startsWith('image/'))
+  if(file){e.preventDefault();openKin(file)}
+})
 window.ondragover=e=>e.preventDefault()
 window.ondrop=e=>{e.preventDefault();openKin(e.dataTransfer.files[0])}
 function inspect(on){

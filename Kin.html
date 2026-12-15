@@ -222,6 +222,10 @@ body,button{font:600 16px/1.4 var(--font-sans)}
 main,canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 main{isolation:isolate;--edge:clamp(18px,3vw,56px);user-select:none;-webkit-user-select:none}
 canvas{touch-action:none}
+#plankton{pointer-events:none}
+@media(aspect-ratio < 1/1){
+  #plankton{width:100vh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+}
 #hand{cursor:crosshair}
 #hand:focus-visible{outline-offset:-4px}
 header,footer{position:absolute;left:0;width:100%;display:flex;align-items:center;pointer-events:none;gap:12px}
@@ -489,7 +493,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <path d="M53 6C12 8 42 51 6 53C14 10 45 42 53 6Z"/><path d="M45 5C16 11 44 46 5 45M55 15C16 14 42 50 15 55" opacity=".72"/>
     </svg><h1>KIN</h1></div>
     <nav aria-label="Scene">
-      <button id="open" aria-label="Open a song, portrait or film" title="Open a song, portrait or film"><svg viewBox="0 0 24 24"><path d="M3 18V5h7l3 3h7v3M3 19l3-8h16l-3 8z"/></svg></button>
+      <button id="open" aria-label="Open a song, portrait or film" title="Open a song, portrait or film. You can also paste a screenshot."><svg viewBox="0 0 24 24"><path d="M3 18V5h7l3 3h7v3M3 19l3-8h16l-3 8z"/></svg></button>
       <input id="file" type="file" accept="audio/wav,.wav,image/png,image/jpeg,image/webp,video/mp4" hidden>
       <button id="reset" hidden aria-label="Draw again" title="Draw again (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 2 8M4 4v6h6"/></svg></button>
       <button id="inspect" hidden aria-label="Listen inside" aria-expanded="false" aria-controls="lab" title="Listen inside (I)"><svg viewBox="0 0 24 24"><path d="M2 12h3l2-6 3 13 3-15 3 13 2-8 1 3h3"/></svg><span>Inside</span></button>
@@ -1605,6 +1609,43 @@ root.Current=Current
 })(globalThis);
 </script>
 <script>
+// Shared radix-2 Fourier transform. A plan reuses the same buffers.
+(function(root){
+'use strict'
+class Spectrum{
+  constructor(size){
+    this.size=size
+    const rev=this.rev=new Uint16Array(size)
+    for(let i=1;i<size;i++)rev[i]=(rev[i>>1]>>1)|(i&1?size/2:0)
+    this.c=Float32Array.from({length:size/2},(_,i)=>Math.cos(2*Math.PI*i/size))
+    this.s=Float32Array.from({length:size/2},(_,i)=>-Math.sin(2*Math.PI*i/size))
+    this.real=new Float32Array(size)
+    this.imag=new Float32Array(size)
+  }
+  transform(input,offset=0,window=null){
+    const {real,imag,rev,c,s,size}=this
+    const n=Math.min(size,input.length-offset)
+    if(n<size)real.fill(0)
+    for(let j=0;j<n;j++)real[rev[j]]=input[offset+j]*(window?window[j]:1)
+    imag.fill(0)
+    for(let h=1;h<size;h*=2){
+      const stride=size/(h*2)
+      for(let start=0;start<size;start+=h*2){
+        for(let j=0;j<h;j++){
+          const a=start+j,b=a+h,k=j*stride
+          const re=c[k]*real[b]-s[k]*imag[b],im=c[k]*imag[b]+s[k]*real[b]
+          real[b]=real[a]-re;real[a]+=re
+          imag[b]=imag[a]-im;imag[a]+=im
+        }
+      }
+    }
+  }
+  amplitude(i){return Math.sqrt(this.real[i]**2+this.imag[i]**2)}
+}
+root.Spectrum=Spectrum
+})(globalThis);
+</script>
+<script>
 // Time is x. Frequency is y. The two halves sound on different channels.
 // These five seconds can be read in any spectrogram. No byte decoder needed.
 (function(root){
@@ -1668,35 +1709,16 @@ function add(audio,stereo){
 }
 // Only PCM enters this reader. A radix-2 Hann STFT with a 375-sample hop
 // maps the last five seconds to 257 times and 257 frequencies per side.
-const rev=new Uint16Array(size)
-for(let i=1;i<size;i++)rev[i]=(rev[i>>1]>>1)|(i&1?size/2:0)
-const c=Float32Array.from({length:size/2},(_,i)=>cos(tau*i/size))
-const s=Float32Array.from({length:size/2},(_,i)=>-sin(tau*i/size))
 function* cloud(channels){
-  const real=new Float32Array(size),imag=new Float32Array(size)
+  const fft=new Spectrum(size)
   const spectra=[]
   for(let ch of channels){
     const result=new Float32Array((side+1)**2)
     for(let x=0;x<=side;x++){
       if(x%8===0)yield
       const at=ch.length-N+rate/2+x*375-size/2
-      for(let j=0;j<size;j++)real[rev[j]]=env[j]*ch[at+j]
-      imag.fill(0)
-      for(let h=1;h<size;h*=2){
-        const stride=size/(h*2)
-        for(let start=0;start<size;start+=h*2){
-          for(let j=0;j<h;j++){
-            const a=start+j,b=a+h,k=j*stride
-            const re=c[k]*real[b]-s[k]*imag[b],im=c[k]*imag[b]+s[k]*real[b]
-            real[b]=real[a]-re;real[a]+=re
-            imag[b]=imag[a]-im;imag[a]+=im
-          }
-        }
-      }
-      for(let j=base;j<=base+side;j++){
-        const power=real[j]*real[j]+imag[j]*imag[j]
-        result[x*(side+1)+j-base]=Math.sqrt(power)*2/size
-      }
+      fft.transform(ch,at,env)
+      for(let j=base;j<=base+side;j++)result[x*(side+1)+j-base]=fft.amplitude(j)*2/size
     }
     spectra.push(result)
   }
@@ -2190,6 +2212,128 @@ root.Parity={encode:data=>apply(data,true),decode:data=>apply(data,false),payloa
 })(globalThis);
 </script>
 <script>
+// Find a missing border without storing the source image or drawing.
+// The second harmonic estimates scale. The small nonperiodic offsets
+// of the lights distinguish the correct cell from its neighbours.
+(function(root){
+'use strict'
+const {min,max,cos,sin,round,floor,ceil,sqrt,PI}=Math
+function highpass(data,w,h){
+  const stride=w+1,sums=new Float64Array((w+1)*(h+1))
+  const z=new Float32Array(w*h),cols=new Float32Array(w),rows=new Float32Array(h)
+  for(let y=0,i=0;y<h;y++){
+    let sum=0
+    for(let x=0;x<w;x++,i++){
+      sum+=z[i]=data[i*4]*.21+data[i*4+1]*.72+data[i*4+2]*.07
+      sums[(y+1)*stride+x+1]=sums[y*stride+x+1]+sum
+    }
+  }
+  for(let y=0;y<h;y++){
+    const t=max(0,y-3)*stride,b=min(h,y+4)*stride
+    let row=0
+    for(let x=0;x<w;x++){
+      const l=max(0,x-3),r=min(w,x+4),j=y*w+x
+      const mean=(sums[b+r]-sums[t+r]-sums[b+l]+sums[t+l])*stride/((b-t)*(r-l))
+      const d=z[j]-mean
+      // Strong type, player controls and window edges can outvote a faint lattice.
+      const v=z[j]=Math.abs(d)>12?0:max(-1.8,min(4,d))
+      cols[x]+=v;row+=v
+    }
+    rows[y]=row
+  }
+  return {z,cols,rows}
+}
+function axis(plan,q,n,bias){
+  const m=q.length,N=plan.size
+  let mean=0,ss=0
+  for(let i=0;i<m;i++)mean+=q[i]/m
+  for(let i=0;i<m;i++){q[i]-=mean;ss+=q[i]**2}
+  if(ss<1)return null
+  plan.transform(q)
+  let k=0,amp=0
+  const lo=floor(N*2*n*.79/m),hi=min(ceil(N*2*n*1.83/m),floor(.44*N))
+  for(let i=lo;i<hi;i++){
+    const a=plan.amplitude(i)
+    if(a>amp){k=i;amp=a}
+  }
+  const strength=amp/sqrt(m*ss)
+  if(strength<.083)return null
+  const a=plan.amplitude(k-1),b=plan.amplitude(k+1)
+  const period=N/(k+.5*(a-b)/(a+b-2*amp))
+  const width=2*n*period
+  let re=0,im=0
+  for(let i=0;i<m;i++){
+    const phase=i*2*PI/period
+    re+=cos(phase)*q[i];im-=sin(phase)*q[i]
+  }
+  const offset=(.5-Math.atan2(im,re)/(2*PI))*period+.5-bias*width
+  const margin=.035*width
+  const starts=[]
+  for(let x=offset+period*ceil((min(0,m-width)-margin-offset)/period);x<=max(0,m-width)+margin;x+=period)starts.push(x)
+  return {width,starts,strength}
+}
+function locate(data,w,h){
+  if(w<740||h<420)return null
+  const {z,cols,rows}=highpass(data,w,h),fft=new Spectrum(32768)
+  const x=axis(fft,cols,120,.5/1920),y=axis(fft,rows,72,0)
+  if(!x||!y||x.width<740||y.width<420)return null
+  const points=[]
+  for(let i=0;i<8640;i++){
+    const j=i*4951%8640
+    const [u,v]=Portrait.sites(j)
+    const a=2*(j%120*16+8)-u,b=2*(floor(j/120)*15+7.5)-v
+    if((u-a)**2+(v-b)**2>=8)points.push([u+.5,v+.5,a+.5,b+.5])
+  }
+  const count=min(points.length,1024)
+  function project(d,offset,len,n){
+    const scale=len/(d?1080:1920),q=new Int32Array(n*4)
+    for(let i=0;i<n;i++){
+      const p=points[i]
+      for(let j=0;j<4;j++)q[i*4+j]=floor((p[d+(j&2)]+(j&1?3:-3))*scale+offset)
+    }
+    return q
+  }
+  function score(a,b){
+    let sum=0
+    for(let i=0;i<a.length;i+=4){
+      if(a[i]<4||b[i]<4||a[i+1]>=w-4||b[i+1]>=h-4)continue
+      let top=b[i]*w,bot=b[i+1]*w,l=a[i],r=a[i+1]
+      sum+=z[top+l]+z[top+r]+z[bot+l]+z[bot+r]
+      top=b[i+2]*w;bot=b[i+3]*w;l=a[i+2];r=a[i+3]
+      sum-=z[top+l]+z[top+r]+z[bot+l]+z[bot+r]
+    }
+    return sum/(a.length/4)
+  }
+  let best=-Infinity,rect
+  const hor=x.starts.map(t=>project(0,t,x.width,count))
+  for(const top of y.starts){
+    const vert=project(1,top,y.width,count)
+    for(let i=0;i<hor.length;i++){
+      const s=score(hor[i],vert)
+      if(s>best){best=s;rect=[x.starts[i],top,x.width,y.width]}
+    }
+  }
+  if(!rect||best<.7)return null
+  for(let d of [0,1,0,1]){
+    const other=project(1-d,rect[1-d],rect[3-d],points.length)
+    let fit=-Infinity,off,span
+    const n=round(rect[d+2])
+    for(let k=n-2;k<=n+2;k++){
+      const c=round(rect[d]+(rect[d+2]-k)*.5)
+      for(let i=c-1;i<=c+1;i++){
+        const test=project(d,i,k,points.length)
+        const value=d?score(other,test):score(test,other)
+        if(value>fit){fit=value;off=i;span=k}
+      }
+    }
+    rect[d]=off;rect[d+2]=span
+  }
+  return {rect,best,snr:[x.strength,y.strength]}
+}
+root.Register={locate}
+})(globalThis);
+</script>
+<script>
 // Visible luminous plankton carry only the normalized line and split.
 // Three parity lanes, interleaved so that a fin hides scattered symbols.
 (function(root){
@@ -2253,24 +2397,36 @@ function sites(i){
   const x=round(i%120*16+8+1.8*jitter[2*i]),y=round(floor(i/120)*15+7.5+1.65*jitter[2*i+1])
   return [min(1913,x),min(1073,y)]
 }
-function constellation(drawing,cut,energy=.043){
+const kernel=[]
+for(let r=-3;r<=3;r++)for(let c=-3;c<=3;c++)kernel.push(255*exp(-(c*c+r*r)/3.9))
+function* expose(drawing,cut,energy){
   const canvas=document.createElement('canvas')
   canvas.width=1920;canvas.height=1080
   const g=canvas.getContext('2d'),field=encode(drawing,cut)
   const pixels=g.createImageData(1920,1080),d=pixels.data
   for(let i=0;i<cells;i++){
+    if(i%960===0)yield
     let a=field[i*2],b=field[i*2+1]
     if(a===2&&b===2)continue
     let [x,y]=sites(i)
     x+=(a&1)?3:-3;y+=(b&1)?3:-3
     const gain=energy*(1+.28*jitter[i])
-    for(let r=-3;r<=3;r++)for(let c=-3;c<=3;c++){
-      let k=4*((y+r)*1920+x+c)
-      d[k]=192;d[k+1]=239;d[k+2]=255;d[k+3]=255*gain*exp(-(c*c+r*r)/3.9)
+    for(let r=-3,j=0;r<=3;r++){
+      let k=4*((y+r)*1920+x-3)
+      for(let c=0;c<7;c++,k+=4){
+        d[k]=192;d[k+1]=239;d[k+2]=255;d[k+3]=gain*kernel[j++]
+      }
     }
   }
   g.putImageData(pixels,0,0)
   return canvas
+}
+function constellation(drawing,cut,energy=.043){
+  const it=expose(drawing,cut,energy)
+  for(;;){
+    const step=it.next()
+    if(step.done)return step.value
+  }
 }
 function measure(rgba){
   const value=new Float32Array(cells*2)
@@ -2348,10 +2504,38 @@ function sample(source,w,h){
   }else g.drawImage(source,0,0,1920,1080)
   return read(g.getImageData(0,0,1920,1080).data)
 }
+// Normal portraits take the direct path. For a cropped frame or an
+// inset, estimate the lost borders and discard samples outside the picture.
+function realign(im){
+  const turn=im.height>im.width
+  const factor=min(1,2560/max(im.width,im.height))
+  const plane=document.createElement('canvas')
+  const w=plane.width=round(factor*max(im.width,im.height))
+  const h=plane.height=round(factor*min(im.width,im.height))
+  const g=plane.getContext('2d',{willReadFrequently:true})
+  if(turn){g.translate(0,h);g.rotate(-Math.PI/2)}
+  g.drawImage(im,0,0,turn?h:w,turn?w:h)
+  const found=Register.locate(g.getImageData(0,0,w,h).data,w,h)
+  if(!found)throw Error()
+  const [left,top,width,height]=found.rect
+  const target=document.createElement('canvas')
+  target.width=1920;target.height=1080
+  const q=target.getContext('2d',{willReadFrequently:true})
+  q.drawImage(plane,left,top,width,height,0,0,1920,1080)
+  const field=read(q.getImageData(0,0,1920,1080).data)
+  for(let i=0;i<cells;i++){
+    const [x,y]=sites(i),u=left+x*width/1920,v=top+y*height/1080
+    if(u<3||v<3||u>=w-3||v>=h-3)field[i*2]=field[i*2+1]=0
+  }
+  return decode(field)
+}
 async function load(file){
   const im=await createImageBitmap(file)
   try{return decode(sample(im,im.width,im.height))}
-  catch{throw Error('No complete line found. Try the uncropped Kin portrait.')}
+  catch{
+    try{return realign(im)}
+    catch{throw Error('No complete line found. Try the uncropped Kin portrait.')}
+  }
   finally{im.close()}
 }
 // Only the light field in decoded video frames is read. The movie is
@@ -2383,7 +2567,7 @@ async function film(file){
     el.onerror=null;el.removeAttribute('src');el.load();URL.revokeObjectURL(url)
   }
 }
-root.Portrait={encode,decode,constellation,measure,read,sites,stamp,save,sample,load,film}
+root.Portrait={encode,decode,expose,constellation,measure,read,sites,stamp,save,sample,load,film}
 })(globalThis);
 </script>
 <script>
@@ -2452,6 +2636,7 @@ function pause(flag){
 function reset(){
   const refocus=document.activeElement?.tagName==='BUTTON'
   inspect(false);music?.stop();pause(false);pair=null;holding=false;pointer=null;cut=.5;trace=[];drawing=[]
+  $('plankton')?.remove()
   loading++;ending=null;blocks=[];moves=[];playback=null;blocked=0;contactTime=0
   $('notice').hidden=true
   if(refocus)hand.focus({preventScroll:true})
@@ -2488,6 +2673,9 @@ function release(replay=null,events=[]){
   startMusic();music?.stop();audioBase=null;current?.reset()
   pair=new Tide.Pair(drawing,cut)
   pair.phrase=Overtone.phrase(drawing,cut)
+  $('plankton')?.remove()
+  const density=smooth((min(hand.width,hand.height)-360)/170)
+  pair.print=Portrait.expose(drawing,cut,mix(.027,.015,density))
   after.listen(ending)
   trace=[];contactTime=0;holding=false;pointer=null
   frameDrawing()
@@ -2509,6 +2697,14 @@ function tick(){
   blocked=off===undefined?0:360+off-tick
   pair.hearing=!blocked
   pair.tick()
+  if(pair.print){
+    const {done,value}=pair.print.next()
+    if(done){
+      pair.print=null
+      value.id='plankton';value.setAttribute('aria-hidden','true')
+      stage.insertBefore(value,hand)
+    }
+  }
   if(pair.phrase){
     const part=pair.phrase.next()
     if(part.done){
@@ -2738,6 +2934,11 @@ async function openKin(file){
 }
 $('open').onclick=()=>$('file').click()
 $('file').onchange=e=>{openKin(e.target.files[0]);e.target.value=''}
+// Only an intentional paste can supply a file. No system clipboard access.
+addEventListener('paste',e=>{
+  const file=Array.from(e.clipboardData?.files||[]).find(f=>f.type.startsWith('image/'))
+  if(file){e.preventDefault();openKin(file)}
+})
 window.ondragover=e=>e.preventDefault()
 window.ondrop=e=>{e.preventDefault();openKin(e.dataTransfer.files[0])}
 function inspect(on){

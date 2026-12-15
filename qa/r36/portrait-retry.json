@@ -1,0 +1,164 @@
+{
+ "inputs": [
+  {
+   "name": [
+    390,
+    844,
+    3
+   ],
+   "type": "screen",
+   "expected": "ffc435ee3cc493dac478288b5457fc76ba48fae7c7b46bfccc7d8827433e0b35",
+   "got": "ffc435ee3cc493dac478288b5457fc76ba48fae7c7b46bfccc7d8827433e0b35",
+   "match": true,
+   "ms": 259.6,
+   "alignment": false
+  },
+  {
+   "name": [
+    390,
+    844,
+    3
+   ],
+   "type": "inspect",
+   "expected": "ffc435ee3cc493dac478288b5457fc76ba48fae7c7b46bfccc7d8827433e0b35",
+   "got": "ffc435ee3cc493dac478288b5457fc76ba48fae7c7b46bfccc7d8827433e0b35",
+   "match": true,
+   "ms": 158.5,
+   "alignment": false
+  },
+  {
+   "name": [
+    390,
+    844,
+    3
+   ],
+   "type": "unmarked",
+   "expected": null,
+   "got": null,
+   "match": true,
+   "ms": 302.4,
+   "alignment": null
+  },
+  {
+   "name": [
+    1536,
+    940,
+    {
+     "x": 130.5,
+     "y": 111,
+     "width": 1275,
+     "height": 717.1875
+    }
+   ],
+   "type": "surround-film",
+   "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "got": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "match": true,
+   "ms": 509.0,
+   "alignment": {
+    "rect": [
+     131,
+     111,
+     1275,
+     717
+    ],
+    "best": 2.984832047863458,
+    "snr": [
+     0.23865561424596982,
+     0.21281269699645908
+    ]
+   }
+  },
+  {
+   "name": [
+    1464,
+    916,
+    {
+     "x": 132.5,
+     "y": 111,
+     "width": 1199,
+     "height": 674.4375
+    }
+   ],
+   "type": "surround-dark",
+   "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "got": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "match": true,
+   "ms": 567.6,
+   "alignment": {
+    "rect": [
+     133,
+     111,
+     1199,
+     674
+    ],
+    "best": 3.147572552683258,
+    "snr": [
+     0.29996408434806704,
+     0.17190292199379217
+    ]
+   }
+  },
+  {
+   "name": [
+    1471,
+    990,
+    {
+     "x": 223.5,
+     "y": 111,
+     "width": 1024,
+     "height": 576
+    }
+   ],
+   "type": "surround-light",
+   "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "got": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "match": true,
+   "ms": 490.6,
+   "alignment": {
+    "rect": [
+     224,
+     111,
+     1024,
+     576
+    ],
+    "best": 2.359139772774995,
+    "snr": [
+     0.16490751221069372,
+     0.13763395855635815
+    ]
+   }
+  },
+  {
+   "name": [
+    1640,
+    960,
+    {
+     "x": 242.5,
+     "y": 111,
+     "width": 1155,
+     "height": 649.6875
+    }
+   ],
+   "type": "surround-film",
+   "expected": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "got": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+   "match": true,
+   "ms": 535.2,
+   "alignment": {
+    "rect": [
+     243,
+     111,
+     1155,
+     650
+    ],
+    "best": 2.121376436475966,
+    "snr": [
+     0.14810343897096578,
+     0.13729348397169416
+    ]
+   }
+  }
+ ],
+ "errors": []
+}

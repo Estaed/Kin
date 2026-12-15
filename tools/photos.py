@@ -64,7 +64,7 @@ with sync_playwright() as pw:
         images.append(row);print(row,flush=True)
     q.evaluate("()=>{$('notice').hidden=true}")
     before=q.evaluate(signature)
-    q.locator('#file').set_input_files(out/'stage1440.png')
+    q.locator('#file').set_input_files(root/'qa/r23/stage1440.png')
     q.wait_for_function("!$('notice').hidden",polling=50)
     negative=dict(message=q.locator('#notice').text_content(),unchanged=before==q.evaluate(signature))
     b.close()
