@@ -153,3 +153,8 @@
 - Improved — [Android 16 touchscreen sequence](qa/r30/screen.jpg) ran the release on WebView 134 with the RTX. [Runtime log](qa/r30/android.json) captures signal loss, recovery, contact, pause and restart.
 - Weak — [Emulator only](qa/r30/method.md). Audio and file dialogs were tested in desktop browsers. A physical handset is outside this evidence.
 - Next — R31 assess one further acoustic experiment and the ceiling of the whole work. Check quota before going on. The source, diagrams and playable master have passed local labs. Still need README and audit, independent clean clone acceptance by Sol, release tag, vault card and receipt, private pushes.
+
+## R31
+- Improved — [In a new acoustic trial](qa/r31/spectrum.png), the waveform draws the actual hand in the final chord. [Packet intact at −87.44 dBFS RMS change](qa/r31/audio.json).
+- Weak — One example, spectrogram axes distorted. This remains an experiment. [Five-hour quota 91%, weekly 48%](qa/r31/checkpoint.txt) at 13:50:35 Darwin. All local heavy jobs stopped. No project service is running.
+- Next — Pause for quota through 18:04:35 Darwin on 15 Dec, then R32 read STATE and run limit. Decide whether to keep the spectrogram by testing arbitrary marks and looking at an actual export. Finish user-facing docs, audit, independent clean-clone acceptance with separate Sol model, private git release and vault receipt. HEAD through R25 is already private. No spoilers before reveal.
