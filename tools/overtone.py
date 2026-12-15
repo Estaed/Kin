@@ -5,7 +5,7 @@ import numpy as np
 from scipy.signal import stft
 import cv2
 out=Path('qa/r31')
-file=Path('performance/Kin.wav')
+file=Path('qa/r32/unmarked.wav')
 def get(path):
     raw=subprocess.check_output(['node','-e',"""require('./src/record');const b=require('fs').readFileSync(process.argv[1]);console.log(JSON.stringify(Record.recover(b.buffer.slice(b.byteOffset,b.byteOffset+b.length))))""",str(path)])
     return json.loads(raw)

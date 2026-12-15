@@ -158,3 +158,8 @@
 - Improved — [In a new acoustic trial](qa/r31/spectrum.png), the waveform draws the actual hand in the final chord. [Packet intact at −87.44 dBFS RMS change](qa/r31/audio.json).
 - Weak — One example, spectrogram axes distorted. This remains an experiment. [Five-hour quota 91%, weekly 48%](qa/r31/checkpoint.txt) at 13:50:35 Darwin. All local heavy jobs stopped. No project service is running.
 - Next — Pause for quota through 18:04:35 Darwin on 15 Dec, then R32 read STATE and run limit. Decide whether to keep the spectrogram by testing arbitrary marks and looking at an actual export. Finish user-facing docs, audit, independent clean-clone acceptance with separate Sol model, private git release and vault receipt. HEAD through R25 is already private. No spoilers before reveal.
+
+## R32
+- Improved — [Independent SciPy spectrograms](qa/r32/stereo.png) recovered both halves of six marks from WAV samples. [Three-pixel tolerance on a 257² grid](qa/r32/spatial.json) gave full coverage. Channel swaps covered 1.1–14.4%, the unmarked score zero.
+- Weak — The spectrogram carries shape and color but loses point order. These trials used one common musical bed. The earlier end effect still uses direct coordinates.
+- Next — R33 let the terminal sound form the returning line. Replace the ending in a real WAV, then measure and inspect the result while the bodies and contact stay fixed. Protect the offline gate and retained compatibility.

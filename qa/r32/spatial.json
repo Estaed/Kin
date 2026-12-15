@@ -1,0 +1,68 @@
+[
+ {
+  "cut": 0.5,
+  "moves": [],
+  "ms": 47.40559999999999,
+  "match": true,
+  "coverage": 1.0,
+  "precision": 1.0,
+  "reverseChannel": 0.078767,
+  "unmarked": 0.0,
+  "changedRms": -77.81
+ },
+ {
+  "cut": 0.28,
+  "moves": [],
+  "ms": 34.98340000000002,
+  "match": true,
+  "coverage": 1.0,
+  "precision": 1.0,
+  "reverseChannel": 0.041322,
+  "unmarked": 0.0,
+  "changedRms": -91.222
+ },
+ {
+  "cut": 0.68,
+  "moves": [],
+  "ms": 50.565999999999974,
+  "match": true,
+  "coverage": 1.0,
+  "precision": 1.0,
+  "reverseChannel": 0.053719,
+  "unmarked": 0.0,
+  "changedRms": -75.81
+ },
+ {
+  "cut": 0.44,
+  "moves": [],
+  "ms": 48.73569999999995,
+  "match": true,
+  "coverage": 1.0,
+  "precision": 1.0,
+  "reverseChannel": 0.010667,
+  "unmarked": 0.0,
+  "changedRms": -78.182
+ },
+ {
+  "cut": 0.6,
+  "moves": [],
+  "ms": 40.22799999999995,
+  "match": true,
+  "coverage": 1.0,
+  "precision": 1.0,
+  "reverseChannel": 0.143731,
+  "unmarked": 0.0,
+  "changedRms": -77.249
+ },
+ {
+  "cut": 0.26,
+  "moves": [],
+  "ms": 32.430900000000065,
+  "match": true,
+  "coverage": 1.0,
+  "precision": 1.0,
+  "reverseChannel": 0.021717,
+  "unmarked": 0.0,
+  "changedRms": -81.5
+ }
+]
