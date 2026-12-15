@@ -307,16 +307,17 @@ async function openKin(file){
     startMusic()
     const header=new DataView(await file.slice(0,16).arrayBuffer())
     const kind=file.size<12?0:header.getUint32(0)
-    if(kind===0x89504e47||(kind>>>16)===0xffd8||(kind===0x52494646&&header.getUint32(8)===0x57454250)){
-      if(file.size>25e6)throw Error('This image is too large for a portrait.')
-      const photo=await Portrait.load(file)
+    const film=file.size>=12&&header.getUint32(4)===0x66747970
+    if(film||kind===0x89504e47||(kind>>>16)===0xffd8||(kind===0x52494646&&header.getUint32(8)===0x57454250)){
+      if(file.size>(film?120e6:25e6))throw Error('That file is too large. Try a Kin portrait.')
+      const photo=await (film?Portrait.film(file):Portrait.load(file))
       if(request!==loading)return
       reset();drawing=photo.drawing;cut=photo.cut
       frameDrawing();music?.pluck(69)
       show('divide','Your line, again.','Keep the split or choose a new point.')
       return
     }
-    if(kind!==0x52494646)throw Error('Choose a Kin portrait or song.')
+    if(kind!==0x52494646)throw Error('Choose a Kin portrait, film or song.')
     if(file.size>19e6)throw Error('This file is too large for a Kin song.')
     const song=Record.recover(await file.arrayBuffer())
     if(request!==loading)return

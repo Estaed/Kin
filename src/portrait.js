@@ -162,5 +162,34 @@ async function load(file){
   catch{throw Error('No complete line found. Try the uncropped Kin portrait.')}
   finally{im.close()}
 }
-root.Portrait={encode,decode,constellation,measure,read,sites,stamp,save,sample,load}
+// Only the light field in decoded video frames is read. The movie is
+// muted throughout. Neither its tags nor the audio track are inspected.
+async function film(file){
+  const el=document.createElement('video'),url=URL.createObjectURL(file)
+  el.muted=true;el.preload='auto';el.playsInline=true
+  const retry=()=>Error('This film could not be read. Try a still from the original.')
+  function wait(event,action){
+    return new Promise((resolve,reject)=>{
+      const limit=setTimeout(()=>reject(retry()),4500)
+      el['on'+event]=()=>{clearTimeout(limit);resolve()}
+      el.onerror=()=>{clearTimeout(limit);reject(retry())}
+      action()
+    })
+  }
+  try{
+    await wait('loadeddata',()=>{el.src=url})
+    if(!isFinite(el.duration)||el.duration<=0)throw retry()
+    const total=new Float32Array(cells*2)
+    for(const f of [.46,.2,.78]){
+      await wait('seeked',()=>{el.currentTime=el.duration*f})
+      const field=sample(el,el.videoWidth,el.videoHeight)
+      try{return decode(field)}catch{}
+      for(let i=0;i<field.length;i++)total[i]+=field[i]
+    }
+    try{return decode(total)}catch{throw Error('No complete line found in these frames.')}
+  }finally{
+    el.onerror=null;el.removeAttribute('src');el.load();URL.revokeObjectURL(url)
+  }
+}
+root.Portrait={encode,decode,constellation,measure,read,sites,stamp,save,sample,load,film}
 })(globalThis);

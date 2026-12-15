@@ -1,0 +1,17 @@
+{
+  "original": {
+    "mode": "idle",
+    "message": "No complete line found in these frames."
+  },
+  "song": {
+    "mode": "swim",
+    "message": "Recovered from sound",
+    "digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d"
+  },
+  "video": {
+    "mode": "idle",
+    "message": "That file is too large. Try a Kin portrait.",
+    "digest": "daeba3bede11c585b135f4d7c3ee884e10c876d39c28412ebf4a6df55fa2e25f"
+  },
+  "match": false
+}

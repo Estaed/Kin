@@ -118,3 +118,8 @@
 - Improved — [Seven of seven original images and seven of seven JPEGs](qa/r23/photo.json) reopened after interleaving four Reed-Solomon words. [Random trials](qa/r23/noise.json) repaired 12 bad bytes per word and rejected all tested cases at 13.
 - Weak — Encoding uses the available cells. Cropping and arbitrary compression are still outside the supported format. No version marker links earlier experiments to this code.
 - Next — R24 compare optical intensities after actual film encoding and test import from compressed frames, stripped samples and the unmarked movie.
+
+## R24
+- Improved — [200/200 marked frames and zero of 40 controls](qa/r24/reel.json). [Dropping a silent recompression](qa/r24/drop.json) recovered the exact same line as its WAV.
+- Weak — [Visual comparison](qa/r24/cost.md) used two frames per second. The six-pass file was too large for the interface.
+- Next — R25 render one final master with a .029 light field over the fade. Check every decoded frame and both companion files. Watch the current master. Keep the simulated signal audible.

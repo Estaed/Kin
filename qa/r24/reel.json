@@ -1,0 +1,94 @@
+{
+ "file": "098c29804724f470b9c463f1b7f07638012bfaa6dcb2335b9c538decf6637708",
+ "meta": {
+  "duration": 120,
+  "width": 1920,
+  "height": 1080
+ },
+ "groups": {
+  "0": {
+   "count": 40,
+   "success": 0,
+   "falsePositive": 0,
+   "wrongBitsMedian": 8596.5,
+   "failures": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ]
+  },
+  "0.016": {
+   "count": 40,
+   "success": 40,
+   "falsePositive": 0,
+   "wrongBitsMedian": 1207.5,
+   "failures": []
+  },
+  "0.023": {
+   "count": 40,
+   "success": 40,
+   "falsePositive": 0,
+   "wrongBitsMedian": 960.5,
+   "failures": []
+  },
+  "0.029": {
+   "count": 40,
+   "success": 40,
+   "falsePositive": 0,
+   "wrongBitsMedian": 852.0,
+   "failures": []
+  },
+  "0.035": {
+   "count": 40,
+   "success": 40,
+   "falsePositive": 0,
+   "wrongBitsMedian": 790.5,
+   "failures": []
+  },
+  "0.043": {
+   "count": 40,
+   "success": 40,
+   "falsePositive": 0,
+   "wrongBitsMedian": 715.0,
+   "failures": []
+  }
+ },
+ "msMedian": 243.0
+}
