@@ -188,3 +188,8 @@
 - Improved — [The final 20-second performance](qa/r37/watch.md) survived all [1,200 frame reads](qa/r37/every.json) with zero mismatches. [A lone nearly black PNG](qa/r37/black.json) restores the two colors. [Both audio spectra](qa/r37/trace.json) show the starting mark.
 - Weak — The AAC spectrum loses fine detail. Full paths require the WAV. This version has a 53,283,297-byte film and a separate tiny offline player.
 - Next — R38 test whether a small live GIF can serve as both a visual introduction and an independent seed. Do it only if the front page stays legible. Then write the handoff and capability audit, run independent clean acceptance, tag, privately push and record in the vault.
+
+## R38
+- Improved — [The 8.63 MB GIF](qa/r38/gif.json) reads back a second hand. It restores a heart, while [the film](qa/r37/drop.json) restores a figure eight. [Comparison](qa/r38/choice.md).
+- Weak — Only the opening GIF frame is a promised carrier. The first-person view has no text substitute for the motion.
+- Next — R39 freeze the release and run a clean independent Sol acceptance with the negative control. While it runs, write README and capability audit, inspect the local render, check the vault and complete authorized private release.

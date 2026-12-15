@@ -1,0 +1,42 @@
+[
+ {
+  "width": 816,
+  "height": 494,
+  "where": "",
+  "signature": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "player": null,
+  "mode": "idle",
+  "name": "816.gif",
+  "bytes": 22419899,
+  "expected": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "match": true,
+  "opened": false,
+  "stream": {
+   "codec_name": "gif",
+   "width": 816,
+   "height": 494,
+   "duration": "12.670000",
+   "nb_frames": "190"
+  }
+ },
+ {
+  "width": 720,
+  "height": 436,
+  "where": "",
+  "signature": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "player": null,
+  "mode": "idle",
+  "name": "720.gif",
+  "bytes": 14176229,
+  "expected": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "match": true,
+  "opened": false,
+  "stream": {
+   "codec_name": "gif",
+   "width": 720,
+   "height": 436,
+   "duration": "12.660000",
+   "nb_frames": "152"
+  }
+ }
+]

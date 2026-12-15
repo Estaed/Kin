@@ -341,7 +341,7 @@ async function openKin(file){
     const header=new DataView(await file.slice(0,16).arrayBuffer())
     const kind=file.size<12?0:header.getUint32(0)
     const film=file.size>=12&&header.getUint32(4)===0x66747970
-    if(film||kind===0x89504e47||(kind>>>16)===0xffd8||(kind===0x52494646&&header.getUint32(8)===0x57454250)){
+    if(film||kind===0x47494638||kind===0x89504e47||(kind>>>16)===0xffd8||(kind===0x52494646&&header.getUint32(8)===0x57454250)){
       if(file.size>(film?120e6:25e6))throw Error('That file is too large. Try a Kin portrait.')
       const photo=await (film?Portrait.film(file):Portrait.load(file))
       if(request!==loading)return

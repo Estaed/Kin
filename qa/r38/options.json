@@ -1,0 +1,62 @@
+[
+ {
+  "width": 800,
+  "height": 486,
+  "where": "",
+  "signature": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "player": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "mode": "divide",
+  "name": "800.gif",
+  "bytes": 14119415,
+  "expected": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "match": true,
+  "opened": true,
+  "stream": {
+   "codec_name": "gif",
+   "width": 800,
+   "height": 486,
+   "duration": "10.400000",
+   "nb_frames": "156"
+  }
+ },
+ {
+  "width": 736,
+  "height": 446,
+  "where": "",
+  "signature": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "player": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "mode": "divide",
+  "name": "736.gif",
+  "bytes": 11263762,
+  "expected": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "match": true,
+  "opened": true,
+  "stream": {
+   "codec_name": "gif",
+   "width": 736,
+   "height": 446,
+   "duration": "10.430000",
+   "nb_frames": "146"
+  }
+ },
+ {
+  "width": 688,
+  "height": 418,
+  "where": "",
+  "signature": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "player": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "mode": "divide",
+  "name": "688.gif",
+  "bytes": 8626368,
+  "expected": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "match": true,
+  "opened": true,
+  "stream": {
+   "codec_name": "gif",
+   "width": 688,
+   "height": 418,
+   "duration": "10.580000",
+   "nb_frames": "127"
+  }
+ }
+]

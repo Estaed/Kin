@@ -1,0 +1,22 @@
+[
+ {
+  "width": 688,
+  "height": 418,
+  "where": "",
+  "signature": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "player": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "mode": "divide",
+  "name": "heart.gif",
+  "bytes": 8626368,
+  "expected": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+  "match": true,
+  "opened": true,
+  "stream": {
+   "codec_name": "gif",
+   "width": 688,
+   "height": 418,
+   "duration": "10.580000",
+   "nb_frames": "127"
+  }
+ }
+]
