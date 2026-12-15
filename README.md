@@ -2,17 +2,23 @@
 
 ![Offline](https://img.shields.io/badge/runs-offline-1f2937) ![WebGL 2](https://img.shields.io/badge/WebGL-2-1f2937) ![Web Audio](https://img.shields.io/badge/Web%20Audio-stereo-1f2937) ![Single file](https://img.shields.io/badge/player-one%20HTML%20file-1f2937)
 
-**Draw a line, split it and watch the two halves learn to swim toward each other by ear.**
+**Draw a line and split it in two. Each half learns to swim, finds the other by sound and leaves a song you can play back to recover the whole encounter.**
+
+Try holding the blue half back for as long as you like. Even the moment you let go is in the WAV.
 
 ![One heart, from the split to the reunion](docs/img/heart.gif)
 
-*Drop this GIF into Kin to start with the heart.*
+*This GIF doubles as a save file. Drop it into Kin to open the heart.*
 
-Think of tearing a paper heart in two and watching both halves swim back to each other in the dark, each one listening for the other's call. You can hold one half back. When you let go, the reunion happens because they hear and swim, not because a timer says so.
+## What you can't see in the GIF
 
-- **What it does:** your stroke becomes two bodies that learn their own swimming strokes, call to each other and meet; the meeting writes your line into the final chord.
-- **Why you can trust it:** no animation is scripted. Remove propulsion or block hearing and they [stop meeting](qa/r36/gate.json); every claim links to evidence in `qa/`.
-- **Who decides:** you. You draw, choose the split, lead Blue away and decide when to let go.
+Tear a paper heart in two. How would the pieces find each other in the dark?
+
+- **They have to learn to move.** Your line gives each half a different body. Together they try [2,178 swimming strokes](qa/r36/gate.json). Freeze their movement and they keep calling for [35 seconds without meeting](qa/r39/independent/report.md).
+- **Neither knows where the other is.** Four sensors on each body pick up tiny differences in the same call. Try **Inside → Block hearing for 4 s**. You can still hear the music while they lose their bearings.
+- **The recording remembers your hand.** Save their song and open the WAV in a fresh window. In [one test](qa/r39/independent/report.md) a 1.3-second detour came back with all 39 steering samples. The pair met at exactly the same instant.
+
+The final chord also draws your line back in light. [Replace just the last five seconds of sound](qa/r33/sheet.jpg) and the drawing changes while the swimmers take the same path.
 
 Kin was built in one day (15 December 2026) by an AI agent working on a single laptop with local GPU training, as an open-ended capability challenge. The acoustics are synthetic and it models no real animal. No licence has been chosen yet, so all rights are reserved.
 
