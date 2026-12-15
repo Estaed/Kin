@@ -1336,16 +1336,17 @@ class Orchestra{
     }
     this.live=[]
   }
-  voice(arr,amp,pan,time){
+  voice(arr,amp,pan,time,raw=false){
     const ac=this.ac
-    if(!this.bank.has(arr)){
-      let b=ac.createBuffer(1,arr.length,rate)
+    let b=this.bank.get(arr)
+    if(!b){
+      b=ac.createBuffer(1,arr.length,rate)
       b.copyToChannel(arr,0)
-      this.bank.set(arr,b)
+      if(!raw)this.bank.set(arr,b)
     }
     const src=ac.createBufferSource(),gain=ac.createGain(),p=ac.createStereoPanner()
-    src.buffer=this.bank.get(arr);p.pan.value=Water.clamp(pan,-1,1);gain.gain.value=amp
-    src.connect(gain);gain.connect(p);p.connect(this.dry)
+    src.buffer=b;p.pan.value=Water.clamp(pan,-1,1);gain.gain.value=amp
+    src.connect(gain);gain.connect(p);p.connect(raw?this.mix:this.dry)
     src.start(time)
     const entry=[src,gain]
     this.live.push(entry)
@@ -1357,6 +1358,7 @@ class Orchestra{
     if(pair.contact===pair.time){
       if(this.bedOnly)return
       this.voice(samples('low',38),.32,0,t)
+      pair.ringing?.forEach((ch,j)=>this.voice(ch,1,j?1:-1,t+1,true))
       ;[62,69,76,78,81,88].forEach((m,i)=>this.voice(samples('bell',m),.21-i*.025,.52*sin(i*1.8),t+.106*i+.024*i*i))
       ;[50,54,57,64].forEach((m,i)=>this.voice(samples('bow',m),.215,.49*cos(i*3),t+.12*i))
     }
@@ -1551,6 +1553,125 @@ root.Current=Current
 })(globalThis);
 </script>
 <script>
+// Time is x. Frequency is y. The two halves sound on different channels.
+// These five seconds can be read in any spectrogram. No byte decoder needed.
+(function(root){
+'use strict'
+const rate=24000,seconds=5,size=2048,side=256,base=686
+const {max,min,round,sin,cos,PI}=Math
+const N=rate*seconds,tau=2*PI
+const env=Float32Array.from({length:size},(_,i)=>.5-.5*cos(tau*i/size))
+function sing(line,cut){
+  const stereo=[new Float32Array(N),new Float32Array(N)]
+  const r=Water.random(172)
+  const center=[],span=[]
+  for(let k of [0,1]){
+    const v=line.map(p=>p[k])
+    center[k]=(max(...v)+min(...v))/2
+    span[k]=max(...v)-min(...v)
+  }
+  const scale=.94/max(...span)
+  for(let i=0;i<150;i++){
+    const ch=stereo[+(i>=round(cut*150))]
+    const [x,y]=line[i]
+    const [a,b]=line[i+1]
+    const grains=min(96,max(4,Math.ceil(Math.hypot(a-x,b-y)*scale*1060)))
+    for(let j=0;j<grains;j++){
+      const f=(j+.5)/grains
+      const u=(x+(a-x)*f-center[0])*scale+.5
+      const v=(y+(b-y)*f-center[1])*scale+.5
+      const n=round((.5+4*u)*rate)-size/2
+      const omega=(base+side*v)*tau/size
+      const phi=r()*tau
+      const c=cos(omega),s=sin(omega)
+      let re=cos(phi),im=sin(phi)
+      for(let k=0;k<size;k++){
+        ch[n+k]+=re*env[k]
+        let tmp=re*c-im*s;im=re*s+im*c;re=tmp
+      }
+    }
+  }
+  // Bound individual grains even when a guest retraces a stroke many times.
+  let peak=0
+  for(let ch of stereo)for(let i=0;i<N;i++)peak=max(peak,Math.abs(ch[i]))
+  const gain=min(.00016,.00105/max(.001,peak))
+  for(let ch of stereo)for(let i=0;i<N;i++)ch[i]*=gain
+  return stereo
+}
+function add(audio,stereo){
+  for(let i of [0,1]){
+    const ch=audio[i],start=ch.length-N
+    if(start<0)throw Error('Incomplete ending.')
+    for(let j=0;j<N;j++)ch[start+j]+=stereo[i][j]
+  }
+  return audio
+}
+// Only PCM enters this reader. A radix-2 Hann STFT with a 375-sample hop
+// maps the last five seconds to 257 times and 257 frequencies per side.
+const rev=new Uint16Array(size)
+for(let i=1;i<size;i++)rev[i]=(rev[i>>1]>>1)|(i&1?size/2:0)
+const c=Float32Array.from({length:size/2},(_,i)=>cos(tau*i/size))
+const s=Float32Array.from({length:size/2},(_,i)=>-sin(tau*i/size))
+function* cloud(channels){
+  const real=new Float32Array(size),imag=new Float32Array(size)
+  const spectra=[]
+  for(let ch of channels){
+    const result=new Float32Array((side+1)**2)
+    for(let x=0;x<=side;x++){
+      if(x%16===0)yield
+      const at=ch.length-N+rate/2+x*375-size/2
+      for(let j=0;j<size;j++)real[rev[j]]=env[j]*ch[at+j]
+      imag.fill(0)
+      for(let h=1;h<size;h*=2){
+        const stride=size/(h*2)
+        for(let start=0;start<size;start+=h*2){
+          for(let j=0;j<h;j++){
+            const a=start+j,b=a+h,k=j*stride
+            const re=c[k]*real[b]-s[k]*imag[b],im=c[k]*imag[b]+s[k]*real[b]
+            real[b]=real[a]-re;real[a]+=re
+            imag[b]=imag[a]-im;imag[a]+=im
+          }
+        }
+      }
+      for(let j=base;j<=base+side;j++){
+        const power=real[j]*real[j]+imag[j]*imag[j]
+        result[x*(side+1)+j-base]=Math.sqrt(power)*2/size
+      }
+    }
+    spectra.push(result)
+  }
+  // Only occupied spectral cells seed particles. A blank chord leaves none.
+  const weights=[],ids=[],r=Water.random(137)
+  let total=0,blue=0,x1=side,x2=0,y1=side,y2=0
+  for(let channel=0;channel<2;channel++){
+    let a=spectra[channel]
+    for(let i=0;i<a.length;i++){
+      const w=min(1,(a[i]-.0000038)*84000)
+      if(!(w>0))continue
+      let x=(i/(side+1))|0,y=i%(side+1)
+      x1=min(x1,x);x2=max(x2,x);y1=min(y1,y);y2=max(y2,y)
+      total+=w;weights.push(total);ids.push(i)
+    }
+    if(channel===0)blue=total
+  }
+  if(total<30)return null
+  const pos=new Int32Array(65536)
+  const scale=.75/(side*.94)
+  let j=0
+  for(let i=0;i<32768;i++){
+    const target=(i+r())/32768*total
+    while(weights[j]<target)j++
+    const x=(ids[j]/(side+1))|0,y=ids[j]%(side+1)
+    const radius=i%6?.0027:.021
+    pos[2*i]=round(65536*(.5+(x-side/2)*scale+radius*(r()+r()+r()-1.5)))
+    pos[2*i+1]=round(65536*(.5+(y-side/2)*scale+radius*(r()+r()+r()-1.5)))
+  }
+  return {pos,cut:blue/total,aspect:[(x2-x1)*scale,(y2-y1)*scale],cells:ids.length}
+}
+root.Overtone={sing,add,N,cloud}
+})(globalThis);
+</script>
+<script>
 // The score is the save file. A 24 kHz PCM recording carries 48 quiet
 // orthogonal tones per 320 samples. No RIFF metadata or browser storage.
 (function(root){
@@ -1666,7 +1787,7 @@ function wav(samples,bytes){
   }
   return target
 }
-function recover(buf){
+function recover(buf,listen=false){
   const v=new DataView(buf),str=i=>v.getUint32(i)
   const bad=()=>{throw Error('Choose an uncut 24 kHz Kin WAV.') }
   if(v.byteLength<44||str(0)!==0x52494646||str(8)!==0x57415645)bad()
@@ -1681,7 +1802,7 @@ function recover(buf){
     if(id===0x64617461){first=a+8;size=n;break}
     a+=8+n+(n%2)
   }
-  if((channels!==1&&channels!==2)||!first||size%2)bad()
+  if((channels!==1&&channels!==2)||!first||size%(2*channels))bad()
   const pcm=new Int16Array(buf,first,size/2),status={repairs:0}
   let data=new Uint8Array(8),info=new DataView(data.buffer)
   for(let start=0,b=0;b<data.length;start+=hop,b+=bytesPerBlock){
@@ -1708,12 +1829,18 @@ function recover(buf){
       const full=new Uint8Array(n);full.set(data);data=full;info=new DataView(data.buffer)
     }
   }
+  if(listen){
+    if(pcm.length<channels*Overtone.N)bad()
+    status.ending=[0,channels-1].map(k=>Float32Array.from({length:Overtone.N},
+      (_,i)=>pcm[pcm.length-(Overtone.N-i)*channels+k]/32768))
+  }
   return {...unpack(data),...status}
 }
 async function compose(record,duration){
   if(duration>186)throw Error('For a song, keep your swim under three minutes.')
   const p=new Tide.Pair(record.drawing,record.cut)
   const audio=await Score.render(p,duration,false,record.moves,record.blocks)
+  Overtone.add(audio,Overtone.sing(record.drawing,record.cut))
   return wav(audio,pack(record))
 }
 root.Record={pack,unpack,checked,wav,recover,compose,round}
@@ -1827,8 +1954,8 @@ void main(){
   float u=float(id)/32768.,k=fract(float(id)*.618033);
   float phase=sin(5.*t+k*42.+u*12.);
   float pulse=pow(max(0.,phase),9.);
-  float a=.2+.8*sin(3.14159*u);
-  tint=mix(vec3(.16,.78,1.),vec3(1.,.4,.10),smoothstep(cut-.11,cut+.11,u));
+  float a=.71+.21*sin(6.283*k+13.*u);
+  tint=mix(vec3(.16,.78,1.),vec3(1.,.4,.10),smoothstep(cut-.009,cut+.009,u));
   tint=mix(tint,vec3(1.),.61*pulse);
   float edge=1.-smoothstep(.42,.5,max(abs(p.x),abs(p.y)));
   tint*=strength*edge*(.22+.85*pulse)*(.35+.65*k)*a;
@@ -1856,30 +1983,17 @@ class After{
       return {fb,tex}
     })
   }
-  seed(points,cut){
-    this.cut=cut
-    const gl=this.gl,r=Water.random(137)
-    let pos=new Int32Array(65536)
-    const span=[0,1].map(j=>{
-      let v=points.map(p=>p[j])
-      return [Math.min(...v),Math.max(...v)]
-    })
-    this.size=span.map(([x,y])=>y-x)
-    const factor=.75/Math.max(...this.size)
-    this.aspect=this.size.map(s=>s*factor)
-    for(let i=0;i<32768;i++){
-      const u=i/32768*(points.length-1)
-      const j=u|0,k=u-j
-      const radius=(i%5?.004:.023)*(.78+.33*Math.sin(u*.26))
-      for(let d=0;d<2;d++){
-        const p=points[j][d]*(1-k)+points[j+1][d]*k
-        const x=.5+factor*(p-(span[d][0]+span[d][1])*.5)
-        pos[i*2+d]=Math.round(65536*(x+radius*(r()+r()+r()-1.5)))
-      }
-    }
-    this.level=0;this.index=0
+  listen(channels){
+    this.reader=Overtone.cloud(channels)
+    this.visible=false;this.cells=0;this.level=0;this.index=0
+  }
+  seed(cloud){
+    if(!cloud)return
+    this.visible=true;this.cells=cloud.cells
+    this.aspect=cloud.aspect;this.cut=cloud.cut
+    const gl=this.gl
     gl.bindTexture(gl.TEXTURE_2D,this.maps[0].tex)
-    gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,256,128,gl.RG_INTEGER,gl.INT,pos)
+    gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,256,128,gl.RG_INTEGER,gl.INT,cloud.pos)
   }
   advance(to){
     const gl=this.gl,U=this.lens.use(this.kernel)
@@ -1898,6 +2012,11 @@ class After{
     gl.viewport(0,0,this.lens.w,this.lens.h)
   }
   tick(pair){
+    if(this.reader){
+      const chunk=this.reader.next()
+      if(chunk.done){this.reader=null;this.seed(chunk.value)}
+    }
+    if(!this.visible)return
     const age=pair.time-pair.contact
     if(!pair.contact){
       if(this.level<180)this.advance(this.level+1)
@@ -1909,7 +2028,7 @@ class After{
     }
   }
   draw(age){
-    if(age<0||age>5.4)return
+    if(!this.visible||age<0||age>5.4)return
     const {gl,lens}=this,U=lens.use(this.light)
     const side=Math.min(lens.w*.73/Math.max(.48,this.aspect[0]),lens.h*.46/Math.max(.44,this.aspect[1]))
     gl.uniform2f(U.scale,2*side/lens.w,2*side/lens.h)
@@ -2236,7 +2355,7 @@ $('sound').onclick=()=>{
   $('sound').title=enabled?'Mute (M)':'Unmute (M)'
 }
 let W,H,D,mode='',drawing=[],cut=.5,moves=[],playback=null,pair=null,t=0,last=0,acc=0,paused=false,holding=false
-let blocks=[],lab=false,blocked=0
+let ending=null,blocks=[],lab=false,blocked=0
 let roll=0,view=[0,0,1],trace=[],pointer=null,contactTime=0
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 function size(){
@@ -2273,7 +2392,7 @@ function pause(flag){
 function reset(){
   const refocus=document.activeElement?.tagName==='BUTTON'
   inspect(false);music?.stop();pause(false);pair=null;holding=false;pointer=null;cut=.5;trace=[];drawing=[]
-  loading++;blocks=[];moves=[];playback=null;blocked=0;contactTime=0
+  loading++;ending=null;blocks=[];moves=[];playback=null;blocked=0;contactTime=0
   $('notice').hidden=true
   if(refocus)hand.focus({preventScroll:true})
   show('idle','Draw one continuous line.')
@@ -2308,7 +2427,8 @@ function release(replay=null,events=[]){
   playback=replay;moves=[]
   startMusic();music?.stop();audioBase=null;current?.reset()
   pair=new Tide.Pair(drawing,cut)
-  after.seed(drawing,cut)
+  pair.ringing=Overtone.sing(drawing,cut)
+  after.listen(ending||pair.ringing)
   trace=[];contactTime=0;holding=false;pointer=null
   frameDrawing()
   pause(false)
@@ -2542,9 +2662,9 @@ async function openKin(file){
     }
     if(kind!==0x52494646)throw Error('Choose a Kin portrait, film or song.')
     if(file.size>19e6)throw Error('This file is too large for a Kin song.')
-    const song=Record.recover(await file.arrayBuffer())
+    const song=Record.recover(await file.arrayBuffer(),true)
     if(request!==loading)return
-    drawing=song.drawing;cut=song.cut;release(song.moves,song.blocks)
+    ending=song.ending;drawing=song.drawing;cut=song.cut;release(song.moves,song.blocks)
     notice(song.repairs?'Recovered from sound · repaired '+song.repairs+' bit'+(song.repairs===1?'':'s'):'Recovered from sound')
   }catch(e){if(request===loading)notice(e.message)}
 }

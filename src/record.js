@@ -113,7 +113,7 @@ function wav(samples,bytes){
   }
   return target
 }
-function recover(buf){
+function recover(buf,listen=false){
   const v=new DataView(buf),str=i=>v.getUint32(i)
   const bad=()=>{throw Error('Choose an uncut 24 kHz Kin WAV.') }
   if(v.byteLength<44||str(0)!==0x52494646||str(8)!==0x57415645)bad()
@@ -128,7 +128,7 @@ function recover(buf){
     if(id===0x64617461){first=a+8;size=n;break}
     a+=8+n+(n%2)
   }
-  if((channels!==1&&channels!==2)||!first||size%2)bad()
+  if((channels!==1&&channels!==2)||!first||size%(2*channels))bad()
   const pcm=new Int16Array(buf,first,size/2),status={repairs:0}
   let data=new Uint8Array(8),info=new DataView(data.buffer)
   for(let start=0,b=0;b<data.length;start+=hop,b+=bytesPerBlock){
@@ -155,12 +155,18 @@ function recover(buf){
       const full=new Uint8Array(n);full.set(data);data=full;info=new DataView(data.buffer)
     }
   }
+  if(listen){
+    if(pcm.length<channels*Overtone.N)bad()
+    status.ending=[0,channels-1].map(k=>Float32Array.from({length:Overtone.N},
+      (_,i)=>pcm[pcm.length-(Overtone.N-i)*channels+k]/32768))
+  }
   return {...unpack(data),...status}
 }
 async function compose(record,duration){
   if(duration>186)throw Error('For a song, keep your swim under three minutes.')
   const p=new Tide.Pair(record.drawing,record.cut)
   const audio=await Score.render(p,duration,false,record.moves,record.blocks)
+  Overtone.add(audio,Overtone.sing(record.drawing,record.cut))
   return wav(audio,pack(record))
 }
 root.Record={pack,unpack,checked,wav,recover,compose,round}

@@ -60,16 +60,17 @@ class Orchestra{
     }
     this.live=[]
   }
-  voice(arr,amp,pan,time){
+  voice(arr,amp,pan,time,raw=false){
     const ac=this.ac
-    if(!this.bank.has(arr)){
-      let b=ac.createBuffer(1,arr.length,rate)
+    let b=this.bank.get(arr)
+    if(!b){
+      b=ac.createBuffer(1,arr.length,rate)
       b.copyToChannel(arr,0)
-      this.bank.set(arr,b)
+      if(!raw)this.bank.set(arr,b)
     }
     const src=ac.createBufferSource(),gain=ac.createGain(),p=ac.createStereoPanner()
-    src.buffer=this.bank.get(arr);p.pan.value=Water.clamp(pan,-1,1);gain.gain.value=amp
-    src.connect(gain);gain.connect(p);p.connect(this.dry)
+    src.buffer=b;p.pan.value=Water.clamp(pan,-1,1);gain.gain.value=amp
+    src.connect(gain);gain.connect(p);p.connect(raw?this.mix:this.dry)
     src.start(time)
     const entry=[src,gain]
     this.live.push(entry)
@@ -81,6 +82,7 @@ class Orchestra{
     if(pair.contact===pair.time){
       if(this.bedOnly)return
       this.voice(samples('low',38),.32,0,t)
+      pair.ringing?.forEach((ch,j)=>this.voice(ch,1,j?1:-1,t+1,true))
       ;[62,69,76,78,81,88].forEach((m,i)=>this.voice(samples('bell',m),.21-i*.025,.52*sin(i*1.8),t+.106*i+.024*i*i))
       ;[50,54,57,64].forEach((m,i)=>this.voice(samples('bow',m),.215,.49*cos(i*3),t+.12*i))
     }

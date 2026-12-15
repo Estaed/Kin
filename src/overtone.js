@@ -51,5 +51,67 @@ function add(audio,stereo){
   }
   return audio
 }
-root.Overtone={sing,add,N,size,side,base}
+// Only PCM enters this reader. A radix-2 Hann STFT with a 375-sample hop
+// maps the last five seconds to 257 times and 257 frequencies per side.
+const rev=new Uint16Array(size)
+for(let i=1;i<size;i++)rev[i]=(rev[i>>1]>>1)|(i&1?size/2:0)
+const c=Float32Array.from({length:size/2},(_,i)=>cos(tau*i/size))
+const s=Float32Array.from({length:size/2},(_,i)=>-sin(tau*i/size))
+function* cloud(channels){
+  const real=new Float32Array(size),imag=new Float32Array(size)
+  const spectra=[]
+  for(let ch of channels){
+    const result=new Float32Array((side+1)**2)
+    for(let x=0;x<=side;x++){
+      if(x%16===0)yield
+      const at=ch.length-N+rate/2+x*375-size/2
+      for(let j=0;j<size;j++)real[rev[j]]=env[j]*ch[at+j]
+      imag.fill(0)
+      for(let h=1;h<size;h*=2){
+        const stride=size/(h*2)
+        for(let start=0;start<size;start+=h*2){
+          for(let j=0;j<h;j++){
+            const a=start+j,b=a+h,k=j*stride
+            const re=c[k]*real[b]-s[k]*imag[b],im=c[k]*imag[b]+s[k]*real[b]
+            real[b]=real[a]-re;real[a]+=re
+            imag[b]=imag[a]-im;imag[a]+=im
+          }
+        }
+      }
+      for(let j=base;j<=base+side;j++){
+        const power=real[j]*real[j]+imag[j]*imag[j]
+        result[x*(side+1)+j-base]=Math.sqrt(power)*2/size
+      }
+    }
+    spectra.push(result)
+  }
+  // Only occupied spectral cells seed particles. A blank chord leaves none.
+  const weights=[],ids=[],r=Water.random(137)
+  let total=0,blue=0,x1=side,x2=0,y1=side,y2=0
+  for(let channel=0;channel<2;channel++){
+    let a=spectra[channel]
+    for(let i=0;i<a.length;i++){
+      const w=min(1,(a[i]-.0000038)*84000)
+      if(!(w>0))continue
+      let x=(i/(side+1))|0,y=i%(side+1)
+      x1=min(x1,x);x2=max(x2,x);y1=min(y1,y);y2=max(y2,y)
+      total+=w;weights.push(total);ids.push(i)
+    }
+    if(channel===0)blue=total
+  }
+  if(total<30)return null
+  const pos=new Int32Array(65536)
+  const scale=.75/(side*.94)
+  let j=0
+  for(let i=0;i<32768;i++){
+    const target=(i+r())/32768*total
+    while(weights[j]<target)j++
+    const x=(ids[j]/(side+1))|0,y=ids[j]%(side+1)
+    const radius=i%6?.0027:.021
+    pos[2*i]=round(65536*(.5+(x-side/2)*scale+radius*(r()+r()+r()-1.5)))
+    pos[2*i+1]=round(65536*(.5+(y-side/2)*scale+radius*(r()+r()+r()-1.5)))
+  }
+  return {pos,cut:blue/total,aspect:[(x2-x1)*scale,(y2-y1)*scale],cells:ids.length}
+}
+root.Overtone={sing,add,N,cloud}
 })(globalThis);

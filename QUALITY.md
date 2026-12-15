@@ -163,3 +163,8 @@
 - Improved — [Independent SciPy spectrograms](qa/r32/stereo.png) recovered both halves of six marks from WAV samples. [Three-pixel tolerance on a 257² grid](qa/r32/spatial.json) gave full coverage. Channel swaps covered 1.1–14.4%, the unmarked score zero.
 - Weak — The spectrogram carries shape and color but loses point order. These trials used one common musical bed. The earlier end effect still uses direct coordinates.
 - Next — R33 let the terminal sound form the returning line. Replace the ending in a real WAV, then measure and inspect the result while the bodies and contact stay fixed. Protect the offline gate and retained compatibility.
+
+## R33
+- Improved — [Swapping five seconds](qa/r33/splice.json) changed only the returning light. Two independent readers agreed on 4,120, 7,278 and zero cells. [Frames](qa/r33/sheet.jpg), [reversal](qa/r33/shear.json), [gesture replay](qa/r33/decode.json) and [the gate](qa/r33/gate.json) use the revised reader.
+- Weak — [One cold tick took 277 ms](qa/r33/splice.json). This timer covers every operation in the early simulation ticks, including synthesis and the scan.
+- Next — R34 isolate the cold stall in a real browser, measure the duration of lost input or sound, improve playback, then remake the film and check every frame. Documentation, audit, independent clean acceptance, vault and release follow.

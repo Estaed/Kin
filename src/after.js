@@ -38,8 +38,8 @@ void main(){
   float u=float(id)/32768.,k=fract(float(id)*.618033);
   float phase=sin(5.*t+k*42.+u*12.);
   float pulse=pow(max(0.,phase),9.);
-  float a=.2+.8*sin(3.14159*u);
-  tint=mix(vec3(.16,.78,1.),vec3(1.,.4,.10),smoothstep(cut-.11,cut+.11,u));
+  float a=.71+.21*sin(6.283*k+13.*u);
+  tint=mix(vec3(.16,.78,1.),vec3(1.,.4,.10),smoothstep(cut-.009,cut+.009,u));
   tint=mix(tint,vec3(1.),.61*pulse);
   float edge=1.-smoothstep(.42,.5,max(abs(p.x),abs(p.y)));
   tint*=strength*edge*(.22+.85*pulse)*(.35+.65*k)*a;
@@ -67,30 +67,17 @@ class After{
       return {fb,tex}
     })
   }
-  seed(points,cut){
-    this.cut=cut
-    const gl=this.gl,r=Water.random(137)
-    let pos=new Int32Array(65536)
-    const span=[0,1].map(j=>{
-      let v=points.map(p=>p[j])
-      return [Math.min(...v),Math.max(...v)]
-    })
-    this.size=span.map(([x,y])=>y-x)
-    const factor=.75/Math.max(...this.size)
-    this.aspect=this.size.map(s=>s*factor)
-    for(let i=0;i<32768;i++){
-      const u=i/32768*(points.length-1)
-      const j=u|0,k=u-j
-      const radius=(i%5?.004:.023)*(.78+.33*Math.sin(u*.26))
-      for(let d=0;d<2;d++){
-        const p=points[j][d]*(1-k)+points[j+1][d]*k
-        const x=.5+factor*(p-(span[d][0]+span[d][1])*.5)
-        pos[i*2+d]=Math.round(65536*(x+radius*(r()+r()+r()-1.5)))
-      }
-    }
-    this.level=0;this.index=0
+  listen(channels){
+    this.reader=Overtone.cloud(channels)
+    this.visible=false;this.cells=0;this.level=0;this.index=0
+  }
+  seed(cloud){
+    if(!cloud)return
+    this.visible=true;this.cells=cloud.cells
+    this.aspect=cloud.aspect;this.cut=cloud.cut
+    const gl=this.gl
     gl.bindTexture(gl.TEXTURE_2D,this.maps[0].tex)
-    gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,256,128,gl.RG_INTEGER,gl.INT,pos)
+    gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,256,128,gl.RG_INTEGER,gl.INT,cloud.pos)
   }
   advance(to){
     const gl=this.gl,U=this.lens.use(this.kernel)
@@ -109,6 +96,11 @@ class After{
     gl.viewport(0,0,this.lens.w,this.lens.h)
   }
   tick(pair){
+    if(this.reader){
+      const chunk=this.reader.next()
+      if(chunk.done){this.reader=null;this.seed(chunk.value)}
+    }
+    if(!this.visible)return
     const age=pair.time-pair.contact
     if(!pair.contact){
       if(this.level<180)this.advance(this.level+1)
@@ -120,7 +112,7 @@ class After{
     }
   }
   draw(age){
-    if(age<0||age>5.4)return
+    if(!this.visible||age<0||age>5.4)return
     const {gl,lens}=this,U=lens.use(this.light)
     const side=Math.min(lens.w*.73/Math.max(.48,this.aspect[0]),lens.h*.46/Math.max(.44,this.aspect[1]))
     gl.uniform2f(U.scale,2*side/lens.w,2*side/lens.h)

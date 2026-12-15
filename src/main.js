@@ -26,7 +26,7 @@ $('sound').onclick=()=>{
   $('sound').title=enabled?'Mute (M)':'Unmute (M)'
 }
 let W,H,D,mode='',drawing=[],cut=.5,moves=[],playback=null,pair=null,t=0,last=0,acc=0,paused=false,holding=false
-let blocks=[],lab=false,blocked=0
+let ending=null,blocks=[],lab=false,blocked=0
 let roll=0,view=[0,0,1],trace=[],pointer=null,contactTime=0
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 function size(){
@@ -63,7 +63,7 @@ function pause(flag){
 function reset(){
   const refocus=document.activeElement?.tagName==='BUTTON'
   inspect(false);music?.stop();pause(false);pair=null;holding=false;pointer=null;cut=.5;trace=[];drawing=[]
-  loading++;blocks=[];moves=[];playback=null;blocked=0;contactTime=0
+  loading++;ending=null;blocks=[];moves=[];playback=null;blocked=0;contactTime=0
   $('notice').hidden=true
   if(refocus)hand.focus({preventScroll:true})
   show('idle','Draw one continuous line.')
@@ -98,7 +98,8 @@ function release(replay=null,events=[]){
   playback=replay;moves=[]
   startMusic();music?.stop();audioBase=null;current?.reset()
   pair=new Tide.Pair(drawing,cut)
-  after.seed(drawing,cut)
+  pair.ringing=Overtone.sing(drawing,cut)
+  after.listen(ending||pair.ringing)
   trace=[];contactTime=0;holding=false;pointer=null
   frameDrawing()
   pause(false)
@@ -332,9 +333,9 @@ async function openKin(file){
     }
     if(kind!==0x52494646)throw Error('Choose a Kin portrait, film or song.')
     if(file.size>19e6)throw Error('This file is too large for a Kin song.')
-    const song=Record.recover(await file.arrayBuffer())
+    const song=Record.recover(await file.arrayBuffer(),true)
     if(request!==loading)return
-    drawing=song.drawing;cut=song.cut;release(song.moves,song.blocks)
+    ending=song.ending;drawing=song.drawing;cut=song.cut;release(song.moves,song.blocks)
     notice(song.repairs?'Recovered from sound · repaired '+song.repairs+' bit'+(song.repairs===1?'':'s'):'Recovered from sound')
   }catch(e){if(request===loading)notice(e.message)}
 }

@@ -7,6 +7,9 @@ with sync_playwright() as pw:
     p.wait_for_timeout(100)
     result=p.evaluate("""()=>{
         ink(waveLine());release()
+        while(after.reader)after.tick(pair)
+        after.advance(0)
+        if(!after.visible)throw Error("No acoustic field")
         const gl=lens.gl
         function read(){
           const a=new Int32Array(65536)
