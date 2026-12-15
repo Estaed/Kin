@@ -128,3 +128,8 @@
 - Improved — [The master](qa/r25/master.json) is now playable as a drawing. [1,200 of 1,200 frames](qa/r25/every.json) reproduce all 620 seed bytes from the separate WAV. [Visual and listening review](qa/r25/watch.md) retained the fade.
 - Weak — The cinematic view is planar. There is no evidence yet whether a real three-dimensional lighting pass can improve the glass.
 - Next — R26 send the actual vertex shader geometry through a local Blender look test, compare film and live materials, keep changes only if they help the same artwork. Then test user control and document the audit.
+
+## R26
+- Improved — [Captured both bodies directly from WebGL after reopening the movie](qa/r26/geometry.json). [A 3D light test](qa/r26/materials.md) separates the fins in a legible anatomical study.
+- Weak — The offline study loses the luminous interior and the wake. Five seconds for a frame precludes live input.
+- Next — R27 use the reconstruction in one readable field plate of an actual call. Make the diagram itself a playable seed. Then challenge interaction, sound and final coverage.

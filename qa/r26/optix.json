@@ -1,0 +1,11 @@
+{
+  "device": [
+    "NVIDIA GeForce RTX 5060 Laptop GPU"
+  ],
+  "backend": "OPTIX",
+  "version": "5.2.3 LTS",
+  "engine": "CYCLES",
+  "samples": 28,
+  "objects": 40,
+  "seconds": 5.03
+}
