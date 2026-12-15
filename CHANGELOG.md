@@ -1,15 +1,11 @@
 # Changelog
 
-All notable changes to this project are written here. The format follows
-[Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and the numbers follow
-[Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html):
+## [1.0.0] - 2026-12-15
 
-- **0.y.z** until v1 (the Blueprint's "Done when" holds); **1.0.0** is v1.
-- **MINOR** (0.2.0, 1.1.0): one wave of features. **PATCH** (0.2.1): fixes and small changes between waves.
-- **MAJOR** (2.0.0): a change that breaks what exists (the stored data needs a migration, a command or API changes).
-- The release string a deploy needs (a service worker cache, a package version) is this file's newest version.
+- Released the offline, single-file [Kin](Kin.html) player for drawing, splitting, steering and listening.
+- Added 24-link motion, a learned stroke prior, live search, four-receiver sound localization and a reversible return drawn from the last chord.
+- Made the stereo WAV a replay and the portrait a new beginning. Supported image paste, screenshots with lost edges, a playable diagram and [a GIF with a second drawing](docs/img/heart.gif).
+- Included a [20-second performance](performance/Kin.mp4), [replay](performance/Kin.wav) and [last frame](performance/Last%20light.png).
+- Recorded [independent clean-clone acceptance](qa/r39/independent/report.md), [every frame](qa/r37/every.json) and [the release fingerprints](qa/r40/identity.json).
 
-Each wave adds its lines under *Unreleased* as it lands; the closing wave turns *Unreleased* into the new version
-with the date, and the commit that closes it gets the git tag `v<version>`. What later versions will bring lives in `notes.md` → *Backlog* and `docs/TASKS_INDEX.md`.
-
-## [Unreleased]
+The experimental WAVs and pictures in early QA folders predate the release formats. Use the files in performance and docs/img for playback.

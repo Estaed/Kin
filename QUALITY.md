@@ -198,3 +198,8 @@
 - Improved — [Independent Sol acceptance on a clean clone](qa/r39/independent/report.md) reproduced the intervention in a fresh copy and caught a convincing broken control. [Opera and the local guide](qa/r39/checks.md) inspected. [Audit](AUDIT.md).
 - Weak — A deterministic acceptance clock cannot measure real-time feel. Opera was also exercised at native cadence. Physical screens and external audience studies fall outside this run.
 - Next — R40 freeze notes and changelog, compare the actual artifact hashes to the accepted checkout, check quota and private origins, finish the vault card and receipt and commit and push only owned changes. Reveal in English, experience first.
+
+## R40
+- Improved — [All 37 files](qa/r40/identity.json) in the player, source, assets, performance and documentation images match [the accepted checkout](qa/r39/independent/checkout.txt) byte for byte after normalizing two CRLF copies. Rebuilding Kin.html gives the accepted digest.
+- Weak — The [acceptance boundary](qa/r39/independent/report.md) covers an exact browser, six input files and a new controlled hand. No physical device or arbitrary recoding guarantee.
+- Next — Finalize the private v1.0.0 tag, push the release and the two owned vault changes, record the receipt and compare the private remote refs. No further player changes.
