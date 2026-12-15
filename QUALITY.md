@@ -173,3 +173,8 @@
 - Improved — [Cold-start frame peaks](qa/r34/before.json) fell from 265–319 ms to [20–28 ms](qa/r34/smooth.json) after precomputing instrument samples in a local worker and spreading the search, synthesis and FFT over ticks. [108 motion cases matched](qa/r34/comparison.json). [Immediate imports](qa/r34/import/splice.json) now wait for the first chord. [Gate](qa/r34/gate.json).
 - Weak — Web Audio re-renders differed by one PCM step on 273 of 816,000 samples. Most pictures are fragile to crop, inset windows or player chrome.
 - Next — R35 test whether a fragment or an inset can reopen a drawing by inferring the light lattice from the pixels. Use a real frame without metadata and measure a blank. Only take the risk if high confidence. Then master, inspect, document, independently accept, tag and privately push.
+
+## R35
+- Improved — [Recovered all 24 altered fields](qa/r35/register.md) from 0/24 with full-frame sampling. [All 32 source bounds](qa/r35/locate.json) exact, no false payloads on four controls.
+- Weak — One spurious alignment, caught by parity. These are synthetic surrounds with a few fixed sizes. The player does not use the new reader yet.
+- Next — R36 share the Fourier transform, integrate registration behind the original fast path and test ordinary screenshots of live interactions and a real inset. Check performance and decide whether to let live screenshots remember a line.
