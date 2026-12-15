@@ -7,7 +7,7 @@ with sync_playwright() as pw:
     p.wait_for_timeout(100)
     result=p.evaluate("""()=>{
         ink(waveLine());release()
-        while(after.reader)after.tick(pair)
+        while(pair.phrase||after.reader)tick()
         after.advance(0)
         if(!after.visible)throw Error("No acoustic field")
         const gl=lens.gl

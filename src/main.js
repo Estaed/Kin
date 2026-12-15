@@ -98,8 +98,8 @@ function release(replay=null,events=[]){
   playback=replay;moves=[]
   startMusic();music?.stop();audioBase=null;current?.reset()
   pair=new Tide.Pair(drawing,cut)
-  pair.ringing=Overtone.sing(drawing,cut)
-  after.listen(ending||pair.ringing)
+  pair.phrase=Overtone.phrase(drawing,cut)
+  after.listen(ending)
   trace=[];contactTime=0;holding=false;pointer=null
   frameDrawing()
   pause(false)
@@ -120,6 +120,13 @@ function tick(){
   blocked=off===undefined?0:360+off-tick
   pair.hearing=!blocked
   pair.tick()
+  if(pair.phrase){
+    const part=pair.phrase.next()
+    if(part.done){
+      pair.phrase=null;pair.ringing=part.value
+      if(!ending&&!reduced)after.listen(pair.ringing)
+    }
+  }
   if(!reduced)after.tick(pair)
   if(pair.ticks%3===0)current?.step(pair)
   if(music){
@@ -334,6 +341,7 @@ async function openKin(file){
     if(kind!==0x52494646)throw Error('Choose a Kin portrait, film or song.')
     if(file.size>19e6)throw Error('This file is too large for a Kin song.')
     const song=Record.recover(await file.arrayBuffer(),true)
+    await Score.ready
     if(request!==loading)return
     ending=song.ending;drawing=song.drawing;cut=song.cut;release(song.moves,song.blocks)
     notice(song.repairs?'Recovered from sound · repaired '+song.repairs+' bit'+(song.repairs===1?'':'s'):'Recovered from sound')

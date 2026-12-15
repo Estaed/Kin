@@ -68,7 +68,7 @@ class After{
     })
   }
   listen(channels){
-    this.reader=Overtone.cloud(channels)
+    this.reader=channels?Overtone.cloud(channels):null
     this.visible=false;this.cells=0;this.level=0;this.index=0
   }
   seed(cloud){
@@ -103,7 +103,7 @@ class After{
     if(!this.visible)return
     const age=pair.time-pair.contact
     if(!pair.contact){
-      if(this.level<180)this.advance(this.level+1)
+      if(this.level<180)this.advance(Math.min(180,this.level+2))
       return
     }
     if(age<5.5){

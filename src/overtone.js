@@ -6,7 +6,7 @@ const rate=24000,seconds=5,size=2048,side=256,base=686
 const {max,min,round,sin,cos,PI}=Math
 const N=rate*seconds,tau=2*PI
 const env=Float32Array.from({length:size},(_,i)=>.5-.5*cos(tau*i/size))
-function sing(line,cut){
+function* phrase(line,cut){
   const stereo=[new Float32Array(N),new Float32Array(N)]
   const r=Water.random(172)
   const center=[],span=[]
@@ -17,6 +17,7 @@ function sing(line,cut){
   }
   const scale=.94/max(...span)
   for(let i=0;i<150;i++){
+    if(i%5===0)yield
     const ch=stereo[+(i>=round(cut*150))]
     const [x,y]=line[i]
     const [a,b]=line[i+1]
@@ -43,6 +44,13 @@ function sing(line,cut){
   for(let ch of stereo)for(let i=0;i<N;i++)ch[i]*=gain
   return stereo
 }
+function sing(line,cut){
+  const it=phrase(line,cut)
+  for(;;){
+    const step=it.next()
+    if(step.done)return step.value
+  }
+}
 function add(audio,stereo){
   for(let i of [0,1]){
     const ch=audio[i],start=ch.length-N
@@ -63,7 +71,7 @@ function* cloud(channels){
   for(let ch of channels){
     const result=new Float32Array((side+1)**2)
     for(let x=0;x<=side;x++){
-      if(x%16===0)yield
+      if(x%8===0)yield
       const at=ch.length-N+rate/2+x*375-size/2
       for(let j=0;j<size;j++)real[rev[j]]=env[j]*ch[at+j]
       imag.fill(0)
@@ -113,5 +121,5 @@ function* cloud(channels){
   }
   return {pos,cut:blue/total,aspect:[(x2-x1)*scale,(y2-y1)*scale],cells:ids.length}
 }
-root.Overtone={sing,add,N,cloud}
+root.Overtone={phrase,sing,add,N,cloud}
 })(globalThis);

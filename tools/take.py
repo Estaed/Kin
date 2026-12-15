@@ -38,7 +38,7 @@ with sync_playwright() as pw:
       band.voice(Song.call(Song.hz(66)).samples,.09,.21,1.69)
       band.voice(bell,.077,.54,2.28)
       const live=new Tide.Pair(drawing,cut)
-      live.ringing=pair.ringing
+      live.ringing=Overtone.sing(drawing,cut)
       for(let i=0;i<duration*90;i++){live.tick();band.play(live,3)}
       const master=await ac.startRendering()
       window.clean=new Uint8Array(Record.wav([master.getChannelData(0),master.getChannelData(1)],new Uint8Array(0)))

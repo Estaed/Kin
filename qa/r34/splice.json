@@ -1,0 +1,65 @@
+{
+  "original": {
+    "body": [
+      1885241365,
+      2384059255
+    ],
+    "meet": 10.622222222222222,
+    "where": [
+      0.46505441730361974,
+      0.2661944669766218
+    ],
+    "controls": 0,
+    "cells": 4120,
+    "visible": true,
+    "scanTicksMs": 573.2999998927116,
+    "worstMs": 130.5,
+    "prefix": "68885a97a638dd51ec764b2f46781daf6fbc3d65eb8f2e4c409518bdc3968ab9",
+    "suffix": "21b0e697b9e384d0d293aa56fa57e389728105057baaec210679e2ca4f29f1db",
+    "scipyCells": 4120,
+    "gl": 0,
+    "pixelsOver24": 19108
+  },
+  "spiral": {
+    "body": [
+      1885241365,
+      2384059255
+    ],
+    "meet": 10.622222222222222,
+    "where": [
+      0.46505441730361974,
+      0.2661944669766218
+    ],
+    "controls": 0,
+    "cells": 7278,
+    "visible": true,
+    "scanTicksMs": 549.8000000715256,
+    "worstMs": 156.69999998807907,
+    "prefix": "68885a97a638dd51ec764b2f46781daf6fbc3d65eb8f2e4c409518bdc3968ab9",
+    "suffix": "c221761a93b2ca62f6afd97561101584b8c0eba884d4c6e6cb0bb74f93e2bfa6",
+    "scipyCells": 7278,
+    "gl": 0,
+    "pixelsOver24": 12601
+  },
+  "blank": {
+    "body": [
+      1885241365,
+      2384059255
+    ],
+    "meet": 10.622222222222222,
+    "where": [
+      0.46505441730361974,
+      0.2661944669766218
+    ],
+    "controls": 0,
+    "cells": 0,
+    "visible": false,
+    "scanTicksMs": 626.7000001072884,
+    "worstMs": 175.69999998807907,
+    "prefix": "68885a97a638dd51ec764b2f46781daf6fbc3d65eb8f2e4c409518bdc3968ab9",
+    "suffix": "c52d95b83e9c613a87570179c38afcf9377e9bc79b4b295b04f8d06b1b78fd33",
+    "scipyCells": 0,
+    "gl": 0,
+    "pixelsOver24": 0
+  }
+}

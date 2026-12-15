@@ -1,0 +1,32 @@
+{
+  "stressSame": true,
+  "stressCount": 108,
+  "ba": {
+    "samples": 816000,
+    "different": 274,
+    "maxLSB": 1,
+    "correlation": 0.9999999999842439,
+    "rmsLSB": 0.018324418509887024
+  },
+  "before": {
+    "samples": 816000,
+    "different": 280,
+    "maxLSB": 1,
+    "correlation": 0.9999999999838985,
+    "rmsLSB": 0.01852396434087371
+  },
+  "repeated": {
+    "samples": 816000,
+    "different": 273,
+    "maxLSB": 1,
+    "correlation": 0.9999999999843012,
+    "rmsLSB": 0.01829094922439543
+  },
+  "noWorker": {
+    "samples": 816000,
+    "different": 277,
+    "maxLSB": 1,
+    "correlation": 0.9999999999840709,
+    "rmsLSB": 0.01842446157459494
+  }
+}

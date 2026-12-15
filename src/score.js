@@ -1,13 +1,13 @@
 // The live and offline graphs use the same event functions. All sounds are synthesized here.
 (function(root){
 'use strict'
-const {exp,sin,PI,cos,pow,min,max}=Math
+const {exp,sin,cos}=Math
 const {hz,rate,call}=Song
 const table=new Map()
-function samples(type,note){
-  const id=type+note
-  if(table.has(id))return table.get(id)
-  const f=hz(note)
+const chords=[[38,45,54,64],[35,42,50,57],[31,43,50,59],[33,40,52,62]]
+const bells=[62,69,76,78,81,88],strings=[50,54,57,64]
+function synth(type,f,rate){
+  const {exp,sin,PI,min}=Math
   const length=type==='bow'?5.4:type==='bell'?4:3.8
   let a=new Float32Array(Math.round(rate*length))
   for(let i=0;i<a.length;i++){
@@ -24,9 +24,54 @@ function samples(type,note){
     }
     a[i]=z*min(1,(length-t)*3)
   }
-  table.set(id,a)
   return a
 }
+function samples(type,note){
+  const id=type+note
+  if(!table.has(id))table.set(id,synth(type,hz(note),rate))
+  return table.get(id)
+}
+// A cold chord can block the first frame. Bake just the finite instrument
+// palette while the guest draws. Both paths use exactly the same oscillators.
+function warm(){
+  if(typeof Worker==='undefined')return
+  const code=`${synth}
+    onmessage=({data})=>{
+      for(const [id,type,f,rate] of data){
+        const buf=synth(type,f,rate)
+        postMessage([id,buf],[buf.buffer])
+      }
+      close()
+    }`
+  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+  try{
+    const worker=new Worker(url)
+    const notes=new Map()
+    const queue=(type,n)=>notes.set(type+n,[type+n,type,hz(n),rate])
+    queue('bell',62);queue('bell',69)
+    chords.forEach((chord,i)=>{
+      queue('low',chord[0])
+      chord.forEach(n=>queue('bow',n))
+      for(let j=0;j<16;j+=4)queue('bell',Math.round(81+12*Math.log2(Song.pitch(i*16+j,0)/440)))
+    })
+    bells.forEach(n=>queue('bell',n))
+    strings.forEach(n=>queue('bow',n))
+    return new Promise(resolve=>{
+      // Imports can arrive before a drawing gesture. Defer their clock
+      // only until the first chord is ready, with a bounded fallback.
+      const timeout=setTimeout(resolve,600)
+      const ready=()=>{clearTimeout(timeout);resolve()}
+      worker.onerror=ready
+      worker.onmessage=({data:[id,buf]})=>{
+        if(!table.has(id))table.set(id,buf)
+        if(id==='bow'+chords[0].at(-1))ready()
+      }
+      worker.postMessage([...notes.values()])
+    })
+  }catch{/* A restricted browser synthesizes on demand. */}
+  finally{URL.revokeObjectURL(url)}
+}
+const ready=warm()
 class Orchestra{
   constructor(ac,volume=1,bedOnly=false){
     this.ac=ac;this.bank=new Map();this.bedOnly=bedOnly
@@ -83,8 +128,8 @@ class Orchestra{
       if(this.bedOnly)return
       this.voice(samples('low',38),.32,0,t)
       pair.ringing?.forEach((ch,j)=>this.voice(ch,1,j?1:-1,t+1,true))
-      ;[62,69,76,78,81,88].forEach((m,i)=>this.voice(samples('bell',m),.21-i*.025,.52*sin(i*1.8),t+.106*i+.024*i*i))
-      ;[50,54,57,64].forEach((m,i)=>this.voice(samples('bow',m),.215,.49*cos(i*3),t+.12*i))
+      bells.forEach((m,i)=>this.voice(samples('bell',m),.21-i*.025,.52*sin(i*1.8),t+.106*i+.024*i*i))
+      strings.forEach((m,i)=>this.voice(samples('bow',m),.215,.49*cos(i*3),t+.12*i))
     }
     if(pair.contact||pair.ticks%15!==1)return
     const note=pair.calls.at(-1),j=(pair.ticks-1)/15,i=j%16,bar=(j>>4)%4
@@ -95,7 +140,7 @@ class Orchestra{
       if(i%4===0)this.voice(samples('bell',Math.round(69+12*Math.log2(note.f/440))+12),.061,-pan,t+.004)
     }
     if(i===0){
-      const chord=[[38,45,54,64],[35,42,50,57],[31,43,50,59],[33,40,52,62]][bar]
+      const chord=chords[bar]
       this.voice(samples('low',chord[0]),.23,0,t)
       chord.forEach((n,k)=>this.voice(samples('bow',n),k?.17:.21,.48*cos(k*2),t+k*.075))
     }
@@ -112,5 +157,5 @@ async function render(pair,duration,bedOnly=false,moves=[],blocks=[]){
   const b=await ac.startRendering()
   return [b.getChannelData(0),b.getChannelData(1)]
 }
-root.Score={Orchestra,render}
+root.Score={Orchestra,render,ready}
 })(globalThis);

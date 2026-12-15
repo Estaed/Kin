@@ -38,10 +38,13 @@ class School{
       error:elite.reduce((sum,e,i)=>sum+Math.abs(e.motion[2]-targets[i]),0)/elite.length,
       speed:elite[4].motion[0],trials:this.trials}
   }
-  learn(){
+  // Compute two or three turn targets per tick. A generation becomes
+  // visible to the swimmer only when all nine have been compared.
+  learn(limit=targets.length){
     const r=this.random,temp=.38/(1+this.generation*.16)
-    for(let i=0;i<targets.length;i++){
-      const pool=this.pools[i],n=pool.length
+    const next=this.next ??= []
+    for(let i=next.length;i<limit;i++){
+      const pool=this.pools[i].slice(),n=pool.length
       for(let k=0;k<10;k++){
         const parent=pool[(r()*n)|0].g
         const g=parent.map((a,j)=>clamp(a+(r()+r()-1)*scale[j]*temp,center[j]-scale[j],center[j]+scale[j]))
@@ -49,7 +52,10 @@ class School{
       }
       pool.sort((a,b)=>b.score-a.score)
       pool.length=3
+      next.push(pool)
     }
+    if(next.length<targets.length)return
+    this.pools=next;this.next=null
     this.generation++
     this.history.push(this.report())
   }

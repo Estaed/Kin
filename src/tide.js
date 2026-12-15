@@ -64,7 +64,8 @@ class Pair{
     const away=!this.seek
     for(let i=0;i<2;i++){
       const k=kids[i],w=k.w
-      if(k.mind.generation<12&&this.ticks%8===i*4)k.mind.learn()
+      const batch=(this.ticks-1+4*i)%8
+      if(k.mind.generation<12&&batch>=4)k.mind.learn([2,4,6,9][batch-4])
       let desired=away?this.axis+PI*i:(t-k.heard<.6?k.heading:k.dir)
       if(home)desired=this.heading+.8*sin((t-this.contact)*.42)+.4*(t-this.contact)
       if(this.aim&&i===0)desired=atan2(this.aim[1]-k.pos[1],this.aim[0]-k.pos[0])

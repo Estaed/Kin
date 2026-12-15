@@ -168,3 +168,8 @@
 - Improved — [Swapping five seconds](qa/r33/splice.json) changed only the returning light. Two independent readers agreed on 4,120, 7,278 and zero cells. [Frames](qa/r33/sheet.jpg), [reversal](qa/r33/shear.json), [gesture replay](qa/r33/decode.json) and [the gate](qa/r33/gate.json) use the revised reader.
 - Weak — [One cold tick took 277 ms](qa/r33/splice.json). This timer covers every operation in the early simulation ticks, including synthesis and the scan.
 - Next — R34 isolate the cold stall in a real browser, measure the duration of lost input or sound, improve playback, then remake the film and check every frame. Documentation, audit, independent clean acceptance, vault and release follow.
+
+## R34
+- Improved — [Cold-start frame peaks](qa/r34/before.json) fell from 265–319 ms to [20–28 ms](qa/r34/smooth.json) after precomputing instrument samples in a local worker and spreading the search, synthesis and FFT over ticks. [108 motion cases matched](qa/r34/comparison.json). [Immediate imports](qa/r34/import/splice.json) now wait for the first chord. [Gate](qa/r34/gate.json).
+- Weak — Web Audio re-renders differed by one PCM step on 273 of 816,000 samples. Most pictures are fragile to crop, inset windows or player chrome.
+- Next — R35 test whether a fragment or an inset can reopen a drawing by inferring the light lattice from the pixels. Use a real frame without metadata and measure a blank. Only take the risk if high confidence. Then master, inspect, document, independently accept, tag and privately push.

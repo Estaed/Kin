@@ -687,10 +687,13 @@ class School{
       error:elite.reduce((sum,e,i)=>sum+Math.abs(e.motion[2]-targets[i]),0)/elite.length,
       speed:elite[4].motion[0],trials:this.trials}
   }
-  learn(){
+  // Compute two or three turn targets per tick. A generation becomes
+  // visible to the swimmer only when all nine have been compared.
+  learn(limit=targets.length){
     const r=this.random,temp=.38/(1+this.generation*.16)
-    for(let i=0;i<targets.length;i++){
-      const pool=this.pools[i],n=pool.length
+    const next=this.next ??= []
+    for(let i=next.length;i<limit;i++){
+      const pool=this.pools[i].slice(),n=pool.length
       for(let k=0;k<10;k++){
         const parent=pool[(r()*n)|0].g
         const g=parent.map((a,j)=>clamp(a+(r()+r()-1)*scale[j]*temp,center[j]-scale[j],center[j]+scale[j]))
@@ -698,7 +701,10 @@ class School{
       }
       pool.sort((a,b)=>b.score-a.score)
       pool.length=3
+      next.push(pool)
     }
+    if(next.length<targets.length)return
+    this.pools=next;this.next=null
     this.generation++
     this.history.push(this.report())
   }
@@ -850,7 +856,8 @@ class Pair{
     const away=!this.seek
     for(let i=0;i<2;i++){
       const k=kids[i],w=k.w
-      if(k.mind.generation<12&&this.ticks%8===i*4)k.mind.learn()
+      const batch=(this.ticks-1+4*i)%8
+      if(k.mind.generation<12&&batch>=4)k.mind.learn([2,4,6,9][batch-4])
       let desired=away?this.axis+PI*i:(t-k.heard<.6?k.heading:k.dir)
       if(home)desired=this.heading+.8*sin((t-this.contact)*.42)+.4*(t-this.contact)
       if(this.aim&&i===0)desired=atan2(this.aim[1]-k.pos[1],this.aim[0]-k.pos[0])
@@ -1277,13 +1284,13 @@ root.Lens=Lens
 // The live and offline graphs use the same event functions. All sounds are synthesized here.
 (function(root){
 'use strict'
-const {exp,sin,PI,cos,pow,min,max}=Math
+const {exp,sin,cos}=Math
 const {hz,rate,call}=Song
 const table=new Map()
-function samples(type,note){
-  const id=type+note
-  if(table.has(id))return table.get(id)
-  const f=hz(note)
+const chords=[[38,45,54,64],[35,42,50,57],[31,43,50,59],[33,40,52,62]]
+const bells=[62,69,76,78,81,88],strings=[50,54,57,64]
+function synth(type,f,rate){
+  const {exp,sin,PI,min}=Math
   const length=type==='bow'?5.4:type==='bell'?4:3.8
   let a=new Float32Array(Math.round(rate*length))
   for(let i=0;i<a.length;i++){
@@ -1300,9 +1307,54 @@ function samples(type,note){
     }
     a[i]=z*min(1,(length-t)*3)
   }
-  table.set(id,a)
   return a
 }
+function samples(type,note){
+  const id=type+note
+  if(!table.has(id))table.set(id,synth(type,hz(note),rate))
+  return table.get(id)
+}
+// A cold chord can block the first frame. Bake just the finite instrument
+// palette while the guest draws. Both paths use exactly the same oscillators.
+function warm(){
+  if(typeof Worker==='undefined')return
+  const code=`${synth}
+    onmessage=({data})=>{
+      for(const [id,type,f,rate] of data){
+        const buf=synth(type,f,rate)
+        postMessage([id,buf],[buf.buffer])
+      }
+      close()
+    }`
+  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+  try{
+    const worker=new Worker(url)
+    const notes=new Map()
+    const queue=(type,n)=>notes.set(type+n,[type+n,type,hz(n),rate])
+    queue('bell',62);queue('bell',69)
+    chords.forEach((chord,i)=>{
+      queue('low',chord[0])
+      chord.forEach(n=>queue('bow',n))
+      for(let j=0;j<16;j+=4)queue('bell',Math.round(81+12*Math.log2(Song.pitch(i*16+j,0)/440)))
+    })
+    bells.forEach(n=>queue('bell',n))
+    strings.forEach(n=>queue('bow',n))
+    return new Promise(resolve=>{
+      // Imports can arrive before a drawing gesture. Defer their clock
+      // only until the first chord is ready, with a bounded fallback.
+      const timeout=setTimeout(resolve,600)
+      const ready=()=>{clearTimeout(timeout);resolve()}
+      worker.onerror=ready
+      worker.onmessage=({data:[id,buf]})=>{
+        if(!table.has(id))table.set(id,buf)
+        if(id==='bow'+chords[0].at(-1))ready()
+      }
+      worker.postMessage([...notes.values()])
+    })
+  }catch{/* A restricted browser synthesizes on demand. */}
+  finally{URL.revokeObjectURL(url)}
+}
+const ready=warm()
 class Orchestra{
   constructor(ac,volume=1,bedOnly=false){
     this.ac=ac;this.bank=new Map();this.bedOnly=bedOnly
@@ -1359,8 +1411,8 @@ class Orchestra{
       if(this.bedOnly)return
       this.voice(samples('low',38),.32,0,t)
       pair.ringing?.forEach((ch,j)=>this.voice(ch,1,j?1:-1,t+1,true))
-      ;[62,69,76,78,81,88].forEach((m,i)=>this.voice(samples('bell',m),.21-i*.025,.52*sin(i*1.8),t+.106*i+.024*i*i))
-      ;[50,54,57,64].forEach((m,i)=>this.voice(samples('bow',m),.215,.49*cos(i*3),t+.12*i))
+      bells.forEach((m,i)=>this.voice(samples('bell',m),.21-i*.025,.52*sin(i*1.8),t+.106*i+.024*i*i))
+      strings.forEach((m,i)=>this.voice(samples('bow',m),.215,.49*cos(i*3),t+.12*i))
     }
     if(pair.contact||pair.ticks%15!==1)return
     const note=pair.calls.at(-1),j=(pair.ticks-1)/15,i=j%16,bar=(j>>4)%4
@@ -1371,7 +1423,7 @@ class Orchestra{
       if(i%4===0)this.voice(samples('bell',Math.round(69+12*Math.log2(note.f/440))+12),.061,-pan,t+.004)
     }
     if(i===0){
-      const chord=[[38,45,54,64],[35,42,50,57],[31,43,50,59],[33,40,52,62]][bar]
+      const chord=chords[bar]
       this.voice(samples('low',chord[0]),.23,0,t)
       chord.forEach((n,k)=>this.voice(samples('bow',n),k?.17:.21,.48*cos(k*2),t+k*.075))
     }
@@ -1388,7 +1440,7 @@ async function render(pair,duration,bedOnly=false,moves=[],blocks=[]){
   const b=await ac.startRendering()
   return [b.getChannelData(0),b.getChannelData(1)]
 }
-root.Score={Orchestra,render}
+root.Score={Orchestra,render,ready}
 })(globalThis);
 </script>
 <script>
@@ -1561,7 +1613,7 @@ const rate=24000,seconds=5,size=2048,side=256,base=686
 const {max,min,round,sin,cos,PI}=Math
 const N=rate*seconds,tau=2*PI
 const env=Float32Array.from({length:size},(_,i)=>.5-.5*cos(tau*i/size))
-function sing(line,cut){
+function* phrase(line,cut){
   const stereo=[new Float32Array(N),new Float32Array(N)]
   const r=Water.random(172)
   const center=[],span=[]
@@ -1572,6 +1624,7 @@ function sing(line,cut){
   }
   const scale=.94/max(...span)
   for(let i=0;i<150;i++){
+    if(i%5===0)yield
     const ch=stereo[+(i>=round(cut*150))]
     const [x,y]=line[i]
     const [a,b]=line[i+1]
@@ -1598,6 +1651,13 @@ function sing(line,cut){
   for(let ch of stereo)for(let i=0;i<N;i++)ch[i]*=gain
   return stereo
 }
+function sing(line,cut){
+  const it=phrase(line,cut)
+  for(;;){
+    const step=it.next()
+    if(step.done)return step.value
+  }
+}
 function add(audio,stereo){
   for(let i of [0,1]){
     const ch=audio[i],start=ch.length-N
@@ -1618,7 +1678,7 @@ function* cloud(channels){
   for(let ch of channels){
     const result=new Float32Array((side+1)**2)
     for(let x=0;x<=side;x++){
-      if(x%16===0)yield
+      if(x%8===0)yield
       const at=ch.length-N+rate/2+x*375-size/2
       for(let j=0;j<size;j++)real[rev[j]]=env[j]*ch[at+j]
       imag.fill(0)
@@ -1668,7 +1728,7 @@ function* cloud(channels){
   }
   return {pos,cut:blue/total,aspect:[(x2-x1)*scale,(y2-y1)*scale],cells:ids.length}
 }
-root.Overtone={sing,add,N,cloud}
+root.Overtone={phrase,sing,add,N,cloud}
 })(globalThis);
 </script>
 <script>
@@ -1984,7 +2044,7 @@ class After{
     })
   }
   listen(channels){
-    this.reader=Overtone.cloud(channels)
+    this.reader=channels?Overtone.cloud(channels):null
     this.visible=false;this.cells=0;this.level=0;this.index=0
   }
   seed(cloud){
@@ -2019,7 +2079,7 @@ class After{
     if(!this.visible)return
     const age=pair.time-pair.contact
     if(!pair.contact){
-      if(this.level<180)this.advance(this.level+1)
+      if(this.level<180)this.advance(Math.min(180,this.level+2))
       return
     }
     if(age<5.5){
@@ -2427,8 +2487,8 @@ function release(replay=null,events=[]){
   playback=replay;moves=[]
   startMusic();music?.stop();audioBase=null;current?.reset()
   pair=new Tide.Pair(drawing,cut)
-  pair.ringing=Overtone.sing(drawing,cut)
-  after.listen(ending||pair.ringing)
+  pair.phrase=Overtone.phrase(drawing,cut)
+  after.listen(ending)
   trace=[];contactTime=0;holding=false;pointer=null
   frameDrawing()
   pause(false)
@@ -2449,6 +2509,13 @@ function tick(){
   blocked=off===undefined?0:360+off-tick
   pair.hearing=!blocked
   pair.tick()
+  if(pair.phrase){
+    const part=pair.phrase.next()
+    if(part.done){
+      pair.phrase=null;pair.ringing=part.value
+      if(!ending&&!reduced)after.listen(pair.ringing)
+    }
+  }
   if(!reduced)after.tick(pair)
   if(pair.ticks%3===0)current?.step(pair)
   if(music){
@@ -2663,6 +2730,7 @@ async function openKin(file){
     if(kind!==0x52494646)throw Error('Choose a Kin portrait, film or song.')
     if(file.size>19e6)throw Error('This file is too large for a Kin song.')
     const song=Record.recover(await file.arrayBuffer(),true)
+    await Score.ready
     if(request!==loading)return
     ending=song.ending;drawing=song.drawing;cut=song.cut;release(song.moves,song.blocks)
     notice(song.repairs?'Recovered from sound · repaired '+song.repairs+' bit'+(song.repairs===1?'':'s'):'Recovered from sound')

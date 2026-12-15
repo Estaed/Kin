@@ -3,6 +3,8 @@ from camera import *
 import base64, hashlib, numpy as np, cv2, wave
 from scipy.signal import stft
 out=root/'qa'/sys.argv[1]
+if len(sys.argv)>2:
+    out=out/sys.argv[2];out.mkdir(exist_ok=True)
 orig=root/'qa/r32/unmarked.wav'
 alt=root/'.tmp/band/3.wav'
 if not alt.exists():raise SystemExit('Run python tools/band.py in a separate QA directory first.')
