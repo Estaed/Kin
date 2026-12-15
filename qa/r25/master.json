@@ -1,0 +1,40 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "60/1",
+      "start_time": "0.000000",
+      "duration": "20.000000",
+      "nb_read_frames": "1200",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "20.000000",
+      "nb_read_frames": "938"
+    }
+  ],
+  "peak": 0.6212244033813477,
+  "rms": 0.10936027765274048,
+  "offsetSamples": 0,
+  "size": 52242683,
+  "sha256": "e842db70dbc5c9a8c5561fe442a905aa128001fe32826a53ff995eba49716487",
+  "replay": {
+    "duration": 10.622222222222222,
+    "position": [
+      0.46505441730361974,
+      0.2661944669766218
+    ],
+    "peak": 2.8410564441331063,
+    "gl": 0
+  }
+}

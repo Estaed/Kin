@@ -6,11 +6,14 @@
   "mix": 1920044,
   "bytes": 1632044,
   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "light": [
+    0.029
+  ],
   "frames": 1200,
   "fps": 60,
   "width": 1920,
   "height": 1080,
-  "wall": 101.96730489999754,
+  "wall": 107.69694860000163,
   "observed": {
     "contact": 10.622222222222222,
     "steps": 509,

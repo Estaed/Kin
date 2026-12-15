@@ -123,3 +123,8 @@
 - Improved — [200/200 marked frames and zero of 40 controls](qa/r24/reel.json). [Dropping a silent recompression](qa/r24/drop.json) recovered the exact same line as its WAV.
 - Weak — [Visual comparison](qa/r24/cost.md) used two frames per second. The six-pass file was too large for the interface.
 - Next — R25 render one final master with a .029 light field over the fade. Check every decoded frame and both companion files. Watch the current master. Keep the simulated signal audible.
+
+## R25
+- Improved — [The master](qa/r25/master.json) is now playable as a drawing. [1,200 of 1,200 frames](qa/r25/every.json) reproduce all 620 seed bytes from the separate WAV. [Visual and listening review](qa/r25/watch.md) retained the fade.
+- Weak — The cinematic view is planar. There is no evidence yet whether a real three-dimensional lighting pass can improve the glass.
+- Next — R26 send the actual vertex shader geometry through a local Blender look test, compare film and live materials, keep changes only if they help the same artwork. Then test user control and document the audit.

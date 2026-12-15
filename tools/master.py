@@ -2,6 +2,7 @@ from camera import *
 import subprocess,hashlib,numpy as np,wave
 from scipy import signal
 D=root/'performance'
+out=root/'qa'/sys.argv[1]
 target=D/'Kin.mp4'
 data=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_entries','stream=codec_name,start_time,duration,width,height,avg_frame_rate,nb_read_frames,sample_rate','-of','json',target]))
 audio=np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i',target,'-ac','1','-ar','24000','-f','f32le','-']),'<f4')
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
        paint()
        return {duration:pair.contact,position:pair.meeting,peak:pair.farthest,gl:lens.gl.getError()}
     }""")
-    p.screenshot(path='qa/r19/recovered.png')
+    p.screenshot(path=out/'recovered.png')
     b.close()
 print(data)
-(root/'qa/r19/master.json').write_text(json.dumps(data,indent=2))
+(out/'master.json').write_text(json.dumps(data,indent=2))

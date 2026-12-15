@@ -8,7 +8,7 @@ parser.add_argument('directory')
 parser.add_argument('--width',type=int,default=960)
 parser.add_argument('--fps',type=int,default=30)
 parser.add_argument('--phase',type=int,default=3)
-parser.add_argument('--light',type=float,default=.033)
+parser.add_argument('--light',type=float,default=.029)
 parser.add_argument('--study',action='store_true')
 args=parser.parse_args()
 out=root/args.directory
@@ -62,8 +62,8 @@ with sync_playwright() as pw:
         }
         g.drawImage(lens.canvas,0,0)
         g.drawImage(hand,0,0)
-        if(variants[v])Portrait.stamp(g,variants[v])
         if(frame/90>duration-.85){g.fillStyle="rgba(0,0,0,"+smooth((frame/90-duration+.85)/.82)+")";g.fillRect(0,0,W,H)}
+        if(variants[v])Portrait.stamp(g,variants[v])
         return frameCanvas.toDataURL('image/jpeg',.991).split(',')[1]
       }
       return {contact:trial.contact,peak:trial.farthest,duration,lead:3,mix:clean.length,bytes:bytes.byteLength,
