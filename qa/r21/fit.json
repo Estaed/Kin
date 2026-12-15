@@ -1,0 +1,31 @@
+{
+  "seed": 3029,
+  "train_drawings": 45,
+  "held_out_drawings": 15,
+  "crops": 891000,
+  "params": 4130,
+  "architecture": "169 / ReLU 24 / 2 (independent corner log odds)",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch": "2.14.1+cu130",
+  "peak_MiB": 1159,
+  "training_subset_bit_error": [
+    0.074855,
+    0.073443,
+    0.071538,
+    0.071113,
+    0.069508,
+    0.069711,
+    0.068396,
+    0.068057,
+    0.066935,
+    0.068125,
+    0.067235,
+    0.066935,
+    0.066114,
+    0.066027,
+    0.066288,
+    0.065601
+  ],
+  "train_seconds": 7.341,
+  "total_seconds": 22.667
+}

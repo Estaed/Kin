@@ -100,5 +100,30 @@ function measure(rgba){
   }
   return value
 }
-root.Portrait={encode,decode,constellation,measure}
+// Run the local patch model once per light. The two answers are signed
+// log likelihood ratios for horizontal and vertical displacement.
+function read(rgba){
+  const [first,bias,second,out]=Retina
+  const patch=new Float32Array(169),scores=new Float32Array(cells*2)
+  for(let i=0;i<cells;i++){
+    let [x,y]=sites(i),sum=0,sq=0,n=0
+    for(let row=-6;row<=6;row++){
+      for(let k=4*((y+row)*1920+x-6),j=0;j<13;j++,k+=4){
+        const v=.21*rgba[k]+.72*rgba[k+1]+.07*rgba[k+2]
+        patch[n++]=v;sum+=v;sq+=v*v
+      }
+    }
+    const mean=sum/169,scale=1/Math.sqrt(4+sq/169-mean*mean)
+    for(let j=0;j<169;j++)patch[j]=(patch[j]-mean)*scale
+    let a=out[0],b=out[1]
+    for(let j=0;j<24;j++){
+      let dot=bias[j]
+      for(let k=0;k<169;k++)dot+=patch[k]*first[j*169+k]
+      if(dot>0){a+=second[j]*dot;b+=second[24+j]*dot}
+    }
+    scores[i*2]=max(-10,min(10,a));scores[i*2+1]=max(-10,min(10,b))
+  }
+  return scores
+}
+root.Portrait={encode,decode,constellation,measure,read,sites}
 })(globalThis);

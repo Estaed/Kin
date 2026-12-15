@@ -103,3 +103,8 @@
 - Improved — [Final watch and new experiment](qa/r20/readback.md) led to a way to regenerate the bodies from a photograph. [16/16 image recoveries](qa/r20/optics.json) at 0.085 opacity.
 - Weak — The dimmest setting loses half-size JPEGs. All test images use one mark. The star field risks looking mechanical.
 - Next — R21 test a better pixel reader on real video compression and a wider range of drawings. Decide on visual cost before including it.
+
+## R21
+- Improved — [Held out 15 drawings across nine files each](qa/r21/comparison.json). A [4,130-parameter local reader](qa/r21/fit.json) lifted exact reconstruction from 62 to 104 of 135 and from 5 to 15 on half-size JPEG at quality 85.
+- Weak — Heavy H.264 compression at 720p CRF 26 erased the lights in all 15 samples. Neural read took 65.1 ms median.
+- Next — R22 add the learned reader to the offline edition. Test PNG and JPEG across orientations, wrong files and keyboard control. Preserve a clean view.
