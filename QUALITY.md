@@ -113,3 +113,8 @@
 - Improved — [Portrait export and reload](qa/r22/photo.json) returned all seven original PNGs with the exact split and points. A raw screenshot was rejected without disturbing the scene.
 - Weak — Two half-size JPEGs of actual swims did not reopen at 0.043 opacity. A notification can overlap the tail.
 - Next — R23 spend the spare 2,382 bits on an outer code, compare the same pictures again and refine the compact controls. Keep the movie unmodified until the comparison.
+
+## R23
+- Improved — [Seven of seven original images and seven of seven JPEGs](qa/r23/photo.json) reopened after interleaving four Reed-Solomon words. [Random trials](qa/r23/noise.json) repaired 12 bad bytes per word and rejected all tested cases at 13.
+- Weak — Encoding uses the available cells. Cropping and arbitrary compression are still outside the supported format. No version marker links earlier experiments to this code.
+- Next — R24 compare optical intensities after actual film encoding and test import from compressed frames, stripped samples and the unmarked movie.

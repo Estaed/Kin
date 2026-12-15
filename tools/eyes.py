@@ -23,7 +23,7 @@ def examples():
 
 with sync_playwright() as pw:
     b=launch(pw);p=b.new_page()
-    for f in ['water','record','retina','portrait']:
+    for f in ['water','record','retina','parity','portrait']:
         p.add_script_tag(path=root/('src/'+f+'.js'))
     p.evaluate("""()=>{
       const buffer=document.createElement('canvas')
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
 (out/'eyes.json').write_text(json.dumps(records,indent=1))
 def report(rows):
     return {key:dict(success=sum(t[key]['exact'] for t in rows),count=len(rows),
-                     BER=round(statistics.mean(t[key]['wrong'] for t in rows)/14898,5),
+                     BER=round(statistics.mean(t[key]['wrong'] for t in rows)/17202,5),
                      median_ms=round(statistics.median(t[key]['ms'] for t in rows),2)) for key in ['measure','read']}
 summary=dict(all=report(records))
 for group in ['codec','amp']:

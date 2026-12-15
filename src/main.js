@@ -284,7 +284,7 @@ $('photo').onclick=async()=>{
     try{paint()}finally{lab=was}
     const image=await Portrait.save(drawing,cut,lens.canvas,hand)
     download(image,title)
-    notice('The lights hold your line. Drop the portrait here to start from the split.')
+    notice('Drop the portrait here to recover your line.')
   }catch(e){notice(e.message)}
   finally{button.disabled=false}
 }

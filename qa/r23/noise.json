@@ -1,0 +1,57 @@
+{
+  "lanes": 4,
+  "perLaneLimit": 12,
+  "levels": [
+    {
+      "changed": 0,
+      "equal": 100,
+      "exceptions": 0,
+      "other": 0
+    },
+    {
+      "changed": 4,
+      "equal": 100,
+      "exceptions": 0,
+      "other": 0
+    },
+    {
+      "changed": 16,
+      "equal": 100,
+      "exceptions": 0,
+      "other": 0
+    },
+    {
+      "changed": 32,
+      "equal": 100,
+      "exceptions": 0,
+      "other": 0
+    },
+    {
+      "changed": 44,
+      "equal": 100,
+      "exceptions": 0,
+      "other": 0
+    },
+    {
+      "changed": 48,
+      "equal": 100,
+      "exceptions": 0,
+      "other": 0
+    },
+    {
+      "changed": 52,
+      "equal": 0,
+      "exceptions": 100,
+      "other": 0
+    },
+    {
+      "changed": 80,
+      "equal": 0,
+      "exceptions": 100,
+      "other": 0
+    }
+  ],
+  "uniform": false,
+  "uncoded": 30,
+  "noiseAccepts": 0
+}

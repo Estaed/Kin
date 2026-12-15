@@ -3,7 +3,7 @@
 (function(root){
 'use strict'
 const {abs,exp,floor,max,min,round}=Math
-const bytes=620,steps=bytes*8+6,polys=[0o171,0o133,0o165]
+const bytes=Parity.bytes,steps=bytes*8+6,polys=[0o171,0o133,0o165]
 const cells=120*72
 const parity=new Int8Array(128)
 for(let i=1;i<128;i++)parity[i]=parity[i>>1]^(i&1)
@@ -16,7 +16,7 @@ for(let i=perm.length-1;i;i--){
 const mask=perm.map(()=>rng()<.5?0:1)
 const jitter=perm.map(()=>rng()*2-1)
 function encode(drawing,cut){
-  const raw=Record.pack({drawing,cut,moves:[]})
+  const raw=Parity.encode(Record.pack({drawing,cut,moves:[]}))
   if(raw.length!==bytes)throw Error('Unexpected drawing length')
   const field=new Uint8Array(perm.length).fill(2)
   let history=0
@@ -51,9 +51,10 @@ function decode(field){
     if(i<bytes*8)raw[i>>3]|=(state&1)<<(i&7)
     state=from[64*i+state]
   }
-  const v=new DataView(raw.buffer)
-  if(v.getUint32(0)!==0x4b494e31||v.getUint32(4,true)!==bytes)throw Error('No Kin line found in these pixels.')
-  return Record.unpack(raw)
+  const result=Parity.decode(raw)
+  const v=new DataView(result.buffer)
+  if(v.getUint32(0)!==0x4b494e31||v.getUint32(4,true)!==Parity.payload)throw Error('No Kin line found in these pixels.')
+  return Record.unpack(result)
 }
 // Layout is always sampled at 1920 x 1080 in the long orientation.
 function sites(i){
