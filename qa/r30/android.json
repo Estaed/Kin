@@ -1,0 +1,407 @@
+{
+ "release": "ddd4830df69e1e4b6973159106dd397275ecc176805fdf1be82ef18d0bd574fb",
+ "system": "16",
+ "surface": "Physical size: 1080x2340",
+ "engine": [
+  "Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)"
+ ],
+ "airplaneMode": "enabled",
+ "observations": [
+  {
+   "boxes": {
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "open": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ],
+    "wave": [
+     205.71429443359375,
+     825.4285888671875
+    ]
+   },
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "lab": false,
+   "mode": "idle",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+   "scale": 2.625,
+   "steps": 0,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "launch"
+  },
+  {
+   "boxes": {
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "reset": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ],
+    "split": [
+     205.7113037109375,
+     825.4285888671875
+    ]
+   },
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "lab": false,
+   "mode": "divide",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+   "scale": 2.625,
+   "steps": 0,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "touch"
+  },
+  {
+   "boxes": {
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 0,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": true,
+   "lab": false,
+   "mode": "swim",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+   "scale": 2.625,
+   "steps": 20,
+   "tick": 62,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "release"
+  },
+  {
+   "boxes": {
+    "block": [
+     300.5476303100586,
+     817.4702758789062
+    ],
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 0,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": true,
+   "lab": true,
+   "mode": "swim",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+   "scale": 2.625,
+   "steps": 35,
+   "tick": 107,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "instrument"
+  },
+  {
+   "boxes": {
+    "block": [
+     300.5476303100586,
+     817.4702758789062
+    ],
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 0,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": false,
+   "lab": true,
+   "mode": "swim",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+   "scale": 2.625,
+   "steps": 53,
+   "tick": 159,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "block"
+  },
+  {
+   "boxes": {
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 0,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": true,
+   "lab": false,
+   "mode": "swim",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+   "scale": 2.625,
+   "steps": 176,
+   "tick": 529,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "listen"
+  },
+  {
+   "boxes": {
+    "again": [
+     284.9017868041992,
+     825.4285888671875
+    ],
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "open": [
+     107.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "save": [
+     159.36607360839844,
+     825.4285888671875
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 14.633333333333335,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": true,
+   "lab": false,
+   "mode": "meet",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+   "scale": 2.625,
+   "steps": 443,
+   "tick": 1330,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "return"
+  },
+  {
+   "boxes": {
+    "again": [
+     284.9017868041992,
+     825.4285888671875
+    ],
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "open": [
+     107.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.42859077453613,
+     36.03571605682373
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "save": [
+     159.36607360839844,
+     825.4285888671875
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 14.633333333333335,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": true,
+   "lab": false,
+   "mode": "meet",
+   "paused": true,
+   "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+   "scale": 2.625,
+   "steps": 532,
+   "tick": 1597,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "pause"
+  },
+  {
+   "boxes": {
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "open": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ],
+    "wave": [
+     205.71429443359375,
+     825.4285888671875
+    ]
+   },
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "lab": false,
+   "mode": "idle",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+   "scale": 2.625,
+   "steps": 532,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "restart"
+  }
+ ],
+ "pausedClock": true
+}

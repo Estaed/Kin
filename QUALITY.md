@@ -148,3 +148,8 @@
 - Improved — [Ran ACE Music on the real note sequence](qa/r29/listen.md), checked the plan, watched it against the same film and [tested a shuffle control](qa/r29/notes.json). The responsive event score wins on timing and release. [Capability map](CAPABILITIES.md) records the baseline.
 - Weak — One generated take cannot settle taste. The pulse detector ranked the actual music below a wrong-tempo metronome. Its score was discarded.
 - Next — R30 build a disposable Android WebView host without network permission. Launch an isolated Android emulator, exercise touch and graphics, measure the release, shut it down and adjust the page for actual device failures. Then complete the ambition review and acceptance.
+
+## R30
+- Improved — [Android 16 touchscreen sequence](qa/r30/screen.jpg) ran the release on WebView 134 with the RTX. [Runtime log](qa/r30/android.json) captures signal loss, recovery, contact, pause and restart.
+- Weak — [Emulator only](qa/r30/method.md). Audio and file dialogs were tested in desktop browsers. A physical handset is outside this evidence.
+- Next — R31 assess one further acoustic experiment and the ceiling of the whole work. Check quota before going on. The source, diagrams and playable master have passed local labs. Still need README and audit, independent clean clone acceptance by Sol, release tag, vault card and receipt, private pushes.
