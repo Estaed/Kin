@@ -1,0 +1,137 @@
+{
+ "scenes": [
+  {
+   "screen": [
+    1440,
+    900
+   ],
+   "size": [
+    1920,
+    1200
+   ],
+   "layout": {
+    "mode": "meet",
+    "bad": [],
+    "width": 1440
+   },
+   "hash": "f5ba1675d415fb3e9070f7409e7b08063b01b7ea1b43f5a40a053ae7545ea3c6",
+   "png": true,
+   "jpg": true
+  },
+  {
+   "screen": [
+    390,
+    844
+   ],
+   "size": [
+    1080,
+    2337
+   ],
+   "layout": {
+    "mode": "meet",
+    "bad": [],
+    "width": 390
+   },
+   "hash": "a58883fa89fa1fb7cf564d9ac5118d74ebc5ce4dd668694d80f603ecf5e108c1",
+   "png": true,
+   "jpg": true
+  },
+  {
+   "screen": [
+    1920,
+    1080
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "layout": {
+    "mode": "meet",
+    "bad": [],
+    "width": 1920
+   },
+   "hash": "f564aba96603f719a3c9ae9e1a3ef713c6ba73a358d1d2646ee5e91dcc47b4ed",
+   "png": true,
+   "jpg": false,
+   "jpgerr": "No complete line found. Try the uncropped Kin portrait."
+  },
+  {
+   "screen": [
+    320,
+    650
+   ],
+   "size": [
+    1080,
+    2194
+   ],
+   "layout": {
+    "mode": "meet",
+    "bad": [],
+    "width": 320
+   },
+   "hash": "42f373ce4b8645a614f624bd376c5f849033b9e7d15240f8d5504793172a6193",
+   "png": true,
+   "jpg": false,
+   "jpgerr": "No complete line found. Try the uncropped Kin portrait."
+  },
+  {
+   "screen": [
+    780,
+    400
+   ],
+   "size": [
+    2106,
+    1080
+   ],
+   "layout": {
+    "mode": "meet",
+    "bad": [],
+    "width": 780
+   },
+   "hash": "1ea2540865d43783052787d13f1ba702597aa619de5f7ce01e5532874ac70beb",
+   "png": true,
+   "jpg": true
+  },
+  {
+   "screen": [
+    600,
+    600
+   ],
+   "size": [
+    1920,
+    1920
+   ],
+   "layout": {
+    "mode": "meet",
+    "bad": [],
+    "width": 600
+   },
+   "hash": "c9ea03079265b5004da47eca8dacf10d58cab79699024ba6a06ef2dc0a721b75",
+   "png": true,
+   "jpg": true
+  },
+  {
+   "screen": [
+    3440,
+    1440
+   ],
+   "size": [
+    2581,
+    1080
+   ],
+   "layout": {
+    "mode": "meet",
+    "bad": [],
+    "width": 3440
+   },
+   "hash": "ff67f712448582da0c584fa2583e3af260da6f4f799a27619f2c892bcb24ecce",
+   "png": true,
+   "jpg": true
+  }
+ ],
+ "unmarked": {
+  "message": "No complete line found. Try the uncropped Kin portrait.",
+  "unchanged": true
+ },
+ "errors": []
+}

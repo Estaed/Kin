@@ -60,7 +60,7 @@ function sites(i){
   const x=round(i%120*16+8+1.8*jitter[2*i]),y=round(floor(i/120)*15+7.5+1.65*jitter[2*i+1])
   return [min(1913,x),min(1073,y)]
 }
-function constellation(drawing,cut,energy=.12){
+function constellation(drawing,cut,energy=.043){
   const canvas=document.createElement('canvas')
   canvas.width=1920;canvas.height=1080
   const g=canvas.getContext('2d'),field=encode(drawing,cut)
@@ -125,5 +125,41 @@ function read(rgba){
   }
   return scores
 }
-root.Portrait={encode,decode,constellation,measure,read,sites}
+function stamp(g,lights){
+  const {width:w,height:h}=g.canvas
+  g.save()
+  if(w<h){
+    g.translate(w,0);g.rotate(Math.PI/2)
+    g.drawImage(lights,0,0,h,w)
+  }else g.drawImage(lights,0,0,w,h)
+  g.restore()
+}
+function save(drawing,cut,water,hand){
+  const canvas=document.createElement('canvas')
+  const {width:w,height:h}=hand
+  const k=min(3240/max(w,h),max(1920/max(w,h),1080/min(w,h)))
+  canvas.width=round(w*k);canvas.height=round(h*k)
+  const g=canvas.getContext('2d',{alpha:false})
+  g.drawImage(water,0,0,canvas.width,canvas.height)
+  g.drawImage(hand,0,0,canvas.width,canvas.height)
+  stamp(g,constellation(drawing,cut))
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Could not save this frame.'))))
+}
+function sample(source,w,h){
+  const canvas=document.createElement('canvas')
+  canvas.width=1920;canvas.height=1080
+  const g=canvas.getContext('2d',{willReadFrequently:true})
+  if(w<h){
+    g.translate(0,1080);g.rotate(-Math.PI/2)
+    g.drawImage(source,0,0,1080,1920)
+  }else g.drawImage(source,0,0,1920,1080)
+  return read(g.getImageData(0,0,1920,1080).data)
+}
+async function load(file){
+  const im=await createImageBitmap(file)
+  try{return decode(sample(im,im.width,im.height))}
+  catch{throw Error('No complete line found. Try the uncropped Kin portrait.')}
+  finally{im.close()}
+}
+root.Portrait={encode,decode,constellation,measure,read,sites,stamp,save,sample,load}
 })(globalThis);

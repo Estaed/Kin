@@ -108,3 +108,8 @@
 - Improved — [Held out 15 drawings across nine files each](qa/r21/comparison.json). A [4,130-parameter local reader](qa/r21/fit.json) lifted exact reconstruction from 62 to 104 of 135 and from 5 to 15 on half-size JPEG at quality 85.
 - Weak — Heavy H.264 compression at 720p CRF 26 erased the lights in all 15 samples. Neural read took 65.1 ms median.
 - Next — R22 add the learned reader to the offline edition. Test PNG and JPEG across orientations, wrong files and keyboard control. Preserve a clean view.
+
+## R22
+- Improved — [Portrait export and reload](qa/r22/photo.json) returned all seven original PNGs with the exact split and points. A raw screenshot was rejected without disturbing the scene.
+- Weak — Two half-size JPEGs of actual swims did not reopen at 0.043 opacity. A notification can overlap the tail.
+- Next — R23 spend the spare 2,382 bits on an outer code, compare the same pictures again and refine the compact controls. Keep the movie unmodified until the comparison.

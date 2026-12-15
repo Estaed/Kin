@@ -42,7 +42,7 @@ function show(which,text,extra=''){
   $('wave').hidden=which!=='idle'
   $('reset').hidden=['idle','draw'].includes(which)
   $('split').hidden=which!=='divide'
-  $('inspect').hidden=$('pause').hidden=!['swim','meet'].includes(which)
+  $('photo').hidden=$('inspect').hidden=$('pause').hidden=!['swim','meet'].includes(which)
   $('again').hidden=$('save').hidden=which!=='meet'
   $('open').hidden=!['idle','meet'].includes(which)
   $('prompt').replaceChildren(text)
@@ -125,7 +125,7 @@ function tick(){
   }
   if(pair.contact&&!contactTime){
     contactTime=pair.contact
-    show('meet','Together in '+contactTime.toFixed(1)+' seconds.','Their song can bring them back.')
+    show('meet','Together in '+contactTime.toFixed(1)+' seconds.','A portrait keeps your line. The song remembers your journey.')
   }
   framePair(a,b)
 }
@@ -267,34 +267,67 @@ function notice(text){
   clearTimeout(timeout);$('notice').hidden=false;$('notice').textContent=text
   timeout=setTimeout(()=>$('notice').hidden=true,5100)
 }
+function download(file,title){
+  const url=URL.createObjectURL(file)
+  const a=document.createElement('a')
+  a.href=url;a.download=title;a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+$('photo').onclick=async()=>{
+  if(!pair)return
+  const title='Kin-'+pair.time.toFixed(2)+'s.png'
+  const button=$('photo')
+  button.disabled=true
+  try{
+    const was=lab
+    lab=false
+    try{paint()}finally{lab=was}
+    const image=await Portrait.save(drawing,cut,lens.canvas,hand)
+    download(image,title)
+    notice('The lights hold your line. Drop the portrait here to start from the split.')
+  }catch(e){notice(e.message)}
+  finally{button.disabled=false}
+}
 $('save').onclick=async()=>{
   const button=$('save')
   const title='Kin-'+contactTime.toFixed(2)+'s.wav'
   button.disabled=true;button.textContent='Scoring…'
   try{
     const data=await Record.compose({drawing,cut,moves,blocks},Math.max(12,Math.ceil(contactTime+6)))
-    const url=URL.createObjectURL(new Blob([data],{type:'audio/wav'}))
-    const a=document.createElement('a')
-    a.href=url;a.download=title;a.click()
-    setTimeout(()=>URL.revokeObjectURL(url),30000)
+    download(new Blob([data],{type:'audio/wav'}),title)
     notice('Drop the WAV here to bring them back, even after you close this window.')
   }catch(e){notice(e.message)}
   finally{button.textContent='Save their song';button.disabled=false}
 }
-async function openSong(file){
+let loading=0
+async function openKin(file){
   if(!file)return
+  const request=++loading
   try{
     startMusic()
+    const header=new DataView(await file.slice(0,16).arrayBuffer())
+    const kind=file.size<12?0:header.getUint32(0)
+    if(kind===0x89504e47||(kind>>>16)===0xffd8||(kind===0x52494646&&header.getUint32(8)===0x57454250)){
+      if(file.size>25e6)throw Error('This image is too large for a portrait.')
+      const photo=await Portrait.load(file)
+      if(request!==loading)return
+      reset();drawing=photo.drawing;cut=photo.cut
+      frameDrawing();music?.pluck(69)
+      show('divide','Your line, again.','Keep the split or choose a new point.')
+      return
+    }
+    if(kind!==0x52494646)throw Error('Choose a Kin portrait or song.')
     if(file.size>19e6)throw Error('This file is too large for a Kin song.')
     const song=Record.recover(await file.arrayBuffer())
+    if(request!==loading)return
     drawing=song.drawing;cut=song.cut;release(song.moves,song.blocks)
     notice(song.repairs?'Recovered from sound · repaired '+song.repairs+' bit'+(song.repairs===1?'':'s'):'Recovered from sound')
-  }catch(e){notice(e.message)}
+  }catch(e){if(request===loading)notice(e.message)}
 }
 $('open').onclick=()=>$('file').click()
-$('file').onchange=e=>{openSong(e.target.files[0]);e.target.value=''}
+$('file').onchange=e=>{openKin(e.target.files[0]);e.target.value=''}
 window.ondragover=e=>e.preventDefault()
-window.ondrop=e=>{e.preventDefault();openSong(e.dataTransfer.files[0])}
+window.ondrop=e=>{e.preventDefault();openKin(e.dataTransfer.files[0])}
 function inspect(on){
   lab=on;$('lab').hidden=!lab
   $('inspect').setAttribute('aria-expanded',String(lab))
@@ -319,6 +352,7 @@ addEventListener('keydown',e=>{
   if(mode==='divide'&&['ArrowLeft','ArrowRight'].includes(e.key))cut=clamp(cut+(e.key==='ArrowLeft'?-.02:.02),.255,.745)
   if(e.code==='KeyR')reset()
   if(e.code==='KeyI'&&pair)inspect(!lab)
+  if(e.code==='KeyP'&&pair&&!e.repeat)$('photo').click()
   if(e.code==='KeyM')$('sound').click()
   if(e.code==='KeyF')$('full').click()
   if(e.code==='Space'&&pair&&e.target.tagName!=='BUTTON'){e.preventDefault();pause(!paused)}

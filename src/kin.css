@@ -37,6 +37,15 @@ footer{bottom:0;justify-content:center;flex-direction:column;padding:20px var(--
 @media(max-height:540px){
   header{padding:5px 16px} footer{padding:4px 12px 10px;flex-direction:row}#prompt{font-size:17px}#prompt small{display:none}
 }
+@media(max-width:465px){
+  main[data-mode="meet"] h1,main[data-mode="swim"] h1{display:none}
+  header{gap:4px}
+  #notice{width:max-content;text-wrap:balance}
+}
+@media(max-width:410px){
+  main[data-mode="meet"] #full,main[data-mode="swim"] #full{display:none}
+}
+@media(max-width:342px){main[data-mode="meet"] #brand{display:none}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 #lab{
  position:absolute;bottom:max(2.6vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
