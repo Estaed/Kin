@@ -1,12 +1,20 @@
 # Kin
 
-`Offline`  `WebGL 2`  `Web Audio`
+![Offline](https://img.shields.io/badge/runs-offline-1f2937) ![WebGL 2](https://img.shields.io/badge/WebGL-2-1f2937) ![Web Audio](https://img.shields.io/badge/Web%20Audio-stereo-1f2937) ![Single file](https://img.shields.io/badge/player-one%20HTML%20file-1f2937)
 
 **Draw a line, split it and watch the two halves learn to swim toward each other by ear.**
 
 ![One heart, from the split to the reunion](docs/img/heart.gif)
 
 *Drop this GIF into Kin to start with the heart.*
+
+Think of tearing a paper heart in two and watching both halves swim back to each other in the dark, each one listening for the other's call. You can hold one half back. When you let go, the reunion happens because they hear and swim, not because a timer says so.
+
+- **What it does:** your stroke becomes two bodies that learn their own swimming strokes, call to each other and meet; the meeting writes your line into the final chord.
+- **Why you can trust it:** no animation is scripted. Remove propulsion or block hearing and they [stop meeting](qa/r36/gate.json); every claim links to evidence in `qa/`.
+- **Who decides:** you. You draw, choose the split, lead Blue away and decide when to let go.
+
+Kin was built in one day (15 December 2026) by an AI agent working on a single laptop with local GPU training, as an open-ended capability challenge. The acoustics are synthetic and it models no real animal. No licence has been chosen yet, so all rights are reserved.
 
 ## Play
 
