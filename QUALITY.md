@@ -143,3 +143,8 @@
 - Improved — [Before](qa/r28/before.json) and [after](qa/r28/after.json) isolate leaked hearing blocks, a held pointer, fractional cut indexes and nonfinite anatomy on a repeated mark. [Offline gate](qa/r28/gate.json), [film import](qa/r28/drop.json) and [108 stress cases](qa/r28/stress.json) passed.
 - Weak — An exactly retraced alias now asks for a new mark. There is no human usability study or physical phone trial.
 - Next — R29 challenge the synthesized sound with the resident music model, test its musical timing and compare the experience. Use separate scratch output, stop the dedicated local service after the job. Reassess what the sound could contribute.
+
+## R29
+- Improved — [Ran ACE Music on the real note sequence](qa/r29/listen.md), checked the plan, watched it against the same film and [tested a shuffle control](qa/r29/notes.json). The responsive event score wins on timing and release. [Capability map](CAPABILITIES.md) records the baseline.
+- Weak — One generated take cannot settle taste. The pulse detector ranked the actual music below a wrong-tempo metronome. Its score was discarded.
+- Next — R30 build a disposable Android WebView host without network permission. Launch an isolated Android emulator, exercise touch and graphics, measure the release, shut it down and adjust the page for actual device failures. Then complete the ambition review and acceptance.

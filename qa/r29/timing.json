@@ -1,0 +1,47 @@
+{
+ "perfect": {
+  "seconds": 20.0,
+  "monoPeak": 1.0,
+  "monoRMS": 0.015811,
+  "lastHalfRMS": 0.0158114,
+  "pulseConcentration": 0.986,
+  "phaseOffsetMS": 2.47,
+  "lastActLargestRiseSec": 13.001
+ },
+ "wrong": {
+  "seconds": 20.0,
+  "monoPeak": 1.0,
+  "monoRMS": 0.015138,
+  "lastHalfRMS": 0.0129099,
+  "pulseConcentration": 0.046,
+  "phaseOffsetMS": null,
+  "lastActLargestRiseSec": 15.822
+ },
+ "empty": {
+  "seconds": 20.0,
+  "monoPeak": 0.0,
+  "monoRMS": 0.0,
+  "lastHalfRMS": 0.0,
+  "pulseConcentration": 0.0,
+  "phaseOffsetMS": null,
+  "lastActLargestRiseSec": null
+ },
+ "liveComposition": {
+  "seconds": 20.010666666666665,
+  "monoPeak": 0.62122,
+  "monoRMS": 0.10936,
+  "lastHalfRMS": 0.0006202,
+  "pulseConcentration": 0.0345,
+  "phaseOffsetMS": null,
+  "lastActLargestRiseSec": 14.347
+ },
+ "generated": {
+  "seconds": 20.0,
+  "monoPeak": 1.00513,
+  "monoRMS": 0.161082,
+  "lastHalfRMS": 0.134965,
+  "pulseConcentration": 0.0798,
+  "phaseOffsetMS": null,
+  "lastActLargestRiseSec": 16.597
+ }
+}

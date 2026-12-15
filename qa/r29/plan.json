@@ -1,0 +1,13 @@
+{
+  "seconds": 20.0,
+  "plan": {
+    "caption": "An emotive neo-classical piece begins with gentle piano arpeggios providing a delicate harmonic bed for an expressive solo cello melody. The arrangement gradually builds as a string section enters, adding layers of soaring legato lines and poignant harmonies from violins and cellos that swell to an emotional peak before resolving into a more reflective passage led by the strings and then fading out softly on final chords.",
+    "bpm": 90,
+    "keyscale": "D major",
+    "timesignature": "4",
+    "duration": 20,
+    "language": "zxx"
+  },
+  "seed": 3421,
+  "score_format": "abc"
+}
