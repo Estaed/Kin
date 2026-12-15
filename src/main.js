@@ -54,13 +54,18 @@ function show(which,text,extra=''){
 }
 function pause(flag){
   paused=flag
+  if(flag){pointer=null;holding=false}
   if(music)flag?music.ac.suspend():music.ac.resume()
   $('pause').title=flag?'Resume (Space)':'Pause (Space)'
   $('pause').setAttribute('aria-label',flag?'Resume':'Pause')
   $('pause').querySelector('path').setAttribute('d',flag?'M7 5l11 7-11 7z':'M8 5v14M16 5v14')
 }
 function reset(){
+  const refocus=document.activeElement?.tagName==='BUTTON'
   inspect(false);music?.stop();pause(false);pair=null;holding=false;pointer=null;cut=.5;trace=[];drawing=[]
+  loading++;blocks=[];moves=[];playback=null;blocked=0;contactTime=0
+  $('notice').hidden=true
+  if(refocus)hand.focus({preventScroll:true})
   show('idle','Draw one continuous line.')
 }
 const waveLine=()=>Array.from({length:121},(_,i)=>[i/60-1,.21*sin(tau*i/120-.42)])
@@ -81,7 +86,10 @@ function frameDrawing(){
     min(.72*W/max(.5,max(...xs)-min(...xs)),.47*H/max(.45,max(...ys)-min(...ys)),H*.72)]
 }
 function ink(points){
-  startMusic();music?.pluck(69);drawing=Record.round(Tide.normalized(points))
+  startMusic()
+  try{drawing=Record.checked(Record.round(Tide.normalized(points)))}
+  catch{reset();notice('Try a longer stroke with fewer turns.');return}
+  music?.pluck(69)
   frameDrawing()
   show('divide','Where should it split?','Choose a point along the line.')
 }
@@ -259,7 +267,12 @@ function up(e){
     else ink(drawing.map(([x,y])=>[x,-y]))
   }
 }
-hand.onpointerup=up;hand.onpointercancel=up
+hand.onpointerup=up
+hand.onpointercancel=hand.onlostpointercapture=()=>{
+  if(!holding)return
+  pointer=null;holding=false
+  if(mode==='draw')reset()
+}
 $('wave').onclick=()=>ink(waveLine())
 $('split').onclick=()=>release();$('again').onclick=()=>release(moves,blocks)
 let timeout
@@ -346,11 +359,16 @@ $('pause').onclick=()=>pause(!paused);$('reset').onclick=reset
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return
+  if(e.repeat&&!e.key.startsWith('Arrow'))return
   if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){
     if(mode==='idle')ink(waveLine())
-    else if(mode==='divide'||mode==='meet')release(mode==='meet'?moves:null,blocks)
+    else if(mode==='divide')release()
+    else if(mode==='meet')release(moves,blocks)
   }
-  if(mode==='divide'&&['ArrowLeft','ArrowRight'].includes(e.key))cut=clamp(cut+(e.key==='ArrowLeft'?-.02:.02),.255,.745)
+  if(mode==='divide'&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault()
+    cut=clamp(Math.round(cut*150)+(e.key==='ArrowLeft'?-3:3),38,112)/150
+  }
   if(e.code==='KeyR')reset()
   if(e.code==='KeyI'&&pair)inspect(!lab)
   if(e.code==='KeyP'&&pair&&!e.repeat)$('photo').click()

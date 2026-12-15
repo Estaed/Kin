@@ -1,0 +1,48 @@
+{
+ "blocked": true,
+ "keyboard": {
+  "mode": "swim",
+  "focus": ""
+ },
+ "fresh": {
+  "hearing": false,
+  "blocks": [
+   120
+  ]
+ },
+ "paused": {
+  "paused": true,
+  "holding": true,
+  "pointer": [
+   110,
+   170
+  ]
+ },
+ "end": {
+  "cut": 0.745,
+  "alias": true
+ },
+ "alias": {
+  "accepted": true,
+  "finite": false
+ },
+ "invalid": "accepted flat",
+ "original": {
+  "ticks": 1228,
+  "at": 13.644444444444446,
+  "blocks": [
+   120
+  ],
+  "held": 40
+ },
+ "replay": {
+  "ticks": 1228,
+  "at": 13.644444444444446,
+  "blocks": [
+   120
+  ],
+  "held": 40
+ },
+ "errors": [],
+ "gl": 0
+}

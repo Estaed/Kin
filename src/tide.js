@@ -12,6 +12,7 @@ function normalized(points){
     x+=line[i][0];y+=line[i][1]
     if(i)l+=dist(line[i-1],line[i])
   }
+  if(!(l>1e-6))throw Error('Draw a longer line')
   return line.map(([a,b])=>[(a-x/line.length)*2/l,(b-y/line.length)*2/l])
 }
 function piece(line,size,index){

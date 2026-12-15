@@ -37,6 +37,12 @@ function crc(data){
   return (a^-1)>>>0
 }
 function round(points){return points.map(a=>a.map(x=>Math.round(x*16000)/16000))}
+function checked(points){
+  const distinct=section=>section.some(([x,y])=>x!==section[0][0]||y!==section[0][1])
+  if(points.length!==151||!points.every(p=>p.every(Number.isFinite))||
+     !distinct(points.slice(0,37))||!distinct(points.slice(-37)))throw Error('This line has no usable split.')
+  return points
+}
 function pack({drawing,cut,moves,blocks=[]}){
   const payload=new Uint8Array(620+(moves.length+blocks.length)*4)
   const v=new DataView(payload.buffer)
@@ -54,6 +60,7 @@ function pack({drawing,cut,moves,blocks=[]}){
 function unpack(data){
   const v=new DataView(data.buffer,data.byteOffset,data.byteLength)
   const last=data.length-4
+  if(data.length<620||data.length%4||v.getUint32(0)!==0x4b494e31||v.getUint32(4,true)!==data.length)throw Error('Unrecognized recording.')
   if(v.getUint32(last,true)!==crc(data.subarray(0,last)))throw Error('The recording is incomplete or has changed.')
   const cut=v.getUint16(8,true)/150
   if(cut<.24||cut>.76||v.getUint16(10,true)!==151)throw Error('Unrecognized drawing.')
@@ -66,7 +73,7 @@ function unpack(data){
     let p=points(1024)
     moves.push(p[0]===-32?null:p)
   }
-  return {drawing,cut,moves,blocks}
+  return {drawing:checked(drawing),cut,moves,blocks}
 }
 function wav(samples,bytes){
   const [l,r]=samples,n=l.length
@@ -156,5 +163,5 @@ async function compose(record,duration){
   const audio=await Score.render(p,duration,false,record.moves,record.blocks)
   return wav(audio,pack(record))
 }
-root.Record={pack,unpack,wav,recover,compose,round}
+root.Record={pack,unpack,checked,wav,recover,compose,round}
 })(globalThis);

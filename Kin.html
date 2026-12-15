@@ -565,7 +565,7 @@ function anatomy(points,n=24){
     length+=hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1])
     if(i<n)change+=abs(wrap(raw[i]-raw[i-1]))
   }
-  const traits=[clamp(1-chord/length,0,1),clamp(change/10,0,1),clamp(energy,0,1)]
+  const traits=[clamp(1-chord/max(length,1e-12),0,1),clamp(change/10,0,1),clamp(energy,0,1)]
   return {line,raw,rest,width,energy,traits,hash:hash>>>0,angle:mean,n}
 }
 function pose(n){
@@ -798,6 +798,7 @@ function normalized(points){
     x+=line[i][0];y+=line[i][1]
     if(i)l+=dist(line[i-1],line[i])
   }
+  if(!(l>1e-6))throw Error('Draw a longer line')
   return line.map(([a,b])=>[(a-x/line.length)*2/l,(b-y/line.length)*2/l])
 }
 function piece(line,size,index){
@@ -1589,6 +1590,12 @@ function crc(data){
   return (a^-1)>>>0
 }
 function round(points){return points.map(a=>a.map(x=>Math.round(x*16000)/16000))}
+function checked(points){
+  const distinct=section=>section.some(([x,y])=>x!==section[0][0]||y!==section[0][1])
+  if(points.length!==151||!points.every(p=>p.every(Number.isFinite))||
+     !distinct(points.slice(0,37))||!distinct(points.slice(-37)))throw Error('This line has no usable split.')
+  return points
+}
 function pack({drawing,cut,moves,blocks=[]}){
   const payload=new Uint8Array(620+(moves.length+blocks.length)*4)
   const v=new DataView(payload.buffer)
@@ -1606,6 +1613,7 @@ function pack({drawing,cut,moves,blocks=[]}){
 function unpack(data){
   const v=new DataView(data.buffer,data.byteOffset,data.byteLength)
   const last=data.length-4
+  if(data.length<620||data.length%4||v.getUint32(0)!==0x4b494e31||v.getUint32(4,true)!==data.length)throw Error('Unrecognized recording.')
   if(v.getUint32(last,true)!==crc(data.subarray(0,last)))throw Error('The recording is incomplete or has changed.')
   const cut=v.getUint16(8,true)/150
   if(cut<.24||cut>.76||v.getUint16(10,true)!==151)throw Error('Unrecognized drawing.')
@@ -1618,7 +1626,7 @@ function unpack(data){
     let p=points(1024)
     moves.push(p[0]===-32?null:p)
   }
-  return {drawing,cut,moves,blocks}
+  return {drawing:checked(drawing),cut,moves,blocks}
 }
 function wav(samples,bytes){
   const [l,r]=samples,n=l.length
@@ -1708,7 +1716,7 @@ async function compose(record,duration){
   const audio=await Score.render(p,duration,false,record.moves,record.blocks)
   return wav(audio,pack(record))
 }
-root.Record={pack,unpack,wav,recover,compose,round}
+root.Record={pack,unpack,checked,wav,recover,compose,round}
 })(globalThis);
 </script>
 <script>
@@ -2256,13 +2264,18 @@ function show(which,text,extra=''){
 }
 function pause(flag){
   paused=flag
+  if(flag){pointer=null;holding=false}
   if(music)flag?music.ac.suspend():music.ac.resume()
   $('pause').title=flag?'Resume (Space)':'Pause (Space)'
   $('pause').setAttribute('aria-label',flag?'Resume':'Pause')
   $('pause').querySelector('path').setAttribute('d',flag?'M7 5l11 7-11 7z':'M8 5v14M16 5v14')
 }
 function reset(){
+  const refocus=document.activeElement?.tagName==='BUTTON'
   inspect(false);music?.stop();pause(false);pair=null;holding=false;pointer=null;cut=.5;trace=[];drawing=[]
+  loading++;blocks=[];moves=[];playback=null;blocked=0;contactTime=0
+  $('notice').hidden=true
+  if(refocus)hand.focus({preventScroll:true})
   show('idle','Draw one continuous line.')
 }
 const waveLine=()=>Array.from({length:121},(_,i)=>[i/60-1,.21*sin(tau*i/120-.42)])
@@ -2283,7 +2296,10 @@ function frameDrawing(){
     min(.72*W/max(.5,max(...xs)-min(...xs)),.47*H/max(.45,max(...ys)-min(...ys)),H*.72)]
 }
 function ink(points){
-  startMusic();music?.pluck(69);drawing=Record.round(Tide.normalized(points))
+  startMusic()
+  try{drawing=Record.checked(Record.round(Tide.normalized(points)))}
+  catch{reset();notice('Try a longer stroke with fewer turns.');return}
+  music?.pluck(69)
   frameDrawing()
   show('divide','Where should it split?','Choose a point along the line.')
 }
@@ -2461,7 +2477,12 @@ function up(e){
     else ink(drawing.map(([x,y])=>[x,-y]))
   }
 }
-hand.onpointerup=up;hand.onpointercancel=up
+hand.onpointerup=up
+hand.onpointercancel=hand.onlostpointercapture=()=>{
+  if(!holding)return
+  pointer=null;holding=false
+  if(mode==='draw')reset()
+}
 $('wave').onclick=()=>ink(waveLine())
 $('split').onclick=()=>release();$('again').onclick=()=>release(moves,blocks)
 let timeout
@@ -2548,11 +2569,16 @@ $('pause').onclick=()=>pause(!paused);$('reset').onclick=reset
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return
+  if(e.repeat&&!e.key.startsWith('Arrow'))return
   if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){
     if(mode==='idle')ink(waveLine())
-    else if(mode==='divide'||mode==='meet')release(mode==='meet'?moves:null,blocks)
+    else if(mode==='divide')release()
+    else if(mode==='meet')release(moves,blocks)
   }
-  if(mode==='divide'&&['ArrowLeft','ArrowRight'].includes(e.key))cut=clamp(cut+(e.key==='ArrowLeft'?-.02:.02),.255,.745)
+  if(mode==='divide'&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault()
+    cut=clamp(Math.round(cut*150)+(e.key==='ArrowLeft'?-3:3),38,112)/150
+  }
   if(e.code==='KeyR')reset()
   if(e.code==='KeyI'&&pair)inspect(!lab)
   if(e.code==='KeyP'&&pair&&!e.repeat)$('photo').click()

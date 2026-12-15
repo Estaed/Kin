@@ -1,0 +1,39 @@
+{
+ "blocked": true,
+ "keyboard": {
+  "mode": "swim",
+  "focus": "hand"
+ },
+ "fresh": {
+  "hearing": true,
+  "blocks": []
+ },
+ "paused": {
+  "paused": true,
+  "holding": false,
+  "pointer": null
+ },
+ "end": {
+  "cut": 0.7466666666666667,
+  "alias": false
+ },
+ "alias": {
+  "accepted": false,
+  "finite": true
+ },
+ "invalid": "This line has no usable split.",
+ "original": {
+  "ticks": 704,
+  "at": 7.822222222222223,
+  "blocks": [],
+  "held": 40
+ },
+ "replay": {
+  "ticks": 704,
+  "at": 7.822222222222223,
+  "blocks": [],
+  "held": 40
+ },
+ "errors": [],
+ "gl": 0
+}

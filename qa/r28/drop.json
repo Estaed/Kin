@@ -1,0 +1,17 @@
+{
+  "original": {
+    "mode": "idle",
+    "message": "No complete line found in these frames."
+  },
+  "song": {
+    "mode": "swim",
+    "message": "Recovered from sound",
+    "digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d"
+  },
+  "video": {
+    "mode": "divide",
+    "message": "",
+    "digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d"
+  },
+  "match": true
+}

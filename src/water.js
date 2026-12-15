@@ -44,7 +44,7 @@ function anatomy(points,n=24){
     length+=hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1])
     if(i<n)change+=abs(wrap(raw[i]-raw[i-1]))
   }
-  const traits=[clamp(1-chord/length,0,1),clamp(change/10,0,1),clamp(energy,0,1)]
+  const traits=[clamp(1-chord/max(length,1e-12),0,1),clamp(change/10,0,1),clamp(energy,0,1)]
   return {line,raw,rest,width,energy,traits,hash:hash>>>0,angle:mean,n}
 }
 function pose(n){
