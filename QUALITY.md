@@ -193,3 +193,8 @@
 - Improved — [The 8.63 MB GIF](qa/r38/gif.json) reads back a second hand. It restores a heart, while [the film](qa/r37/drop.json) restores a figure eight. [Comparison](qa/r38/choice.md).
 - Weak — Only the opening GIF frame is a promised carrier. The first-person view has no text substitute for the motion.
 - Next — R39 freeze the release and run a clean independent Sol acceptance with the negative control. While it runs, write README and capability audit, inspect the local render, check the vault and complete authorized private release.
+
+## R39
+- Improved — [Independent Sol acceptance on a clean clone](qa/r39/independent/report.md) reproduced the intervention in a fresh copy and caught a convincing broken control. [Opera and the local guide](qa/r39/checks.md) inspected. [Audit](AUDIT.md).
+- Weak — A deterministic acceptance clock cannot measure real-time feel. Opera was also exercised at native cadence. Physical screens and external audience studies fall outside this run.
+- Next — R40 freeze notes and changelog, compare the actual artifact hashes to the accepted checkout, check quota and private origins, finish the vault card and receipt and commit and push only owned changes. Reveal in English, experience first.

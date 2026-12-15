@@ -1,0 +1,5 @@
+# Release inspection
+
+The [independent report](independent/report.md) comes from GPT-6.2 Sol. The code under test was frozen in commit 893e07f. Its pristine checkout remained clean. The [Opera trace](opera.json) exercises the same SHA-256 in the installed browser with an isolated profile offline, in real time. It reached contact in 9.278 simulation seconds on the Radeon 780M with a live 48 kHz audio graph. The 95th percentile interval was 8.9 ms for animation callbacks. Neither display refresh nor GPU throughput is inferred from that number. The browser exited.
+
+I also inspected the [light and dark introduction](compare.jpg), the [opening](../r38/opening.jpg), [movement and close](../r38/sequence.jpg) and [compact text](../r38/contact.png). [Local layout data](layout.json) cover widths of 392 and 1,080 pixels in Chromium with collapsible content open and closed. At small widths, open the diagram itself for fine labels. The light and dark sources were selected separately. Markdown-it and a local stylesheet were used instead of submitting the page to an external Markdown service. This does not assert pixel parity with a hosted interface.

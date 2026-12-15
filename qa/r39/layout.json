@@ -1,0 +1,46 @@
+{
+ "dark1080": {
+  "closed": {
+   "w": 1080,
+   "h": 2112
+  },
+  "opened": {
+   "w": 1080,
+   "h": 3034
+  },
+  "media": [
+   "heart.gif",
+   "call-dark.png"
+  ]
+ },
+ "light1080": {
+  "closed": {
+   "w": 1080,
+   "h": 2112
+  },
+  "opened": {
+   "w": 1080,
+   "h": 3034
+  },
+  "media": [
+   "heart.gif",
+   "call-light.png"
+  ]
+ },
+ "dark392": {
+  "closed": {
+   "w": 392,
+   "h": 2140
+  },
+  "opened": {
+   "w": 392,
+   "h": 3735
+  },
+  "media": [
+   "heart.gif",
+   "call-dark.png"
+  ]
+ },
+ "local_links": 242,
+ "missing": []
+}

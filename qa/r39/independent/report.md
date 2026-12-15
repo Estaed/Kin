@@ -1,0 +1,10 @@
+# Independent acceptance
+
+**Pass.** The clean Git checkout was at `893e07fe41e7a5c08ae6638c9acf4469a46f84a8` before and after testing. The packed player’s SHA-256 was `305a6339a7a2bcff06b19fa212d2185144fa3b91a8e7280f7e39c5f434fa2691`. The repository gate passed. [Checkout identity](checkout.txt) · [Gate output](gate.log)
+
+- I drew a new asymmetric 15-vertex line using actual pointer events and moved the split to 58%. The two bodies differed and reached a measured nose-to-nose gap of 0.1485 after 8.244 simulation seconds. Both bodies reached training generation 12. A 1.30-second hold on a matched run displaced Blue by 0.363 world units relative to the unassisted path. Amber’s position was identical at release. The aim cleared when I let go and the pair reunited after 8.778 seconds.
+- The player downloaded a 15-second stereo PCM WAV. Opening it through the player’s file control in a fresh browser context produced the same line, body IDs, 39 held-light samples, contact time, position and gap.
+- The shipped MP4, WAV, last-frame PNG and both diagram PNGs restored exactly the same 151-point figure eight and split. The GIF’s opening image restored a different 151-point line with no transverse crossing, corresponding to the heart. All six files went through the packed player’s standard file input.
+- On a disposable HTML copy I held both body translations at their previous positions while allowing the stroke phases and communication to continue. The exact displacement assertion used on the release rejected the copy at `[0, 0]`. Its 17 successful calls and zero WebGL error confirmed the simulation was still running. The bodies did not meet over 35 simulation seconds.
+
+The independent test uses real UI events and browser downloads. It advances the player’s own simulation clock deterministically and inspects its live state. It checked for page errors, outbound HTTP attempts and WebGL errors in offline desktop Chromium. The test did not evaluate real-time rendering cadence, audible quality, other browsers, or later GIF frames. The browser closed when testing ended. [Test source](acceptance.py) · [Measurements](behavior.json)

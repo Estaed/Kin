@@ -3,7 +3,7 @@ import os,time
 path=max((Path(os.environ['LOCALAPPDATA'])/'Programs/Opera').glob('*/opera.exe'),key=lambda p:tuple(map(int,p.parent.name.split('.'))))
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=path,headless=True,args=['--disable-background-networking','--no-first-run','--no-default-browser-check','--disable-sync','--disable-extensions','--disable-component-update'])
-    p=camera(b,1536,864)
+    p=camera(b,1536,864,"Kin.html")
     p.context.set_offline(True)
     p.reload()
     p.set_default_timeout(5000)
@@ -24,6 +24,9 @@ with sync_playwright() as pw:
          fps:n*1000/durations.reduce((a,b)=>a+b),n,p95:durations.sort((a,b)=>a-b)[Math.floor(.95*n)]}
     }""")
     result['version']=path.parent.name
+    import hashlib
+    result['release']=hashlib.sha256((root/'Kin.html').read_bytes()).hexdigest()
+    assert result['contact'] and result['peak']>0 and result['errors']==0
     print(result,flush=True)
     out=root/'qa'/sys.argv[1]
     p.screenshot(path=out/'opera.png')

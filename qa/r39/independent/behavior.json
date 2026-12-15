@@ -1,0 +1,168 @@
+{
+  "packed_html_sha256": "305a6339a7a2bcff06b19fa212d2185144fa3b91a8e7280f7e39c5f434fa2691",
+  "unassisted_displacement": [
+    0.7403521108359744,
+    0.7152462669251625
+  ],
+  "stroke": {
+    "input_vertices": 15,
+    "render_spine_points": 151,
+    "cut": 0.58,
+    "body_ids": [
+      3654336899,
+      2365715756
+    ]
+  },
+  "intervention": {
+    "at_tick": 255,
+    "held_for_sim_seconds": 1.3,
+    "released_aim": null,
+    "aim_samples": 39,
+    "positional_change_vs_unassisted": [
+      0.3629077727226652,
+      0.0
+    ]
+  },
+  "natural": {
+    "ticks": 742,
+    "contact": 8.244444444444445,
+    "meeting": [
+      0.10867016306851145,
+      -0.7211507431745645
+    ],
+    "gap": 0.1484986911363056,
+    "positions": [
+      [
+        -0.495303627950178,
+        -0.6453052489950815
+      ],
+      [
+        0.5364178457964611,
+        -0.6687897538911051
+      ]
+    ],
+    "phase": [
+      62.689108417527244,
+      78.16157114677627
+    ],
+    "designs": [
+      3654336899,
+      2365715756
+    ],
+    "trained": [
+      12,
+      12
+    ],
+    "aim": null,
+    "guidedSamples": 0,
+    "callCount": 50,
+    "mode": "meet",
+    "gl": 0,
+    "audio": "running"
+  },
+  "guided": {
+    "ticks": 790,
+    "contact": 8.777777777777779,
+    "meeting": [
+      0.16112955938879236,
+      0.10629377539202903
+    ],
+    "gap": 0.15140063604459053,
+    "positions": [
+      [
+        -0.3280263425300633,
+        0.38811261084812265
+      ],
+      [
+        0.4774003571325541,
+        -0.11671578936072875
+      ]
+    ],
+    "phase": [
+      67.10910928677265,
+      82.96552026771171
+    ],
+    "designs": [
+      3654336899,
+      2365715756
+    ],
+    "trained": [
+      12,
+      12
+    ],
+    "aim": null,
+    "guidedSamples": 39,
+    "callCount": 53,
+    "mode": "meet",
+    "gl": 0,
+    "audio": "running"
+  },
+  "export": {
+    "bytes": 1440044,
+    "channels": 2,
+    "rate": 24000,
+    "frames": 360000,
+    "replay_matches": true,
+    "replayed_guided_samples": 39
+  },
+  "release_media": {
+    "performance/Kin.wav": {
+      "mode": "swim",
+      "points": 151,
+      "cut": 0.5,
+      "shape_digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+      "transverse_crossings": 1,
+      "endpoint_gap": 6.250000000000006e-05
+    },
+    "performance/Kin.mp4": {
+      "mode": "divide",
+      "points": 151,
+      "cut": 0.5,
+      "shape_digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+      "transverse_crossings": 1,
+      "endpoint_gap": 6.250000000000006e-05
+    },
+    "performance/Last light.png": {
+      "mode": "divide",
+      "points": 151,
+      "cut": 0.5,
+      "shape_digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+      "transverse_crossings": 1,
+      "endpoint_gap": 6.250000000000006e-05
+    },
+    "docs/img/call-dark.png": {
+      "mode": "divide",
+      "points": 151,
+      "cut": 0.5,
+      "shape_digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+      "transverse_crossings": 1,
+      "endpoint_gap": 6.250000000000006e-05
+    },
+    "docs/img/call-light.png": {
+      "mode": "divide",
+      "points": 151,
+      "cut": 0.5,
+      "shape_digest": "72096a6c979da182094c02ec292dd274ec836deae48628071ae01ace2772534d",
+      "transverse_crossings": 1,
+      "endpoint_gap": 6.250000000000006e-05
+    },
+    "docs/img/heart.gif": {
+      "mode": "divide",
+      "points": 151,
+      "cut": 0.5,
+      "shape_digest": "7d477baf268d46f95531dde6851e02b069be74ba923f331753325d49c007732c",
+      "transverse_crossings": 0,
+      "endpoint_gap": 0.0
+    }
+  },
+  "negative_control": {
+    "normal_assertion_rejected_mutation": "Both swimmers must translate under their own strokes: observed [0.0, 0.0]",
+    "body_motion_phase_advanced": true,
+    "successful_calls": 17,
+    "gl": 0,
+    "contact": 0
+  },
+  "page_errors": [],
+  "http_attempts": [],
+  "verdict": "pass"
+}

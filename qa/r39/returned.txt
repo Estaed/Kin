@@ -1,0 +1,15 @@
+CLAUDE  (plan: pro, 20$/ay)
+  veri yok
+  kapı                   kapı bu havuzu okuyamıyor (taze veri yok): yeni ajan reddedilir · eşik 97
+  ! sunucu bu okumada kademe vermedi; son sunucu okuması pro kullanildi (jeton ai)
+  ! canli sorgu basarisiz -- uc HTTP 429, ~584 sn sonra yeniden denenecek (KOTA degil), taze durum satiri gozlemi de yok
+
+CODEX / GPT  (plan: plus, 20$/ay)  [veri 1dk eski]
+  birincil (5 saatlik)    81%  [################....] sifirlanir: 4s 14dk sonra
+                         hız: +110.0 puan/saat · bu hızla kapıya ~8dk
+  haftalik (7 gunluk)     61%  [############........] sifirlanir: 6 gun sonra
+                         hız: +17.7 puan/saat · bu hızla kapıya ~2s 2dk
+  kapı                   kapıya 16 puan (birincil (5 saatlik)) · eşik 97 · ≈ 0.3 Sol bee-saati
+
+ANTIGRAVITY / agy  [veri 9dk eski]
+  Gemini 7 gunluk         13%  [###.................] sifirlanir: 4 gun 17s sonra

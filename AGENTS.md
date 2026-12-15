@@ -37,7 +37,7 @@ and `notes.md` keeps a one-line link.
 One drawn spine, two swimmers, an encounter driven by real strokes. For this challenge Tarık delegated creative decisions and requested a sealed reveal after all rounds.
 
 - Read docs/blueprint.md before changing behavior. Start a resumed session with STATE.md.
-- Open index.html. Runtime in src, production and acceptance in tools, recorded outputs in qa.
+- Open Kin.html to play, index.html to develop. Runtime in src, production and acceptance in tools, recorded outputs in qa.
 - Gate from root with python tools/check.py, then independent acceptance in a clean clone.
 
 ## Constraints
