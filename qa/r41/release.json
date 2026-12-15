@@ -1,0 +1,197 @@
+{
+  "projectPrivate": true,
+  "remoteTag": "v1.0.0",
+  "commit": "c7f1a332a272ed8e53208d73b1b4a5fe5585e1e4",
+  "acceptedCheckout": "893e07fe41e7a5c08ae6638c9acf4469a46f84a8",
+  "matchingRemoteBlobs": 37,
+  "vaultPrivate": true,
+  "cardAtPrivateHead": true,
+  "inventoryAtPrivateHead": true,
+  "files": [
+    {
+      "file": "Kin.html",
+      "bytes": 474564,
+      "blob": "bb28bc05e2fa5fee620e399f650413ea6401cb0c"
+    },
+    {
+      "file": "index.html",
+      "bytes": 4071,
+      "blob": "e49ed2aef0b4ef8049ddbb7238997c6745a4b334"
+    },
+    {
+      "file": "assets/Archivo-latin-ext.woff2",
+      "bytes": 86240,
+      "blob": "c0dbc07286a52f02ca15fedf2119f424bb3493c9"
+    },
+    {
+      "file": "assets/Archivo-latin.woff2",
+      "bytes": 90104,
+      "blob": "e2448d0561ffdb0b0974d063a7cdbb712f41ad49"
+    },
+    {
+      "file": "assets/archivo.css",
+      "bytes": 960,
+      "blob": "d1a0f0e54fa3310ec58db83da25643ed2241eeef"
+    },
+    {
+      "file": "assets/Manrope.woff2",
+      "bytes": 28848,
+      "blob": "a6ed870329ea8763e26c57ea2d14c1007f539443"
+    },
+    {
+      "file": "assets/OFL-Archivo.txt",
+      "bytes": 4387,
+      "blob": "de1cee8e1cf447eab12eb377f49637a99ca7bebd"
+    },
+    {
+      "file": "assets/OFL-manrope.txt",
+      "bytes": 4386,
+      "blob": "793d053a8ff58d7185913fc7a33903b58a9826ba"
+    },
+    {
+      "file": "assets/tokens.css",
+      "bytes": 7095,
+      "blob": "5f04248c685be68f76877a3f4910c42687c8cb9e"
+    },
+    {
+      "file": "src/after.js",
+      "bytes": 4464,
+      "blob": "a992d4ffaada346f3303b3a7ad57a265464d692c"
+    },
+    {
+      "file": "src/current.js",
+      "bytes": 5808,
+      "blob": "7250257f667bde1fc59a9e5366c2036b08e6bd09"
+    },
+    {
+      "file": "src/deep.js",
+      "bytes": 2478,
+      "blob": "42ba5cf405b242293248d29ea2fd4a3c5f7cb065"
+    },
+    {
+      "file": "src/kin.css",
+      "bytes": 4880,
+      "blob": "2402f7685a3624f0f57fdc798f2c93c8f6fef062"
+    },
+    {
+      "file": "src/lens.js",
+      "bytes": 5118,
+      "blob": "f74cfa05215065f00da31af399452a8ede3e4368"
+    },
+    {
+      "file": "src/listener.js",
+      "bytes": 2504,
+      "blob": "3362c6800f31ffdcca34a19a1046e0051ebc5d92"
+    },
+    {
+      "file": "src/main.js",
+      "bytes": 16560,
+      "blob": "338f59e46543a329281b5ae246b11217e1d07510"
+    },
+    {
+      "file": "src/mind.js",
+      "bytes": 2354,
+      "blob": "8de72d9c14e64e78e3f147a949a50333dbcfa2e2"
+    },
+    {
+      "file": "src/organism.js",
+      "bytes": 7965,
+      "blob": "51d11249041c347fa33028bd3c970d7c63b62821"
+    },
+    {
+      "file": "src/overtone.js",
+      "bytes": 3611,
+      "blob": "d84b85f482129b5556fd6440a18101b9cd821644"
+    },
+    {
+      "file": "src/parity.js",
+      "bytes": 2656,
+      "blob": "87671929b29bf4c73c1d18411c8553d1559b921c"
+    },
+    {
+      "file": "src/policy.js",
+      "bytes": 44080,
+      "blob": "b0fc5078340f07f124dad0afd9570d0b4f65b726"
+    },
+    {
+      "file": "src/portrait.js",
+      "bytes": 8635,
+      "blob": "46036f3cfb6600804447eeba5312b0958f12ab42"
+    },
+    {
+      "file": "src/record.js",
+      "bytes": 7215,
+      "blob": "95a1e8c4dd92c9e271ba2ee9f39a5c55de29a628"
+    },
+    {
+      "file": "src/register.js",
+      "bytes": 4052,
+      "blob": "8b3dae7bb50ec4c686e9823dc27378c253a8f7a0"
+    },
+    {
+      "file": "src/retina.js",
+      "bytes": 39128,
+      "blob": "b7fb95de28e1a0656e9ac70c04f593d5758fafbc"
+    },
+    {
+      "file": "src/score.js",
+      "bytes": 6130,
+      "blob": "6e0e135111f7699214c6ed2458b63a07270bd9e3"
+    },
+    {
+      "file": "src/song.js",
+      "bytes": 2820,
+      "blob": "fb2f174b512a4e0dac18769ec8f16ae62d1377e1"
+    },
+    {
+      "file": "src/spectrum.js",
+      "bytes": 1219,
+      "blob": "9452207b95fd320ba3273799f16ae1680a595fd9"
+    },
+    {
+      "file": "src/tide.js",
+      "bytes": 4261,
+      "blob": "279f7a9255088cf0b84da8b9bb1a6c2688fc493c"
+    },
+    {
+      "file": "src/water.js",
+      "bytes": 4594,
+      "blob": "87a2700485098a293b379360a202ad3404b6fc50"
+    },
+    {
+      "file": "performance/Kin.mp4",
+      "bytes": 53283297,
+      "blob": "bcb6874744b53ed0e4c5cc7ba6222723594ca5ff"
+    },
+    {
+      "file": "performance/Kin.wav",
+      "bytes": 1632044,
+      "blob": "ffd679c8ebc19bd72d02c744608909982e891ecb"
+    },
+    {
+      "file": "performance/Last light.png",
+      "bytes": 306209,
+      "blob": "4b1365d2890c5218fe3e2a1cf809bbddc6855ebb"
+    },
+    {
+      "file": "performance/take.json",
+      "bytes": 459,
+      "blob": "4db0e6a836f3b1e42247c0cd22f600084e1edecf"
+    },
+    {
+      "file": "docs/img/call-dark.png",
+      "bytes": 2920674,
+      "blob": "e37f2f0dd50e8933992fdee61b5ee0c032f8b89b"
+    },
+    {
+      "file": "docs/img/call-light.png",
+      "bytes": 3311850,
+      "blob": "8f2efddaf4ff7a36f6ae14568b46d032030848bf"
+    },
+    {
+      "file": "docs/img/heart.gif",
+      "bytes": 8626368,
+      "blob": "b477e11841c74788264a9e5586730108efb22ba7"
+    }
+  ]
+}

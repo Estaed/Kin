@@ -1,0 +1,77 @@
+{
+ "release": "305a6339a7a2bcff06b19fa212d2185144fa3b91a8e7280f7e39c5f434fa2691",
+ "system": "16",
+ "surface": "Physical size: 1080x2340",
+ "engine": [
+  "Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)"
+ ],
+ "airplaneMode": "enabled",
+ "observations": [
+  {
+   "boxes": {
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "open": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ],
+    "wave": [
+     205.71429443359375,
+     849.4285888671875
+    ]
+   },
+   "err": 0,
+   "h": 891,
+   "hdr": true,
+   "lab": false,
+   "mode": "idle",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+   "scale": 2.625,
+   "steps": 0,
+   "w": 411,
+   "left": 0,
+   "top": 0,
+   "step": "launch"
+  },
+  {
+   "boxes": {
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "open": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ],
+    "wave": [
+     205.71429443359375,
+     825.4285888671875
+    ]
+   },
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "lab": false,
+   "mode": "idle",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+   "scale": 2.625,
+   "steps": 0,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "touch"
+  }
+ ]
+}

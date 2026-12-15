@@ -1,0 +1,17 @@
+CLAUDE  (plan: pro, 20$/ay)  [veri 0dk eski]
+  5 saatlik               79%  [################....] sifirlanir: 3s 3dk sonra
+                         hız: veri yok
+  7 gunluk                63%  [#############.......] sifirlanir: 4 gun 22s sonra
+                         hız: veri yok
+  kapı                   kapıya 18 puan ≈ 7 $ Opus (kalibrasyon: 15.12 n=16), Fable ≈ $ bilinmiyor (kalibrasyon: örnek yok) (5 saatlik) · eşik 97
+  ! jeton eski kademeyi tasiyor (ai); sunucu pro diyor, plan ondan alindi
+
+CODEX / GPT  (plan: plus, 20$/ay)  [veri 1dk eski]
+  birincil (5 saatlik)     0%  [....................] sifirlanir: 4s 59dk sonra
+                         hız: veri yok
+  haftalik (7 gunluk)     64%  [#############.......] sifirlanir: 5 gun 20s sonra
+                         hız: veri yok
+  kapı                   kapıya 33 puan (haftalik (7 gunluk)) · eşik 97
+
+ANTIGRAVITY / agy  [veri 0dk eski]
+  Gemini 7 gunluk         13%  [###.................] sifirlanir: 4 gun 13s sonra

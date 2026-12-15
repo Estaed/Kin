@@ -203,3 +203,8 @@
 - Improved — [All 37 files](qa/r40/identity.json) in the player, source, assets, performance and documentation images match [the accepted checkout](qa/r39/independent/checkout.txt) byte for byte after normalizing two CRLF copies. Rebuilding Kin.html gives the accepted digest.
 - Weak — The [acceptance boundary](qa/r39/independent/report.md) covers an exact browser, six input files and a new controlled hand. No physical device or arbitrary recoding guarantee.
 - Next — Finalize the private v1.0.0 tag, push the release and the two owned vault changes, record the receipt and compare the private remote refs. No further player changes.
+
+## R41
+- Improved — [Full Android captures](qa/r41/report.md) restored the same 151 points on desktop. The unmarked image failed. [All 37 release files](qa/r41/release.json) match the private tag.
+- Weak — On SwiftShader, [pause](qa/r41/retry.json) and [reset](qa/r41/restart.json) needed a second tap. The transfer result concerns screenshots and the touch test concerns an emulator.
+- Next — Keep v1.0.0 fixed. No open release work. The next meaningful evidence would require physical devices under controlled conditions or a permitted audience study.

@@ -1,0 +1,77 @@
+[
+  {
+    "mode": "divide",
+    "location": {
+      "rect": [
+        63,
+        0,
+        2277,
+        1080
+      ],
+      "best": 1.816398196515255,
+      "snr": [
+        0.09261601387202129,
+        0.4987103560951338
+      ]
+    },
+    "cut": 0.5,
+    "points": 151,
+    "first": [
+      -0.775625,
+      0.6386875
+    ],
+    "last": [
+      0.747625,
+      -0.615625
+    ],
+    "file": "ears",
+    "sha256": "b88c6ed23d1d82775699e509f0406ac2fc297deef3322305e8f44d4b6665e7e0",
+    "payload": "0539d2c186ed037dd6275d660d4755d3a100664ed28ffa73865c20c95561999a",
+    "adbDegrees": -39.469553351135694,
+    "restoredDegrees": -39.469575652855234,
+    "deltaDegrees": 2.230171953954141e-05
+  },
+  {
+    "mode": "divide",
+    "location": {
+      "rect": [
+        63,
+        0,
+        2277,
+        1080
+      ],
+      "best": 1.3153153524973225,
+      "snr": [
+        0.1078948788102335,
+        0.478978783473532
+      ]
+    },
+    "cut": 0.5,
+    "points": 151,
+    "first": [
+      -0.775625,
+      0.6386875
+    ],
+    "last": [
+      0.747625,
+      -0.615625
+    ],
+    "file": "home",
+    "sha256": "ed33bfc3574a273b33a2e6dd71c87bd2e09a26d918c206f8547830eac90f8f57",
+    "payload": "0539d2c186ed037dd6275d660d4755d3a100664ed28ffa73865c20c95561999a",
+    "adbDegrees": -39.469553351135694,
+    "restoredDegrees": -39.469575652855234,
+    "deltaDegrees": 2.230171953954141e-05
+  },
+  {
+    "mode": "idle",
+    "location": null,
+    "cut": 0.5,
+    "points": 0,
+    "first": null,
+    "last": null,
+    "file": "divide",
+    "sha256": "9949400e4baf6cebedf4dfd31a1fb6a2a83b3872f93477701ef26a6c7c27093c",
+    "payload": null
+  }
+]

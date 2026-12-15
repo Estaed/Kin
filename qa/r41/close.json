@@ -1,0 +1,23 @@
+{
+  "rounds": 42,
+  "qualityBulletsPerRound": 3,
+  "allRoundDirectoriesWithEvidence": true,
+  "markdownFiles": [
+    "AGENTS.md",
+    "AUDIT.md",
+    "CAPABILITIES.md",
+    "CHANGELOG.md",
+    "IDEAS.md",
+    "notes.md",
+    "QUALITY.md",
+    "README.md",
+    "STATE.md",
+    "docs/blueprint.md",
+    "qa/r41/report.md",
+    "qa/r39/independent/report.md"
+  ],
+  "localFileLinks": 286,
+  "missing": [],
+  "matchingSha256AndGitBlobs": 37,
+  "releaseSha256": "305a6339a7a2bcff06b19fa212d2185144fa3b91a8e7280f7e39c5f434fa2691"
+}

@@ -56,7 +56,7 @@ The player reads light and sound samples. **Someone with a copy can recover the 
 
 Use the original files. [Many crops and insets](qa/r36/method.md) survive. Small previews, perspective, strong compression and repeated conversions can lose the line. The GIF reader uses its opening frame. A song needs an untrimmed 24 kHz 16-bit WAV. Keep a recorded pursuit under three minutes. The WAV re-simulates the performance, so individual pixels and audio samples can vary between devices.
 
-Use a Chromium-family desktop browser. MP4 import requires H.264 playback. The [touch check on an earlier build](qa/r30/method.md) used an emulator. This is a stylized planar simulation with synthetic acoustics. It does not model a particular animal.
+Use a Chromium-family desktop browser. MP4 import requires H.264 playback. [Two full Android emulator screenshots](qa/r41/report.md) restored the same stroke on desktop. The software emulator missed some taps. No physical handset was tested. This is a stylized planar simulation with synthetic acoustics. It does not model a particular animal.
 
 </details>
 

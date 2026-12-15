@@ -1,0 +1,373 @@
+{
+ "release": "305a6339a7a2bcff06b19fa212d2185144fa3b91a8e7280f7e39c5f434fa2691",
+ "system": "16",
+ "surface": "Physical size: 1080x2340",
+ "engine": [
+  "Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)"
+ ],
+ "airplaneMode": "enabled",
+ "observations": [
+  {
+   "boxes": {
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "open": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ],
+    "wave": [
+     205.71429443359375,
+     825.4285888671875
+    ]
+   },
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "lab": false,
+   "mode": "idle",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+   "scale": 2.625,
+   "steps": 0,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "launch"
+  },
+  {
+   "boxes": {
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "reset": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ],
+    "split": [
+     205.7113037109375,
+     825.4285888671875
+    ]
+   },
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "lab": false,
+   "mode": "divide",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+   "scale": 2.625,
+   "steps": 0,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "touch"
+  },
+  {
+   "boxes": {
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 0,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": true,
+   "lab": false,
+   "mode": "swim",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+   "scale": 2.625,
+   "steps": 25,
+   "tick": 76,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "release"
+  },
+  {
+   "boxes": {
+    "block": [
+     300.5476303100586,
+     817.4702758789062
+    ],
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 0,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": true,
+   "lab": true,
+   "mode": "swim",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+   "scale": 2.625,
+   "steps": 53,
+   "tick": 159,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "instrument"
+  },
+  {
+   "boxes": {
+    "block": [
+     300.5476303100586,
+     817.4702758789062
+    ],
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 0,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": false,
+   "lab": true,
+   "mode": "swim",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+   "scale": 2.625,
+   "steps": 77,
+   "tick": 232,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "block"
+  },
+  {
+   "boxes": {
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 0,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": true,
+   "lab": false,
+   "mode": "swim",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+   "scale": 2.625,
+   "steps": 197,
+   "tick": 591,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "listen"
+  },
+  {
+   "boxes": {
+    "again": [
+     284.9017868041992,
+     825.4285888671875
+    ],
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "open": [
+     107.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "save": [
+     159.36607360839844,
+     825.4285888671875
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 15.322222222222223,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": true,
+   "lab": false,
+   "mode": "meet",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+   "scale": 2.625,
+   "steps": 462,
+   "tick": 1387,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "return"
+  },
+  {
+   "boxes": {
+    "again": [
+     284.9017868041992,
+     825.4285888671875
+    ],
+    "full": [
+     371.4285888671875,
+     36.0357141494751
+    ],
+    "inspect": [
+     195.42857360839844,
+     36.0357141494751
+    ],
+    "open": [
+     107.42857360839844,
+     36.0357141494751
+    ],
+    "pause": [
+     283.4285888671875,
+     36.0357141494751
+    ],
+    "photo": [
+     239.42857360839844,
+     36.0357141494751
+    ],
+    "reset": [
+     151.42857360839844,
+     36.0357141494751
+    ],
+    "save": [
+     159.36607360839844,
+     825.4285888671875
+    ],
+    "sound": [
+     327.4285888671875,
+     36.0357141494751
+    ]
+   },
+   "contact": 15.322222222222223,
+   "err": 0,
+   "h": 867,
+   "hdr": true,
+   "hearing": true,
+   "lab": false,
+   "mode": "meet",
+   "paused": false,
+   "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+   "scale": 2.625,
+   "steps": 585,
+   "tick": 1755,
+   "w": 411,
+   "left": 0,
+   "top": 63,
+   "step": "pause"
+  }
+ ]
+}
