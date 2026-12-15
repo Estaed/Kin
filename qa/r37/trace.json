@@ -1,0 +1,22 @@
+{
+  "sampleRate": 24000,
+  "window": 2048,
+  "hop": 375,
+  "frequency": [
+    8039.0625,
+    11039.0625
+  ],
+  "activePerChannel": [
+    2023,
+    2097
+  ],
+  "active": 4120,
+  "other": {
+    "cosine": 0.9459107293829374,
+    "columns": 71,
+    "active": 3251,
+    "overlap": 3251,
+    "correlationAtFirst": 0.06030027971052749,
+    "correlationAtLast": 0.07150096650682647
+  }
+}

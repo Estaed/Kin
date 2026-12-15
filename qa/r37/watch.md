@@ -1,0 +1,13 @@
+# The closing chord and the last light
+
+[The 20-second release](../../performance/Kin.mp4) begins with a hand, leaves the simulation alone after three seconds and suppresses the UI. The time of the reunion and the poses come from the actual release code. [Capture settings](../../performance/take.json) give 89.68 seconds of capture and encode time for 1,200 frames. [Container check](master.json) identifies the film by SHA-256, 1080p60, AAC 48 kHz, stereo, no measured audio lag against the offline mix. [FFmpeg](loudness.txt) gave −19.4 LUFS integrated and a −6.1 dBFS true peak.
+
+I sampled the release with Codex Video Understanding in overlapping windows over 0–20, 13.02–20 and 17.5–20 seconds. I listened to the complete audio, including the last half-second. The four prelude sounds leave room for the first stroke. Gold turns in front of blue at 4.71. The outer turn at 9.41 still fits in frame and both shadows hang after the bodies leave. The bright note with the nose contact at 13.645 resolves the low pulse. The two-color loop is distinct across both bodies at 16.145 and 16.77. The last tail is still visible at 19.27. The sound trails to silence. Keep it.
+
+## Read it three ways
+
+1. [Every frame](every.json) passed the full JS decoder after sequential FFmpeg decoding. Each one gave the exact 620 bytes recovered independently from [Kin.wav](../../performance/Kin.wav). The median raw error was 1,013.5 of 17,202 bits. Frame 840 had 2,457 wrong. The decoder corrected them. Both [the movie and WAV](drop.json) went through the real drop handler. The unmarked movie failed.
+2. [The last frame](../../performance/Last%20light.png) has 87.82% entirely black pixels. Its brightest RGB component is 9 out of 255. [Opening just that PNG](black.json) returned the [same loop and split](after.jpg).
+3. [A standard spectrogram](spectrum.png) from the WAV shows the loop with no drawing reader. In the final five seconds, 8,039–11,039 Hz maps to the height of the drawing and the two channels give the colors. [The AAC track](compressed.png) retains 3,251 of 4,120 above-threshold cells at its best time alignment. [Measurement](trace.json) normalizes the two intensities before a cosine comparison. The best match is .946, the two extreme alignments .060 and .072. This is an image of the line. The complete replay packet lives in the WAV. [The pitch order](notes.json) also beat all 1,000 shuffles after this render.
+
+The earlier film in [R25](../r25/master.json) had a different closing effect. Its measurements apply only to the digest there. The new ending comes directly from the measured tonal field. The [splice control](../r33/splice.json) is what makes this distinction observable.

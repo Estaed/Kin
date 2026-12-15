@@ -183,3 +183,8 @@
 - Improved — [22 screenshots recovered exactly](qa/r36/screens.json), zero of nine controls. The [same FFT](src/spectrum.js) now reads light and sound. [Pasting files](qa/r36/paste.json) and the [release gate](qa/r36/gate.json) exercise the packed player.
 - Weak — [The trials](qa/r36/method.md) used a browser, no physical display capture or real clipboard. Keep original exports for reliable recovery.
 - Next — R37 photograph the performance again at 1080p60, check every decoded frame against the separate audio, inspect the signal from actual files and watch the new master with sound. Then assess, prepare documentation and audit, clean-clone acceptance, private release, vault and receipt.
+
+## R37
+- Improved — [The final 20-second performance](qa/r37/watch.md) survived all [1,200 frame reads](qa/r37/every.json) with zero mismatches. [A lone nearly black PNG](qa/r37/black.json) restores the two colors. [Both audio spectra](qa/r37/trace.json) show the starting mark.
+- Weak — The AAC spectrum loses fine detail. Full paths require the WAV. This version has a 53,283,297-byte film and a separate tiny offline player.
+- Next — R38 test whether a small live GIF can serve as both a visual introduction and an independent seed. Do it only if the front page stays legible. Then write the handoff and capability audit, run independent clean acceptance, tag, privately push and record in the vault.

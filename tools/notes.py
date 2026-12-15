@@ -1,6 +1,6 @@
 """Test whether the requested order of pitches is more evident than a shuffle of those same notes."""
 from pathlib import Path
-import re,numpy as np,json,subprocess
+import re,numpy as np,json,subprocess,sys
 root=Path(__file__).resolve().parents[1]
 out=root/'qa/r29'
 parts=(out/'call.abc').read_text().splitlines()
@@ -34,5 +34,5 @@ def check(x):
     return dict(share=round(float(observed),5),shuffled=round(float(controls.mean()),5),aboveShuffles=int((observed>controls).sum()))
 data=dict(notes=midi.tolist(),perfect=check(tone(freq)),wrong=check(tone(freq[::-1])),silent=check(tone(np.zeros_like(freq))),live=check(get(root/'performance/Kin.mp4')),ace=check(get(out/'alternative.flac')))
 print(data)
-(out/'notes.json').write_text(json.dumps(data,indent=1))
+((root/'qa'/sys.argv[1] if len(sys.argv)>1 else out)/'notes.json').write_text(json.dumps(data,indent=1))
 assert data['perfect']['aboveShuffles']==1000 and data['silent']['share']==0 and data['wrong']['aboveShuffles']<990

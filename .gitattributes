@@ -6,6 +6,10 @@
 *.jpg binary
 *.jpeg binary
 *.gif binary
+*.wav binary
+*.mp4 binary
+*.flac binary
+*.woff2 binary
 *.ico binary
 *.pdf binary
 *.zip binary
