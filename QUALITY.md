@@ -98,3 +98,8 @@
 - Improved — [1,200 frames and stereo](qa/r19/master.json) at 1080p60, zero measured sample offset. The companion WAV regenerated the event at 10.622 s. GPU returned to 7,082 MiB free.
 - Weak — Visual review of the earlier film and decoded checks on the new one are separate. Independent acceptance and audit are still due.
 - Next — R20 reread STATE, inspect final performance with Video Understanding. Finish docs, QA and audit. Check quota and have a fresh different-model Sol agent test a clean clone, including deliberately hollow code. Finish private pushes and brain receipt.
+
+## R20
+- Improved — [Final watch and new experiment](qa/r20/readback.md) led to a way to regenerate the bodies from a photograph. [16/16 image recoveries](qa/r20/optics.json) at 0.085 opacity.
+- Weak — The dimmest setting loses half-size JPEGs. All test images use one mark. The star field risks looking mechanical.
+- Next — R21 test a better pixel reader on real video compression and a wider range of drawings. Decide on visual cost before including it.

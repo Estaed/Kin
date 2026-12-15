@@ -1,0 +1,514 @@
+[
+ {
+  "tick": 260,
+  "amp": 0.058,
+  "scale": 1,
+  "q": 0,
+  "bits": 458,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.058,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 477,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.058,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 586,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.058,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 752,
+  "exact": false
+ },
+ {
+  "tick": 260,
+  "amp": 0.085,
+  "scale": 1,
+  "q": 0,
+  "bits": 383,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.085,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 403,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.085,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 451,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.085,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 490,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.115,
+  "scale": 1,
+  "q": 0,
+  "bits": 334,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.115,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 343,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.115,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 377,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.115,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 396,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.15,
+  "scale": 1,
+  "q": 0,
+  "bits": 287,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.15,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 286,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.15,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 312,
+  "exact": true
+ },
+ {
+  "tick": 260,
+  "amp": 0.15,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 352,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.058,
+  "scale": 1,
+  "q": 0,
+  "bits": 356,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.058,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 362,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.058,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 452,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.058,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 654,
+  "exact": false
+ },
+ {
+  "tick": 610,
+  "amp": 0.085,
+  "scale": 1,
+  "q": 0,
+  "bits": 312,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.085,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 314,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.085,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 328,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.085,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 398,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.115,
+  "scale": 1,
+  "q": 0,
+  "bits": 261,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.115,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 270,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.115,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 271,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.115,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 323,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.15,
+  "scale": 1,
+  "q": 0,
+  "bits": 215,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.15,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 224,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.15,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 224,
+  "exact": true
+ },
+ {
+  "tick": 610,
+  "amp": 0.15,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 264,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.058,
+  "scale": 1,
+  "q": 0,
+  "bits": 1161,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.058,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 1204,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.058,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 1342,
+  "exact": false
+ },
+ {
+  "tick": 867,
+  "amp": 0.058,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 1580,
+  "exact": false
+ },
+ {
+  "tick": 867,
+  "amp": 0.085,
+  "scale": 1,
+  "q": 0,
+  "bits": 971,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.085,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 985,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.085,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 1075,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.085,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 1188,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.115,
+  "scale": 1,
+  "q": 0,
+  "bits": 800,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.115,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 831,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.115,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 879,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.115,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 975,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.15,
+  "scale": 1,
+  "q": 0,
+  "bits": 662,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.15,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 691,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.15,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 730,
+  "exact": true
+ },
+ {
+  "tick": 867,
+  "amp": 0.15,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 807,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.058,
+  "scale": 1,
+  "q": 0,
+  "bits": 713,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.058,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 733,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.058,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 864,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.058,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 1123,
+  "exact": false
+ },
+ {
+  "tick": 1010,
+  "amp": 0.085,
+  "scale": 1,
+  "q": 0,
+  "bits": 600,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.085,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 627,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.085,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 663,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.085,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 764,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.115,
+  "scale": 1,
+  "q": 0,
+  "bits": 534,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.115,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 546,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.115,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 562,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.115,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 633,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.15,
+  "scale": 1,
+  "q": 0,
+  "bits": 456,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.15,
+  "scale": 1,
+  "q": 0.8,
+  "bits": 468,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.15,
+  "scale": 0.667,
+  "q": 0.8,
+  "bits": 494,
+  "exact": true
+ },
+ {
+  "tick": 1010,
+  "amp": 0.15,
+  "scale": 0.5,
+  "q": 0.85,
+  "bits": 539,
+  "exact": true
+ }
+]

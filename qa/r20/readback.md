@@ -1,0 +1,9 @@
+# The other half of the memory
+
+I watched the original 1080p master with audio via Video Understanding. The first note precedes the first frame sampled with a stroke at 1.82 s. At 3.64 the loop has opened. Both tails are distinct at 7.27, the widest visible gap is around 10.91 and the returning outline at 16.36 is recognizable. The final chord is clear. The film remains a spectator experience if the original WAV is lost.
+
+With another day I would let the guest take a still at any instant, then use its picture to grow the same two bodies on an offline copy. A picture could remember who they are. The song already remembers where the guest led them. The distinction would give both objects a reason to exist.
+
+[Meta's Video Seal](https://ai.meta.com/research/publications/video-seal-open-and-efficient-video-watermarking/) and [its implementation](https://github.com/facebookresearch/videoseal) (read 15 Dec 2026) gave a comparison point for compression training and aggregating frames. Here the target was a full drawing in a single image, with a viewer that can disclose the entire scheme. I assigned the visible positions of the floating lights to 14,898 interleaved binary observations and used a 64-state Viterbi decoder. No generative model, metadata, network link or image lookup.
+
+The [first 64 trials](bounds.json) all failed. Even a uniform background yielded 44 nonfinite observations. The sampling kernel extended one pixel beyond the image. Constraining the last center put every sample inside. In the [repeat](optics.json), amplitudes 0.085, 0.115 and 0.15 each recovered 16 out of 16 drawings. At 0.058 an image at half resolution and JPEG quality 0.85 could fail. The examples change pose and compression but use only one mark. The next test needs different hands and the real codec.
